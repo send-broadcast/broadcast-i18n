@@ -2110,6 +2110,9 @@ de:
     field:
       website_hint: "Leer lassen, um die oben angezeigte Website aus Ihrem Markenkit zu verwenden."
       no_website_hint: "Unter Einstellungen → Markenkit ist noch keine Website festgelegt. Das Logo verlinkt daher nirgendwohin, sofern Sie hier keine URL eingeben."
+      subscribe_link_to: "Abo-Link zu"
+      subscribe_link_prompt: "Abo-Link zu einem anderen Kanal …"
+      subscribes_reader_to: "Meldet die Leserin oder den Leser bei %{channel} an. Die Bestätigung erfolgt auf der Seite dieses Kanals."
       insert_tag: "Personalisierungs-Tag einfügen"
       insert_tag_short: "Personalisierungs-Tag einfügen"
       text_formatting: "Textformatierung"

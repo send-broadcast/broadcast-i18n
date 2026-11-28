@@ -2106,6 +2106,9 @@ it:
     field:
       website_hint: "Lascia vuoto per usare il sito web del kit del brand, mostrato qui sopra."
       no_website_hint: "In Impostazioni → Kit del brand non è ancora impostato un sito web, quindi il logo non porta da nessuna parte a meno che tu non inserisca un URL qui."
+      subscribe_link_to: "Link di iscrizione a"
+      subscribe_link_prompt: "Link di iscrizione a un altro canale…"
+      subscribes_reader_to: "Iscrive il lettore a %{channel}. Il lettore conferma nella pagina di quel canale."
       insert_tag: "Inserisci un tag di personalizzazione"
       insert_tag_short: "Inserisci tag di personalizzazione"
       text_formatting: "Formattazione del testo"

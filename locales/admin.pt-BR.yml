@@ -2108,6 +2108,9 @@ pt-BR:
     field:
       website_hint: "Deixe em branco para usar o site do kit da marca, mostrado acima."
       no_website_hint: "Ainda não há site definido em Configurações → Kit da marca, então o logotipo não leva a lugar nenhum, a menos que você informe uma URL aqui."
+      subscribe_link_to: "Link de inscrição em"
+      subscribe_link_prompt: "Link de inscrição em outro canal…"
+      subscribes_reader_to: "Inscreve o leitor em %{channel}. O leitor confirma na página desse canal."
       insert_tag: "Inserir uma tag de personalização"
       insert_tag_short: "Inserir tag de personalização"
       text_formatting: "Formatação de texto"

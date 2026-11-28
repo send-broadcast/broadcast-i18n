@@ -2109,6 +2109,9 @@ fi:
     field:
       website_hint: "Jätä tyhjäksi, jos haluat käyttää yllä näkyvää brändipaketin verkkosivustoa."
       no_website_hint: "Kohdassa Asetukset → Brändipaketti ei ole vielä verkkosivustoa, joten logo ei linkitä minnekään, ellet anna URL-osoitetta tähän."
+      subscribe_link_to: "Tilauslinkki kanavalle"
+      subscribe_link_prompt: "Tilauslinkki toiselle kanavalle…"
+      subscribes_reader_to: "Tilaa lukijalle kanavan %{channel}. Lukija vahvistaa tilauksen kanavan sivulla."
       insert_tag: "Lisää personointitunniste"
       insert_tag_short: "Lisää personointitunniste"
       text_formatting: "Tekstin muotoilu"

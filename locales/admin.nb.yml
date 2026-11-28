@@ -2108,6 +2108,9 @@ nb:
     field:
       website_hint: "La stå tomt for å bruke nettstedet fra merkevaresettet, vist ovenfor."
       no_website_hint: "Det er ikke angitt noe nettsted under Innstillinger → Merkevaresett ennå, så logoen lenker ingen steder med mindre du skriver inn en URL her."
+      subscribe_link_to: "Påmeldingslenke til"
+      subscribe_link_prompt: "Påmeldingslenke til en annen kanal …"
+      subscribes_reader_to: "Melder leseren på %{channel}. Leseren bekrefter på kanalens side."
       insert_tag: "Sett inn en personaliseringstagg"
       insert_tag_short: "Sett inn personaliseringstagg"
       text_formatting: "Tekstformatering"

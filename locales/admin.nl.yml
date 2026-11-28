@@ -2110,6 +2110,9 @@ nl:
     field:
       website_hint: "Laat leeg om de website uit je huisstijlkit te gebruiken, zoals hierboven getoond."
       no_website_hint: "Er is nog geen website ingesteld in Instellingen → Huisstijlkit, dus het logo linkt nergens naartoe tenzij je hier een URL invoert."
+      subscribe_link_to: "Aanmeldlink naar"
+      subscribe_link_prompt: "Aanmeldlink naar een ander kanaal…"
+      subscribes_reader_to: "Meldt de lezer aan bij %{channel}. De lezer bevestigt op de pagina van dat kanaal."
       insert_tag: "Een personalisatietag invoegen"
       insert_tag_short: "Personalisatietag invoegen"
       text_formatting: "Tekstopmaak"

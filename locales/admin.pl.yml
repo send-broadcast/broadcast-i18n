@@ -2182,6 +2182,9 @@ pl:
     field:
       website_hint: "Zostaw puste, aby użyć strony internetowej z zestawu marki, widocznej powyżej."
       no_website_hint: "W sekcji Ustawienia → Zestaw marki nie ustawiono jeszcze strony internetowej, więc logo nigdzie nie prowadzi, chyba że podasz tu adres URL."
+      subscribe_link_to: "Link zapisu do"
+      subscribe_link_prompt: "Link zapisu do innego kanału…"
+      subscribes_reader_to: "Zapisuje czytelnika do %{channel}. Czytelnik potwierdza na stronie tego kanału."
       insert_tag: "Wstaw tag personalizacji"
       insert_tag_short: "Wstaw tag personalizacji"
       text_formatting: "Formatowanie tekstu"

@@ -2108,6 +2108,9 @@ sv:
     field:
       website_hint: "Lämna tomt för att använda webbplatsen från ditt varumärkeskit, som visas ovan."
       no_website_hint: "Ingen webbplats är angiven i Inställningar → Varumärkeskit ännu, så logotypen länkar ingenstans om du inte anger en URL här."
+      subscribe_link_to: "Prenumerationslänk till"
+      subscribe_link_prompt: "Prenumerationslänk till en annan kanal…"
+      subscribes_reader_to: "Registrerar läsaren i %{channel}. Läsaren bekräftar på den kanalens sida."
       insert_tag: "Infoga en personaliseringstagg"
       insert_tag_short: "Infoga personaliseringstagg"
       text_formatting: "Textformatering"

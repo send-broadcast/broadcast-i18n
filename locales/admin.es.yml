@@ -2109,6 +2109,9 @@ es:
     field:
       website_hint: "Déjalo en blanco para usar el sitio web de tu kit de marca, que se muestra arriba."
       no_website_hint: "Todavía no hay ningún sitio web en Configuración → Kit de marca, así que el logotipo no enlaza a ningún sitio a menos que introduzcas una URL aquí."
+      subscribe_link_to: "Enlace de suscripción a"
+      subscribe_link_prompt: "Enlace de suscripción a otro canal…"
+      subscribes_reader_to: "Suscribe al lector a %{channel}. El lector confirma en la página de ese canal."
       insert_tag: "Insertar una etiqueta de personalización"
       insert_tag_short: "Insertar etiqueta de personalización"
       text_formatting: "Formato del texto"

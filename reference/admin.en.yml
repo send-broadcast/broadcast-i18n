@@ -2089,6 +2089,9 @@ en:
     field:
       website_hint: "Leave blank to use your brand-kit website, shown above."
       no_website_hint: "No website is set in Settings → Brand Kit yet, so the logo links nowhere unless you enter a URL here."
+      subscribe_link_to: "Subscribe link to"
+      subscribe_link_prompt: "Subscribe link to another channel…"
+      subscribes_reader_to: "Subscribes the reader to %{channel}. The reader confirms on that channel's page."
       insert_tag: "Insert a personalisation tag"
       insert_tag_short: "Insert personalisation tag"
       text_formatting: "Text formatting"

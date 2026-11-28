@@ -2108,6 +2108,9 @@ da:
     field:
       website_hint: "Lad feltet være tomt for at bruge webstedet fra dit brandkit, som vises ovenfor."
       no_website_hint: "Der er endnu ikke angivet et websted under Indstillinger → Brandkit, så logoet linker ingen steder hen, medmindre du angiver en URL her."
+      subscribe_link_to: "Tilmeldingslink til"
+      subscribe_link_prompt: "Tilmeldingslink til en anden kanal…"
+      subscribes_reader_to: "Tilmelder læseren til %{channel}. Læseren bekræfter på den kanals side."
       insert_tag: "Indsæt et personaliseringstag"
       insert_tag_short: "Indsæt personaliseringstag"
       text_formatting: "Tekstformatering"

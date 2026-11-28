@@ -2109,6 +2109,9 @@ fr:
     field:
       website_hint: "Laissez vide pour utiliser le site web de votre charte graphique, indiqué ci-dessus."
       no_website_hint: "Aucun site web n'est encore défini dans Paramètres → Charte graphique : le logo ne mène nulle part, sauf si vous saisissez une URL ici."
+      subscribe_link_to: "Lien d'abonnement à"
+      subscribe_link_prompt: "Lien d'abonnement à un autre canal…"
+      subscribes_reader_to: "Abonne le lecteur à %{channel}. Le lecteur confirme sur la page de ce canal."
       insert_tag: "Insérer une balise de personnalisation"
       insert_tag_short: "Insérer une balise de personnalisation"
       text_formatting: "Mise en forme du texte"
