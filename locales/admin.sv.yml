@@ -3104,6 +3104,20 @@ sv:
       already_correct: "Det totala antalet mottagare var redan korrekt (%{count})."
       recalculated: "Det totala antalet mottagare har räknats om. Uppdaterat från %{from} till %{to}."
     not_found: "Kampanjen hittades inte"
+    preview_views:
+      label: "Vyer av e-postmeddelandet"
+      email: "E-post"
+      click_map: "Klickkarta"
+    click_map_card:
+      title: "Klickkarta"
+      hint: "Varje märke visar andelen av klicken på länkar i det här e-postmeddelandet och antalet klick. En länk utan märke spårades inte."
+      fewer: "Färre klick"
+      more: "Flest klick"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} klick, %{share} % av klicken på länkar i det här e-postmeddelandet"
+      other: "%{count} klick, %{share} % av klicken på länkar i det här e-postmeddelandet"
 
   common:
     actions: "Åtgärder"

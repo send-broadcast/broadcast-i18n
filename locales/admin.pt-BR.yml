@@ -3104,6 +3104,20 @@ pt-BR:
       already_correct: "O total de destinatários já estava correto (%{count})."
       recalculated: "Total de destinatários recalculado com sucesso. Atualizado de %{from} para %{to}."
     not_found: "Campanha não encontrada"
+    preview_views:
+      label: "Visualizações do e-mail"
+      email: "E-mail"
+      click_map: "Mapa de cliques"
+    click_map_card:
+      title: "Mapa de cliques"
+      hint: "Cada selo mostra a parcela dos cliques nos links deste e-mail e o número de cliques. Um link sem selo não foi rastreado."
+      fewer: "Menos cliques"
+      more: "Mais cliques"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} clique, %{share}% dos cliques nos links deste e-mail"
+      other: "%{count} cliques, %{share}% dos cliques nos links deste e-mail"
 
   common:
     actions: "Ações"

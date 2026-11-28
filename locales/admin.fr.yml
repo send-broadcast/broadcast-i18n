@@ -3105,6 +3105,20 @@ fr:
       already_correct: "Le nombre total de destinataires était déjà correct (%{count})."
       recalculated: "Nombre total de destinataires recalculé : de %{from} à %{to}."
     not_found: "Campagne introuvable"
+    preview_views:
+      label: "Vues de l'e-mail"
+      email: "E-mail"
+      click_map: "Carte des clics"
+    click_map_card:
+      title: "Carte des clics"
+      hint: "Chaque badge indique la part des clics sur les liens de cet e-mail et le nombre de clics. Un lien sans badge n'était pas suivi."
+      fewer: "Moins de clics"
+      more: "Le plus de clics"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} clic, %{share} % des clics sur les liens de cet e-mail"
+      other: "%{count} clics, %{share} % des clics sur les liens de cet e-mail"
 
   common:
     actions: "Actions"

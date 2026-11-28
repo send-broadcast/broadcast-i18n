@@ -3085,6 +3085,20 @@ en:
       already_correct: "Total recipients count was already correct (%{count})."
       recalculated: "Total recipients recalculated successfully. Updated from %{from} to %{to}."
     not_found: "Broadcast not found"
+    preview_views:
+      label: "Views of the email"
+      email: "Email"
+      click_map: "Click map"
+    click_map_card:
+      title: "Click map"
+      hint: "Each badge shows the share of the clicks on links in this email and the number of clicks. A link without a badge was not tracked."
+      fewer: "Fewer clicks"
+      more: "Most clicks"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} click, %{share}% of the clicks on links in this email"
+      other: "%{count} clicks, %{share}% of the clicks on links in this email"
 
   common:
     actions: "Actions"

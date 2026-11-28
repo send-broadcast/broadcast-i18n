@@ -3106,6 +3106,20 @@ nl:
       already_correct: "Het totale aantal ontvangers was al juist (%{count})."
       recalculated: "Totaal aantal ontvangers herberekend. Bijgewerkt van %{from} naar %{to}."
     not_found: "Campagne niet gevonden"
+    preview_views:
+      label: "Weergaven van de e-mail"
+      email: "E-mail"
+      click_map: "Klikkaart"
+    click_map_card:
+      title: "Klikkaart"
+      hint: "Elk label toont het aandeel van de klikken op links in deze e-mail en het aantal klikken. Een link zonder label werd niet gevolgd."
+      fewer: "Minder klikken"
+      more: "Meeste klikken"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} klik, %{share}% van de klikken op links in deze e-mail"
+      other: "%{count} klikken, %{share}% van de klikken op links in deze e-mail"
 
   common:
     actions: "Acties"

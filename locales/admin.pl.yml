@@ -3202,6 +3202,22 @@ pl:
       already_correct: "Łączna liczba odbiorców była już poprawna (%{count})."
       recalculated: "Przeliczono łączną liczbę odbiorców. Zmieniono z %{from} na %{to}."
     not_found: "Nie znaleziono kampanii"
+    preview_views:
+      label: "Widoki wiadomości"
+      email: "Wiadomość"
+      click_map: "Mapa kliknięć"
+    click_map_card:
+      title: "Mapa kliknięć"
+      hint: "Każda etykieta pokazuje udział w kliknięciach linków w tej wiadomości i liczbę kliknięć. Link bez etykiety nie był śledzony."
+      fewer: "Mniej kliknięć"
+      more: "Najwięcej kliknięć"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} kliknięcie, %{share}% kliknięć linków w tej wiadomości"
+      few: "%{count} kliknięcia, %{share}% kliknięć linków w tej wiadomości"
+      many: "%{count} kliknięć, %{share}% kliknięć linków w tej wiadomości"
+      other: "%{count} kliknięcia, %{share}% kliknięć linków w tej wiadomości"
 
   common:
     actions: "Akcje"

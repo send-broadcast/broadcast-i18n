@@ -3105,6 +3105,20 @@ fi:
       already_correct: "Vastaanottajien kokonaismäärä oli jo oikein (%{count})."
       recalculated: "Vastaanottajien kokonaismäärä laskettu uudelleen. Päivitetty: %{from} → %{to}."
     not_found: "Kampanjaa ei löytynyt"
+    preview_views:
+      label: "Sähköpostin näkymät"
+      email: "Sähköposti"
+      click_map: "Klikkauskartta"
+    click_map_card:
+      title: "Klikkauskartta"
+      hint: "Jokainen merkki näyttää osuuden tämän sähköpostin linkkien klikkauksista ja klikkausten määrän. Linkkiä ilman merkkiä ei seurattu."
+      fewer: "Vähemmän klikkauksia"
+      more: "Eniten klikkauksia"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} klikkaus, %{share} % tämän sähköpostin linkkien klikkauksista"
+      other: "%{count} klikkausta, %{share} % tämän sähköpostin linkkien klikkauksista"
 
   common:
     actions: "Toiminnot"

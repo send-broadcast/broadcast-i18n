@@ -3102,6 +3102,20 @@ it:
       already_correct: "Il totale dei destinatari era già corretto (%{count})."
       recalculated: "Totale dei destinatari ricalcolato: da %{from} a %{to}."
     not_found: "Campagna non trovata"
+    preview_views:
+      label: "Viste dell'email"
+      email: "Email"
+      click_map: "Mappa dei clic"
+    click_map_card:
+      title: "Mappa dei clic"
+      hint: "Ogni badge mostra la quota dei clic sui link di questa email e il numero di clic. Un link senza badge non era tracciato."
+      fewer: "Meno clic"
+      more: "Più clic"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} clic, il %{share}% dei clic sui link di questa email"
+      other: "%{count} clic, il %{share}% dei clic sui link di questa email"
 
   common:
     actions: "Azioni"

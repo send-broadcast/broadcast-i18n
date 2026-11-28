@@ -3104,6 +3104,20 @@ nb:
       already_correct: "Totalt antall mottakere var allerede riktig (%{count})."
       recalculated: "Totalt antall mottakere er beregnet på nytt. Oppdatert fra %{from} til %{to}."
     not_found: "Fant ikke kampanjen"
+    preview_views:
+      label: "Visninger av e-posten"
+      email: "E-post"
+      click_map: "Klikkart"
+    click_map_card:
+      title: "Klikkart"
+      hint: "Hvert merke viser andelen av klikkene på lenker i denne e-posten og antallet klikk. En lenke uten merke ble ikke sporet."
+      fewer: "Færre klikk"
+      more: "Flest klikk"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} klikk, %{share} % av klikkene på lenker i denne e-posten"
+      other: "%{count} klikk, %{share} % av klikkene på lenker i denne e-posten"
 
   common:
     actions: "Handlinger"

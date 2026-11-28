@@ -3106,6 +3106,20 @@ de:
       already_correct: "Die Gesamtzahl der Empfänger war bereits korrekt (%{count})."
       recalculated: "Gesamtzahl der Empfänger erfolgreich neu berechnet. Aktualisiert von %{from} auf %{to}."
     not_found: "Kampagne nicht gefunden"
+    preview_views:
+      label: "Ansichten der E-Mail"
+      email: "E-Mail"
+      click_map: "Klick-Karte"
+    click_map_card:
+      title: "Klick-Karte"
+      hint: "Jedes Badge zeigt den Anteil an den Klicks auf Links in dieser E-Mail und die Zahl der Klicks. Ein Link ohne Badge wurde nicht getrackt."
+      fewer: "Weniger Klicks"
+      more: "Meiste Klicks"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} Klick, %{share} % der Klicks auf Links in dieser E-Mail"
+      other: "%{count} Klicks, %{share} % der Klicks auf Links in dieser E-Mail"
 
   common:
     actions: "Aktionen"

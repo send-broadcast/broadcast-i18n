@@ -3104,6 +3104,20 @@ da:
       already_correct: "Det samlede antal modtagere var allerede korrekt (%{count})."
       recalculated: "Det samlede antal modtagere blev genberegnet. Opdateret fra %{from} til %{to}."
     not_found: "Kampagnen blev ikke fundet"
+    preview_views:
+      label: "Visninger af e-mailen"
+      email: "E-mail"
+      click_map: "Klikkort"
+    click_map_card:
+      title: "Klikkort"
+      hint: "Hvert mærke viser andelen af klik på links i denne e-mail og antallet af klik. Et link uden mærke blev ikke sporet."
+      fewer: "Færre klik"
+      more: "Flest klik"
+
+  click_map_renderer:
+    badge_title:
+      one: "%{count} klik, %{share} % af klikkene på links i denne e-mail"
+      other: "%{count} klik, %{share} % af klikkene på links i denne e-mail"
 
   common:
     actions: "Handlinger"
