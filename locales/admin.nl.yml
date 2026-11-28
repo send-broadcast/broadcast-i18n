@@ -5062,6 +5062,18 @@ nl:
   link_tracking:
     chart:
       clicks: "Klikken"
+    history:
+      busiest_week: "Drukste week"
+      chart_title:
+        one: "De top-URL per week"
+        other: "De top %{count} URL's per week"
+      clicks: "Klikken"
+      empty: "Nog geen klikken op links in deze periode."
+      intro: "De meest aangeklikte URL's van de afgelopen %{weeks} weken. Versies die alleen verschillen in utm-parameters, een #fragment of een slash aan het eind tellen als één URL."
+      title: "Linkgeschiedenis"
+      week_of:
+        one: "Week van %{date} (%{count} klik)"
+        other: "Week van %{date} (%{count} klikken)"
     index:
       empty_heading: "Nog geen klikken op links"
       empty_intro: "Klikstatistieken voor links verschijnen hier zodra ontvangers op links in je e-mails gaan klikken."
@@ -5078,6 +5090,19 @@ nl:
       clicks_by_city: "Klikken per stad"
       clicks_by_country: "Klikken per land"
       clicks_over_time: "Klikken in de tijd"
+      history:
+        broadcast: "Campagne"
+        by_broadcast: "Klikken per campagne"
+        by_week: "Klikken per week"
+        clicks: "Klikken"
+        empty: "Nog geen campagne heeft een klik op deze URL."
+        intro: "Deze URL in elke campagne en elke week. Versies die alleen verschillen in utm-parameters, een #fragment of een slash aan het eind tellen als één URL."
+        sent_at: "Verzonden"
+        title: "Geschiedenis"
+        unique: "Uniek"
+        versions:
+          one: "Telt %{count} gevolgde versie van deze URL op."
+          other: "Telt %{count} gevolgde versies van deze URL op."
       ip_address: "IP-adres"
       location: "Locatie"
       next: "Volgende"
@@ -5099,6 +5124,10 @@ nl:
       total_clicks: "Totaal aantal klikken"
       unique_clicks: "Unieke klikken"
       unknown_location: "Onbekend"
+    views:
+      history: "Geschiedenis"
+      index: "Alle links"
+      label: "Linkweergaven"
 
   maintenance_run:
     starting: "Starten: %{task}…"

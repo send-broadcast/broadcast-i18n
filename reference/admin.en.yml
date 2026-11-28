@@ -5042,6 +5042,18 @@ en:
   link_tracking:
     chart:
       clicks: "Clicks"
+    history:
+      busiest_week: "Busiest week"
+      chart_title:
+        one: "The top URL per week"
+        other: "The top %{count} URLs per week"
+      clicks: "Clicks"
+      empty: "No link clicks in this period yet."
+      intro: "The most clicked URLs of the last %{weeks} weeks. Versions that differ only in utm parameters, a #fragment or a trailing slash count as one URL."
+      title: "Link History"
+      week_of:
+        one: "Week of %{date} (%{count} click)"
+        other: "Week of %{date} (%{count} clicks)"
     index:
       empty_heading: "No link clicks yet"
       empty_intro: "Link click analytics will appear here once recipients start clicking links in your emails."
@@ -5058,6 +5070,19 @@ en:
       clicks_by_city: "Clicks by City"
       clicks_by_country: "Clicks by Country"
       clicks_over_time: "Clicks Over Time"
+      history:
+        broadcast: "Broadcast"
+        by_broadcast: "Clicks per broadcast"
+        by_week: "Clicks per week"
+        clicks: "Clicks"
+        empty: "No broadcast has a click on this URL yet."
+        intro: "This URL in every broadcast and every week. Versions that differ only in utm parameters, a #fragment or a trailing slash count as one URL."
+        sent_at: "Sent"
+        title: "History"
+        unique: "Unique"
+        versions:
+          one: "Adds up %{count} tracked version of this URL."
+          other: "Adds up %{count} tracked versions of this URL."
       ip_address: "IP Address"
       location: "Location"
       next: "Next"
@@ -5079,6 +5104,10 @@ en:
       total_clicks: "Total Clicks"
       unique_clicks: "Unique Clicks"
       unknown_location: "Unknown"
+    views:
+      history: "History"
+      index: "All links"
+      label: "Link views"
 
   maintenance_run:
     starting: "Starting: %{task}…"

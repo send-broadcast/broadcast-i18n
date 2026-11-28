@@ -5062,6 +5062,18 @@ de:
   link_tracking:
     chart:
       clicks: "Klicks"
+    history:
+      busiest_week: "Stärkste Woche"
+      chart_title:
+        one: "Die Top-URL pro Woche"
+        other: "Die Top %{count} URLs pro Woche"
+      clicks: "Klicks"
+      empty: "In diesem Zeitraum noch keine Linkklicks."
+      intro: "Die meistgeklickten URLs der letzten %{weeks} Wochen. Versionen, die sich nur in utm-Parametern, einem #Fragment oder einem abschließenden Schrägstrich unterscheiden, zählen als eine URL."
+      title: "Link-Verlauf"
+      week_of:
+        one: "Woche ab %{date} (%{count} Klick)"
+        other: "Woche ab %{date} (%{count} Klicks)"
     index:
       empty_heading: "Noch keine Link-Klicks"
       empty_intro: "Analysen zu Link-Klicks erscheinen hier, sobald Empfänger auf Links in Ihren E-Mails klicken."
@@ -5078,6 +5090,19 @@ de:
       clicks_by_city: "Klicks nach Stadt"
       clicks_by_country: "Klicks nach Land"
       clicks_over_time: "Klicks im Zeitverlauf"
+      history:
+        broadcast: "Kampagne"
+        by_broadcast: "Klicks pro Kampagne"
+        by_week: "Klicks pro Woche"
+        clicks: "Klicks"
+        empty: "Noch keine Kampagne hat einen Klick auf diese URL."
+        intro: "Diese URL in jeder Kampagne und jeder Woche. Versionen, die sich nur in utm-Parametern, einem #Fragment oder einem abschließenden Schrägstrich unterscheiden, zählen als eine URL."
+        sent_at: "Gesendet"
+        title: "Verlauf"
+        unique: "Eindeutig"
+        versions:
+          one: "Fasst %{count} erfasste Version dieser URL zusammen."
+          other: "Fasst %{count} erfasste Versionen dieser URL zusammen."
       ip_address: "IP-Adresse"
       location: "Standort"
       next: "Weiter"
@@ -5099,6 +5124,10 @@ de:
       total_clicks: "Klicks gesamt"
       unique_clicks: "Eindeutige Klicks"
       unknown_location: "Unbekannt"
+    views:
+      history: "Verlauf"
+      index: "Alle Links"
+      label: "Link-Ansichten"
 
   maintenance_run:
     starting: "Wird gestartet: %{task} …"

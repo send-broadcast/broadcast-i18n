@@ -5058,6 +5058,18 @@ it:
   link_tracking:
     chart:
       clicks: "Clic"
+    history:
+      busiest_week: "Settimana con più clic"
+      chart_title:
+        one: "L’URL più cliccato per settimana"
+        other: "I %{count} URL più cliccati per settimana"
+      clicks: "Clic"
+      empty: "Ancora nessun clic sui link in questo periodo."
+      intro: "Gli URL più cliccati delle ultime %{weeks} settimane. Le versioni che differiscono solo per i parametri utm, un #frammento o una barra finale contano come un unico URL."
+      title: "Storico dei link"
+      week_of:
+        one: "Settimana del %{date} (%{count} clic)"
+        other: "Settimana del %{date} (%{count} clic)"
     index:
       empty_heading: "Ancora nessun clic sui link"
       empty_intro: "Le statistiche dei clic sui link compariranno qui quando i destinatari inizieranno a cliccare i link delle tue email."
@@ -5074,6 +5086,19 @@ it:
       clicks_by_city: "Clic per città"
       clicks_by_country: "Clic per paese"
       clicks_over_time: "Clic nel tempo"
+      history:
+        broadcast: "Campagna"
+        by_broadcast: "Clic per campagna"
+        by_week: "Clic per settimana"
+        clicks: "Clic"
+        empty: "Nessuna campagna ha ancora un clic su questo URL."
+        intro: "Questo URL in ogni campagna e ogni settimana. Le versioni che differiscono solo per i parametri utm, un #frammento o una barra finale contano come un unico URL."
+        sent_at: "Inviata"
+        title: "Storico"
+        unique: "Univoci"
+        versions:
+          one: "Somma %{count} versione tracciata di questo URL."
+          other: "Somma %{count} versioni tracciate di questo URL."
       ip_address: "Indirizzo IP"
       location: "Posizione"
       next: "Successiva"
@@ -5095,6 +5120,10 @@ it:
       total_clicks: "Clic totali"
       unique_clicks: "Clic univoci"
       unknown_location: "Sconosciuta"
+    views:
+      history: "Storico"
+      index: "Tutti i link"
+      label: "Viste dei link"
 
   maintenance_run:
     starting: "Avvio: %{task}…"

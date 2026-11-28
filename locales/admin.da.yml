@@ -5060,6 +5060,18 @@ da:
   link_tracking:
     chart:
       clicks: "Klik"
+    history:
+      busiest_week: "Travleste uge"
+      chart_title:
+        one: "Top-URL'en pr. uge"
+        other: "Top %{count} URL'er pr. uge"
+      clicks: "Klik"
+      empty: "Ingen klik på links i denne periode endnu."
+      intro: "De mest klikkede URL'er de sidste %{weeks} uger. Versioner, der kun adskiller sig i utm-parametre, et #fragment eller en afsluttende skråstreg, tælles som én URL."
+      title: "Linkhistorik"
+      week_of:
+        one: "Ugen fra %{date} (%{count} klik)"
+        other: "Ugen fra %{date} (%{count} klik)"
     index:
       empty_heading: "Ingen klik på links endnu"
       empty_intro: "Statistik over klik på links vises her, når modtagerne begynder at klikke på links i dine e-mails."
@@ -5076,6 +5088,19 @@ da:
       clicks_by_city: "Klik pr. by"
       clicks_by_country: "Klik pr. land"
       clicks_over_time: "Klik over tid"
+      history:
+        broadcast: "Kampagne"
+        by_broadcast: "Klik pr. kampagne"
+        by_week: "Klik pr. uge"
+        clicks: "Klik"
+        empty: "Ingen kampagne har endnu et klik på denne URL."
+        intro: "Denne URL i hver kampagne og hver uge. Versioner, der kun adskiller sig i utm-parametre, et #fragment eller en afsluttende skråstreg, tælles som én URL."
+        sent_at: "Sendt"
+        title: "Historik"
+        unique: "Unikke"
+        versions:
+          one: "Lægger %{count} sporet version af denne URL sammen."
+          other: "Lægger %{count} sporede versioner af denne URL sammen."
       ip_address: "IP-adresse"
       location: "Placering"
       next: "Næste"
@@ -5097,6 +5122,10 @@ da:
       total_clicks: "Klik i alt"
       unique_clicks: "Unikke klik"
       unknown_location: "Ukendt"
+    views:
+      history: "Historik"
+      index: "Alle links"
+      label: "Linkvisninger"
 
   maintenance_run:
     starting: "Starter: %{task}…"

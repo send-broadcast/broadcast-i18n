@@ -5060,6 +5060,18 @@ pt-BR:
   link_tracking:
     chart:
       clicks: "Cliques"
+    history:
+      busiest_week: "Semana com mais cliques"
+      chart_title:
+        one: "A URL mais clicada por semana"
+        other: "As %{count} URLs mais clicadas por semana"
+      clicks: "Cliques"
+      empty: "Ainda não há cliques em links neste período."
+      intro: "As URLs mais clicadas das últimas %{weeks} semanas. Versões que diferem só em parâmetros utm, um #fragmento ou uma barra final contam como uma única URL."
+      title: "Histórico de links"
+      week_of:
+        one: "Semana de %{date} (%{count} clique)"
+        other: "Semana de %{date} (%{count} cliques)"
     index:
       empty_heading: "Nenhum clique em links ainda"
       empty_intro: "As análises de cliques em links aparecerão aqui quando os destinatários começarem a clicar nos links dos seus e-mails."
@@ -5076,6 +5088,19 @@ pt-BR:
       clicks_by_city: "Cliques por cidade"
       clicks_by_country: "Cliques por país"
       clicks_over_time: "Cliques ao longo do tempo"
+      history:
+        broadcast: "Campanha"
+        by_broadcast: "Cliques por campanha"
+        by_week: "Cliques por semana"
+        clicks: "Cliques"
+        empty: "Nenhuma campanha tem ainda um clique nesta URL."
+        intro: "Esta URL em cada campanha e cada semana. Versões que diferem só em parâmetros utm, um #fragmento ou uma barra final contam como uma única URL."
+        sent_at: "Enviada"
+        title: "Histórico"
+        unique: "Únicos"
+        versions:
+          one: "Soma %{count} versão rastreada desta URL."
+          other: "Soma %{count} versões rastreadas desta URL."
       ip_address: "Endereço IP"
       location: "Localização"
       next: "Próxima"
@@ -5097,6 +5122,10 @@ pt-BR:
       total_clicks: "Total de cliques"
       unique_clicks: "Cliques únicos"
       unknown_location: "Desconhecida"
+    views:
+      history: "Histórico"
+      index: "Todos os links"
+      label: "Visualizações de links"
 
   maintenance_run:
     starting: "Iniciando: %{task}…"

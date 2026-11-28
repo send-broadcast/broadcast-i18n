@@ -5060,6 +5060,18 @@ sv:
   link_tracking:
     chart:
       clicks: "Klick"
+    history:
+      busiest_week: "Mest aktiva veckan"
+      chart_title:
+        one: "Topp-URL:en per vecka"
+        other: "Topp %{count} URL:er per vecka"
+      clicks: "Klick"
+      empty: "Inga länkklick under den här perioden ännu."
+      intro: "De mest klickade URL:erna de senaste %{weeks} veckorna. Versioner som bara skiljer sig i utm-parametrar, ett #fragment eller ett avslutande snedstreck räknas som en URL."
+      title: "Länkhistorik"
+      week_of:
+        one: "Veckan från %{date} (%{count} klick)"
+        other: "Veckan från %{date} (%{count} klick)"
     index:
       empty_heading: "Inga länkklick än"
       empty_intro: "Statistik över länkklick visas här när mottagarna börjar klicka på länkar i dina mejl."
@@ -5076,6 +5088,19 @@ sv:
       clicks_by_city: "Klick per stad"
       clicks_by_country: "Klick per land"
       clicks_over_time: "Klick över tid"
+      history:
+        broadcast: "Kampanj"
+        by_broadcast: "Klick per kampanj"
+        by_week: "Klick per vecka"
+        clicks: "Klick"
+        empty: "Ingen kampanj har något klick på den här URL:en ännu."
+        intro: "Den här URL:en i varje kampanj och varje vecka. Versioner som bara skiljer sig i utm-parametrar, ett #fragment eller ett avslutande snedstreck räknas som en URL."
+        sent_at: "Skickad"
+        title: "Historik"
+        unique: "Unika"
+        versions:
+          one: "Lägger ihop %{count} spårad version av den här URL:en."
+          other: "Lägger ihop %{count} spårade versioner av den här URL:en."
       ip_address: "IP-adress"
       location: "Plats"
       next: "Nästa"
@@ -5097,6 +5122,10 @@ sv:
       total_clicks: "Klick totalt"
       unique_clicks: "Unika klick"
       unknown_location: "Okänd"
+    views:
+      history: "Historik"
+      index: "Alla länkar"
+      label: "Länkvyer"
 
   maintenance_run:
     starting: "Startar: %{task}…"

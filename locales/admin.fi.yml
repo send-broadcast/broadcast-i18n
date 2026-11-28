@@ -5061,6 +5061,18 @@ fi:
   link_tracking:
     chart:
       clicks: "Klikkaukset"
+    history:
+      busiest_week: "Vilkkain viikko"
+      chart_title:
+        one: "Suosituin URL viikoittain"
+        other: "%{count} suosituinta URL:ää viikoittain"
+      clicks: "Klikkaukset"
+      empty: "Tällä jaksolla ei ole vielä linkkiklikkauksia."
+      intro: "Viimeisten %{weeks} viikon klikatuimmat URL:t. Versiot, jotka eroavat vain utm-parametreiltaan, #fragmentiltaan tai loppukauttaviivaltaan, lasketaan yhdeksi URL:ksi."
+      title: "Linkkihistoria"
+      week_of:
+        one: "Viikko alkaen %{date} (%{count} klikkaus)"
+        other: "Viikko alkaen %{date} (%{count} klikkausta)"
     index:
       empty_heading: "Ei vielä linkkiklikkauksia"
       empty_intro: "Linkkiklikkausten tilastot näkyvät täällä, kun vastaanottajat alkavat klikata sähköpostiesi linkkejä."
@@ -5077,6 +5089,19 @@ fi:
       clicks_by_city: "Klikkaukset kaupungeittain"
       clicks_by_country: "Klikkaukset maittain"
       clicks_over_time: "Klikkaukset ajan mittaan"
+      history:
+        broadcast: "Kampanja"
+        by_broadcast: "Klikkaukset kampanjoittain"
+        by_week: "Klikkaukset viikoittain"
+        clicks: "Klikkaukset"
+        empty: "Yhdessäkään kampanjassa ei ole vielä klikkausta tähän URL:ään."
+        intro: "Tämä URL jokaisessa kampanjassa ja joka viikko. Versiot, jotka eroavat vain utm-parametreiltaan, #fragmentiltaan tai loppukauttaviivaltaan, lasketaan yhdeksi URL:ksi."
+        sent_at: "Lähetetty"
+        title: "Historia"
+        unique: "Yksilölliset"
+        versions:
+          one: "Laskee yhteen %{count} seuratun version tästä URL:stä."
+          other: "Laskee yhteen %{count} seurattua versiota tästä URL:stä."
       ip_address: "IP-osoite"
       location: "Sijainti"
       next: "Seuraava"
@@ -5098,6 +5123,10 @@ fi:
       total_clicks: "Klikkauksia yhteensä"
       unique_clicks: "Yksilölliset klikkaukset"
       unknown_location: "Tuntematon"
+    views:
+      history: "Historia"
+      index: "Kaikki linkit"
+      label: "Linkkinäkymät"
 
   maintenance_run:
     starting: "Aloitetaan: %{task}…"

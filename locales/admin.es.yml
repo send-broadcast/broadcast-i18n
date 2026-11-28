@@ -5061,6 +5061,18 @@ es:
   link_tracking:
     chart:
       clicks: "Clics"
+    history:
+      busiest_week: "Semana con más clics"
+      chart_title:
+        one: "La URL principal por semana"
+        other: "Las %{count} URL principales por semana"
+      clicks: "Clics"
+      empty: "Todavía no hay clics en enlaces en este periodo."
+      intro: "Las URL con más clics de las últimas %{weeks} semanas. Las versiones que solo difieren en parámetros utm, un #fragmento o una barra final cuentan como una sola URL."
+      title: "Historial de enlaces"
+      week_of:
+        one: "Semana del %{date} (%{count} clic)"
+        other: "Semana del %{date} (%{count} clics)"
     index:
       empty_heading: "Todavía no hay clics en enlaces"
       empty_intro: "Las estadísticas de clics en enlaces aparecerán aquí cuando los destinatarios empiecen a hacer clic en los enlaces de tus correos."
@@ -5077,6 +5089,19 @@ es:
       clicks_by_city: "Clics por ciudad"
       clicks_by_country: "Clics por país"
       clicks_over_time: "Clics a lo largo del tiempo"
+      history:
+        broadcast: "Campaña"
+        by_broadcast: "Clics por campaña"
+        by_week: "Clics por semana"
+        clicks: "Clics"
+        empty: "Ninguna campaña tiene todavía un clic en esta URL."
+        intro: "Esta URL en cada campaña y cada semana. Las versiones que solo difieren en parámetros utm, un #fragmento o una barra final cuentan como una sola URL."
+        sent_at: "Enviada"
+        title: "Historial"
+        unique: "Únicos"
+        versions:
+          one: "Suma %{count} versión rastreada de esta URL."
+          other: "Suma %{count} versiones rastreadas de esta URL."
       ip_address: "Dirección IP"
       location: "Ubicación"
       next: "Siguiente"
@@ -5098,6 +5123,10 @@ es:
       total_clicks: "Clics totales"
       unique_clicks: "Clics únicos"
       unknown_location: "Desconocida"
+    views:
+      history: "Historial"
+      index: "Todos los enlaces"
+      label: "Vistas de enlaces"
 
   maintenance_run:
     starting: "Iniciando: %{task}…"

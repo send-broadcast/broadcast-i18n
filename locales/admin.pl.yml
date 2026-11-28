@@ -5260,6 +5260,22 @@ pl:
   link_tracking:
     chart:
       clicks: "Kliknięcia"
+    history:
+      busiest_week: "Najaktywniejszy tydzień"
+      chart_title:
+        one: "Najczęściej klikany URL w tygodniu"
+        few: "%{count} najczęściej klikane URL-e w tygodniu"
+        many: "%{count} najczęściej klikanych URL-i w tygodniu"
+        other: "%{count} najczęściej klikanego URL-a w tygodniu"
+      clicks: "Kliknięcia"
+      empty: "Brak jeszcze kliknięć linków w tym okresie."
+      intro: "Najczęściej klikane URL-e z ostatnich %{weeks} tygodni. Wersje, które różnią się tylko parametrami utm, #fragmentem lub końcowym ukośnikiem, liczą się jako jeden URL."
+      title: "Historia linków"
+      week_of:
+        one: "Tydzień od %{date} (%{count} kliknięcie)"
+        few: "Tydzień od %{date} (%{count} kliknięcia)"
+        many: "Tydzień od %{date} (%{count} kliknięć)"
+        other: "Tydzień od %{date} (%{count} kliknięcia)"
     index:
       empty_heading: "Brak kliknięć w linki"
       empty_intro: "Analityka kliknięć w linki pojawi się tutaj, gdy odbiorcy zaczną klikać linki w twoich e-mailach."
@@ -5276,6 +5292,21 @@ pl:
       clicks_by_city: "Kliknięcia według miasta"
       clicks_by_country: "Kliknięcia według kraju"
       clicks_over_time: "Kliknięcia w czasie"
+      history:
+        broadcast: "Kampania"
+        by_broadcast: "Kliknięcia na kampanię"
+        by_week: "Kliknięcia na tydzień"
+        clicks: "Kliknięcia"
+        empty: "Żadna kampania nie ma jeszcze kliknięcia w ten URL."
+        intro: "Ten URL w każdej kampanii i w każdym tygodniu. Wersje, które różnią się tylko parametrami utm, #fragmentem lub końcowym ukośnikiem, liczą się jako jeden URL."
+        sent_at: "Wysłano"
+        title: "Historia"
+        unique: "Unikalne"
+        versions:
+          one: "Sumuje %{count} śledzoną wersję tego URL-a."
+          few: "Sumuje %{count} śledzone wersje tego URL-a."
+          many: "Sumuje %{count} śledzonych wersji tego URL-a."
+          other: "Sumuje %{count} śledzonej wersji tego URL-a."
       ip_address: "Adres IP"
       location: "Lokalizacja"
       next: "Następna"
@@ -5297,6 +5328,10 @@ pl:
       total_clicks: "Łącznie kliknięć"
       unique_clicks: "Unikalne kliknięcia"
       unknown_location: "Nieznana"
+    views:
+      history: "Historia"
+      index: "Wszystkie linki"
+      label: "Widoki linków"
 
   maintenance_run:
     starting: "Rozpoczynanie: %{task}…"

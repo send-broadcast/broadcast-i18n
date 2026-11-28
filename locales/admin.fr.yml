@@ -5061,6 +5061,18 @@ fr:
   link_tracking:
     chart:
       clicks: "Clics"
+    history:
+      busiest_week: "Semaine la plus active"
+      chart_title:
+        one: "L’URL la plus cliquée par semaine"
+        other: "Les %{count} URL les plus cliquées par semaine"
+      clicks: "Clics"
+      empty: "Aucun clic sur un lien pour cette période pour l’instant."
+      intro: "Les URL les plus cliquées des %{weeks} dernières semaines. Les versions qui ne diffèrent que par des paramètres utm, un #fragment ou une barre oblique finale comptent comme une seule URL."
+      title: "Historique des liens"
+      week_of:
+        one: "Semaine du %{date} (%{count} clic)"
+        other: "Semaine du %{date} (%{count} clics)"
     index:
       empty_heading: "Aucun clic sur les liens pour l'instant"
       empty_intro: "Les statistiques de clics apparaîtront ici dès que les destinataires commenceront à cliquer sur les liens de vos e-mails."
@@ -5077,6 +5089,19 @@ fr:
       clicks_by_city: "Clics par ville"
       clicks_by_country: "Clics par pays"
       clicks_over_time: "Clics dans le temps"
+      history:
+        broadcast: "Campagne"
+        by_broadcast: "Clics par campagne"
+        by_week: "Clics par semaine"
+        clicks: "Clics"
+        empty: "Aucune campagne n’a encore de clic sur cette URL."
+        intro: "Cette URL dans chaque campagne et chaque semaine. Les versions qui ne diffèrent que par des paramètres utm, un #fragment ou une barre oblique finale comptent comme une seule URL."
+        sent_at: "Envoyée"
+        title: "Historique"
+        unique: "Uniques"
+        versions:
+          one: "Additionne %{count} version suivie de cette URL."
+          other: "Additionne %{count} versions suivies de cette URL."
       ip_address: "Adresse IP"
       location: "Localisation"
       next: "Suivant"
@@ -5098,6 +5123,10 @@ fr:
       total_clicks: "Total des clics"
       unique_clicks: "Clics uniques"
       unknown_location: "Inconnue"
+    views:
+      history: "Historique"
+      index: "Tous les liens"
+      label: "Vues des liens"
 
   maintenance_run:
     starting: "Démarrage : %{task}…"

@@ -5060,6 +5060,18 @@ nb:
   link_tracking:
     chart:
       clicks: "Klikk"
+    history:
+      busiest_week: "Travleste uke"
+      chart_title:
+        one: "Topp-URL-en per uke"
+        other: "Topp %{count} URL-er per uke"
+      clicks: "Klikk"
+      empty: "Ingen lenkeklikk i denne perioden ennå."
+      intro: "De mest klikkede URL-ene de siste %{weeks} ukene. Versjoner som bare skiller seg i utm-parametere, et #fragment eller en avsluttende skråstrek, telles som én URL."
+      title: "Lenkehistorikk"
+      week_of:
+        one: "Uken fra %{date} (%{count} klikk)"
+        other: "Uken fra %{date} (%{count} klikk)"
     index:
       empty_heading: "Ingen lenkeklikk ennå"
       empty_intro: "Analyse av lenkeklikk vises her når mottakerne begynner å klikke på lenker i e-postene dine."
@@ -5076,6 +5088,19 @@ nb:
       clicks_by_city: "Klikk etter by"
       clicks_by_country: "Klikk etter land"
       clicks_over_time: "Klikk over tid"
+      history:
+        broadcast: "Kampanje"
+        by_broadcast: "Klikk per kampanje"
+        by_week: "Klikk per uke"
+        clicks: "Klikk"
+        empty: "Ingen kampanje har klikk på denne URL-en ennå."
+        intro: "Denne URL-en i hver kampanje og hver uke. Versjoner som bare skiller seg i utm-parametere, et #fragment eller en avsluttende skråstrek, telles som én URL."
+        sent_at: "Sendt"
+        title: "Historikk"
+        unique: "Unike"
+        versions:
+          one: "Legger sammen %{count} sporet versjon av denne URL-en."
+          other: "Legger sammen %{count} sporede versjoner av denne URL-en."
       ip_address: "IP-adresse"
       location: "Sted"
       next: "Neste"
@@ -5097,6 +5122,10 @@ nb:
       total_clicks: "Klikk totalt"
       unique_clicks: "Unike klikk"
       unknown_location: "Ukjent"
+    views:
+      history: "Historikk"
+      index: "Alle lenker"
+      label: "Lenkevisninger"
 
   maintenance_run:
     starting: "Starter: %{task}…"
