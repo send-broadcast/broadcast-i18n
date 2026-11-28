@@ -239,6 +239,11 @@ pl:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "musi należeć do tego samego kanału"
               must_be_a_confirmation_template: "musi być szablonem potwierdzenia"
+            automation_settings:
+              also_offer_channel_unknown: "Oferuj też: każdy kanał musi być innym aktywnym kanałem tej instalacji"
+              also_offer_too_many: "Oferuj też: najwyżej %{max} kanałów"
+              also_offer_label_too_long: "Oferuj też: etykieta może mieć najwyżej %{max} znaków"
+              also_offer_description_too_long: "Oferuj też: opis może mieć najwyżej %{max} znaków"
             cover_image:
               not_a_picture: "musi być plikiem JPEG, PNG, WebP lub GIF"
               too_large: "może mieć najwyżej 5 MB"
@@ -5577,6 +5582,12 @@ pl:
         turnstile_disabled: "Cloudflare Turnstile nie jest skonfigurowany"
       settings_form_fields:
         automation: "Automatyzacja"
+        also_offer: "Oferuj też"
+        also_offer_help: "Inne kanały, do których można się zapisać tym formularzem, najwyżej %{max}. Każdy pojawia się przed przyciskiem jako niezaznaczone pole. Ustawienie double opt-in powyżej dotyczy każdego kanału zaznaczonego przez odwiedzającego."
+        also_offer_none: "Nie zarządzasz żadnym innym aktywnym kanałem."
+        also_offer_label: "Etykieta dla %{channel} w formularzu"
+        also_offer_description: "Tekst dla %{channel} w formularzu"
+        also_offer_description_placeholder: "Tekst opcjonalny, np. Cotygodniowe oferty, w każdy piątek"
         add_tags: "Dodaj tagi"
         add_tags_help: "Tagi oddzielone przecinkami, które zostaną dodane subskrybentom"
         double_opt_in: "Double opt-in"

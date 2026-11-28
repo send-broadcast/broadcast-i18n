@@ -237,6 +237,11 @@ nb:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "må tilhøre samme kanal"
               must_be_a_confirmation_template: "må være en bekreftelsesmal"
+            automation_settings:
+              also_offer_channel_unknown: "Tilby også: hver kanal må være en annen aktiv kanal i denne installasjonen"
+              also_offer_too_many: "Tilby også: høyst %{max} kanaler"
+              also_offer_label_too_long: "Tilby også: en etikett kan ha høyst %{max} tegn"
+              also_offer_description_too_long: "Tilby også: en beskrivelse kan ha høyst %{max} tegn"
             cover_image:
               not_a_picture: "må være en JPEG-, PNG-, WebP- eller GIF-fil"
               too_large: "må være 5 MB eller mindre"
@@ -5353,6 +5358,12 @@ nb:
         turnstile_disabled: "Cloudflare Turnstile er ikke konfigurert"
       settings_form_fields:
         automation: "Automatisering"
+        also_offer: "Tilby også"
+        also_offer_help: "Andre kanaler man kan melde seg på med dette skjemaet, høyst %{max}. Hver vises før knappen som en avkrysningsboks uten hake. Innstillingen for dobbel opt-in ovenfor gjelder for hver kanal den besøkende krysser av."
+        also_offer_none: "Du administrerer ingen annen aktiv kanal."
+        also_offer_label: "Etikett for %{channel} i skjemaet"
+        also_offer_description: "Tekst for %{channel} i skjemaet"
+        also_offer_description_placeholder: "Valgfri tekst, f.eks. Ukentlige tilbud, hver fredag"
         add_tags: "Legg til tagger"
         add_tags_help: "Kommaseparerte tagger som legges til på abonnenter"
         double_opt_in: "Dobbel påmelding"

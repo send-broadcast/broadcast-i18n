@@ -218,6 +218,11 @@ en:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "must belong to the same channel"
               must_be_a_confirmation_template: "must be a confirmation template"
+            automation_settings:
+              also_offer_channel_unknown: "Also offer: each channel must be another active channel on this install"
+              also_offer_too_many: "Also offer: at most %{max} channels"
+              also_offer_label_too_long: "Also offer: a label can have at most %{max} characters"
+              also_offer_description_too_long: "Also offer: a description can have at most %{max} characters"
             cover_image:
               not_a_picture: "must be a JPEG, PNG, WebP or GIF file"
               too_large: "must be 5 MB or smaller"
@@ -5335,6 +5340,12 @@ en:
         turnstile_disabled: "Cloudflare Turnstile not configured"
       settings_form_fields:
         automation: "Automation"
+        also_offer: "Also offer"
+        also_offer_help: "Other channels people can join with this form, at most %{max}. Each shows as a checkbox before the button, not ticked. The double opt-in setting above applies to every channel the visitor ticks."
+        also_offer_none: "You manage no other active channel."
+        also_offer_label: "Label for %{channel} on the form"
+        also_offer_description: "Text for %{channel} on the form"
+        also_offer_description_placeholder: "Optional text, e.g. Weekly deals, every Friday"
         add_tags: "Add Tags"
         add_tags_help: "Comma-separated tags to add to subscribers"
         double_opt_in: "Double opt-in"

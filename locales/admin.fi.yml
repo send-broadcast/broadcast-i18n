@@ -238,6 +238,11 @@ fi:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "on kuuluttava samaan kanavaan"
               must_be_a_confirmation_template: "on oltava vahvistuspohja"
+            automation_settings:
+              also_offer_channel_unknown: "Tarjoa myös: jokaisen kanavan on oltava tämän asennuksen toinen aktiivinen kanava"
+              also_offer_too_many: "Tarjoa myös: enintään %{max} kanavaa"
+              also_offer_label_too_long: "Tarjoa myös: nimessä saa olla enintään %{max} merkkiä"
+              also_offer_description_too_long: "Tarjoa myös: kuvauksessa saa olla enintään %{max} merkkiä"
             cover_image:
               not_a_picture: "on oltava JPEG-, PNG-, WebP- tai GIF-tiedosto"
               too_large: "saa olla enintään 5 Mt"
@@ -5354,6 +5359,12 @@ fi:
         turnstile_disabled: "Cloudflare Turnstile ei määritetty"
       settings_form_fields:
         automation: "Automaatio"
+        also_offer: "Tarjoa myös"
+        also_offer_help: "Muut kanavat, jotka voi tilata tällä lomakkeella, enintään %{max}. Jokainen näkyy ennen painiketta valitsemattomana valintaruutuna. Yllä oleva kaksoisvahvistuksen asetus koskee jokaista kanavaa, jonka kävijä valitsee."
+        also_offer_none: "Et hallinnoi muita aktiivisia kanavia."
+        also_offer_label: "Kanavan %{channel} nimi lomakkeella"
+        also_offer_description: "Kanavan %{channel} teksti lomakkeella"
+        also_offer_description_placeholder: "Valinnainen teksti, esim. Viikon tarjoukset, joka perjantai"
         add_tags: "Lisää tunnisteita"
         add_tags_help: "Tilaajille lisättävät tunnisteet pilkuilla eroteltuina"
         double_opt_in: "Kaksoisvahvistus"

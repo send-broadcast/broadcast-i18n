@@ -237,6 +237,11 @@ da:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "skal tilhøre samme kanal"
               must_be_a_confirmation_template: "skal være en bekræftelsesskabelon"
+            automation_settings:
+              also_offer_channel_unknown: "Tilbyd også: hver kanal skal være en anden aktiv kanal i denne installation"
+              also_offer_too_many: "Tilbyd også: højst %{max} kanaler"
+              also_offer_label_too_long: "Tilbyd også: en etiket må højst have %{max} tegn"
+              also_offer_description_too_long: "Tilbyd også: en beskrivelse må højst have %{max} tegn"
             cover_image:
               not_a_picture: "skal være en JPEG-, PNG-, WebP- eller GIF-fil"
               too_large: "må højst være 5 MB"
@@ -5353,6 +5358,12 @@ da:
         turnstile_disabled: "Cloudflare Turnstile er ikke konfigureret"
       settings_form_fields:
         automation: "Automatisering"
+        also_offer: "Tilbyd også"
+        also_offer_help: "Andre kanaler, man kan tilmelde sig med denne formular, højst %{max}. Hver vises før knappen som et afkrydsningsfelt uden flueben. Indstillingen for dobbelt opt-in ovenfor gælder for hver kanal, den besøgende afkrydser."
+        also_offer_none: "Du administrerer ingen anden aktiv kanal."
+        also_offer_label: "Etiket for %{channel} i formularen"
+        also_offer_description: "Tekst for %{channel} i formularen"
+        also_offer_description_placeholder: "Valgfri tekst, f.eks. Ugentlige tilbud, hver fredag"
         add_tags: "Tilføj tags"
         add_tags_help: "Kommaseparerede tags, der tilføjes til abonnenter"
         double_opt_in: "Dobbelt opt-in"

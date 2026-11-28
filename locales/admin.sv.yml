@@ -237,6 +237,11 @@ sv:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "måste tillhöra samma kanal"
               must_be_a_confirmation_template: "måste vara en bekräftelsemall"
+            automation_settings:
+              also_offer_channel_unknown: "Erbjud även: varje kanal måste vara en annan aktiv kanal i den här installationen"
+              also_offer_too_many: "Erbjud även: högst %{max} kanaler"
+              also_offer_label_too_long: "Erbjud även: en etikett får ha högst %{max} tecken"
+              also_offer_description_too_long: "Erbjud även: en beskrivning får ha högst %{max} tecken"
             cover_image:
               not_a_picture: "måste vara en JPEG-, PNG-, WebP- eller GIF-fil"
               too_large: "får vara högst 5 MB"
@@ -5353,6 +5358,12 @@ sv:
         turnstile_disabled: "Cloudflare Turnstile är inte konfigurerat"
       settings_form_fields:
         automation: "Automatisering"
+        also_offer: "Erbjud även"
+        also_offer_help: "Andra kanaler som man kan prenumerera på med det här formuläret, högst %{max}. Varje kanal visas före knappen som en omarkerad kryssruta. Inställningen för dubbel opt-in ovan gäller för varje kanal som besökaren markerar."
+        also_offer_none: "Du hanterar ingen annan aktiv kanal."
+        also_offer_label: "Etikett för %{channel} i formuläret"
+        also_offer_description: "Text för %{channel} i formuläret"
+        also_offer_description_placeholder: "Valfri text, t.ex. Veckans erbjudanden, varje fredag"
         add_tags: "Lägg till taggar"
         add_tags_help: "Kommaseparerade taggar som läggs till på prenumeranter"
         double_opt_in: "Dubbel opt-in"

@@ -239,6 +239,11 @@ nl:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "moet bij hetzelfde kanaal horen"
               must_be_a_confirmation_template: "moet een bevestigingssjabloon zijn"
+            automation_settings:
+              also_offer_channel_unknown: "Ook aanbieden: elk kanaal moet een ander actief kanaal van deze installatie zijn"
+              also_offer_too_many: "Ook aanbieden: maximaal %{max} kanalen"
+              also_offer_label_too_long: "Ook aanbieden: een label mag maximaal %{max} tekens hebben"
+              also_offer_description_too_long: "Ook aanbieden: een beschrijving mag maximaal %{max} tekens hebben"
             cover_image:
               not_a_picture: "moet een JPEG-, PNG-, WebP- of GIF-bestand zijn"
               too_large: "mag hoogstens 5 MB zijn"
@@ -5355,6 +5360,12 @@ nl:
         turnstile_disabled: "Cloudflare Turnstile niet geconfigureerd"
       settings_form_fields:
         automation: "Automatisering"
+        also_offer: "Ook aanbieden"
+        also_offer_help: "Andere kanalen waarop men zich met dit formulier kan abonneren, maximaal %{max}. Elk kanaal verschijnt vóór de knop als een niet-aangevinkt vakje. De double-opt-in-instelling hierboven geldt voor elk kanaal dat de bezoeker aanvinkt."
+        also_offer_none: "U beheert geen ander actief kanaal."
+        also_offer_label: "Label voor %{channel} op het formulier"
+        also_offer_description: "Tekst voor %{channel} op het formulier"
+        also_offer_description_placeholder: "Optionele tekst, bijv. Wekelijkse aanbiedingen, elke vrijdag"
         add_tags: "Tags toevoegen"
         add_tags_help: "Door komma's gescheiden tags om aan abonnees toe te voegen"
         double_opt_in: "Double opt-in"

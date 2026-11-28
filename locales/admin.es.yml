@@ -238,6 +238,11 @@ es:
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "debe pertenecer al mismo canal"
               must_be_a_confirmation_template: "debe ser una plantilla de confirmación"
+            automation_settings:
+              also_offer_channel_unknown: "Ofrecer también: cada canal debe ser otro canal activo de esta instalación"
+              also_offer_too_many: "Ofrecer también: %{max} canales como máximo"
+              also_offer_label_too_long: "Ofrecer también: una etiqueta puede tener como máximo %{max} caracteres"
+              also_offer_description_too_long: "Ofrecer también: una descripción puede tener como máximo %{max} caracteres"
             cover_image:
               not_a_picture: "debe ser un archivo JPEG, PNG, WebP o GIF"
               too_large: "debe ocupar 5 MB o menos"
@@ -5354,6 +5359,12 @@ es:
         turnstile_disabled: "Cloudflare Turnstile sin configurar"
       settings_form_fields:
         automation: "Automatización"
+        also_offer: "Ofrecer también"
+        also_offer_help: "Otros canales a los que se puede suscribir con este formulario, %{max} como máximo. Cada uno aparece antes del botón como una casilla sin marcar. El ajuste de doble opt-in de arriba se aplica a cada canal que marque el visitante."
+        also_offer_none: "No gestionas ningún otro canal activo."
+        also_offer_label: "Etiqueta de %{channel} en el formulario"
+        also_offer_description: "Texto de %{channel} en el formulario"
+        also_offer_description_placeholder: "Texto opcional, p. ej. Ofertas semanales, cada viernes"
         add_tags: "Añadir etiquetas"
         add_tags_help: "Etiquetas separadas por comas que se añadirán a los suscriptores"
         double_opt_in: "Doble confirmación"
