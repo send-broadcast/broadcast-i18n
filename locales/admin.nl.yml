@@ -180,6 +180,10 @@ nl:
               logo_width_must_be_between_and: "logobreedte moet tussen %{min} en %{max} pixels liggen"
               social_links_must_be_http_s: "sociale links moeten http(s)-URL's zijn"
               color_must_be_hex: "kleur %{setting} moet een hexwaarde zijn, zoals #2563eb"
+            favicon:
+              favicon_must_be_square: "moet vierkant zijn (even breed als hoog)"
+              favicon_too_small: "moet minstens %{min} pixels breed zijn"
+              favicon_unreadable: "is geen leesbaar PNG-bestand"
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "moet bij hetzelfde kanaal horen"
               must_be_a_confirmation_template: "moet een bevestigingssjabloon zijn"
@@ -6662,6 +6666,10 @@ nl:
         library_error: "Kan de bibliotheek niet laden. Probeer het opnieuw."
         logo_width: "Logobreedte (px)"
         logo_width_help: "Hoe breed het logo in e-mails en op pagina's in je huisstijl wordt getoond. Een headerblok kan dit overschrijven."
+        favicon: "Favicon"
+        favicon_preview: "Voorbeeld van de favicon"
+        favicon_help: "Het pictogram in het browsertabblad van de openbare pagina's van dit kanaal: aanmeldformulieren, bevestiging, afmeld- en voorkeurspagina's en het webarchief. PNG (vierkant, minstens 16 px), SVG of ICO, kleiner dan 1 MB. Zonder favicon gebruiken de pagina's het logo."
+        remove_favicon: "De favicon verwijderen"
         website: "Website"
         website_help: "Waar het logo naartoe linkt."
         social_links: "Sociale links"

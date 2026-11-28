@@ -178,6 +178,10 @@ sv:
               logo_width_must_be_between_and: "logotypens bredd måste vara mellan %{min} och %{max} pixlar"
               social_links_must_be_http_s: "sociala länkar måste vara http(s)-URL:er"
               color_must_be_hex: "färgen %{setting} måste vara ett hexvärde, till exempel #2563eb"
+            favicon:
+              favicon_must_be_square: "måste vara kvadratisk (samma bredd och höjd)"
+              favicon_too_small: "måste vara minst %{min} pixlar bred"
+              favicon_unreadable: "är inte en läsbar PNG-fil"
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "måste tillhöra samma kanal"
               must_be_a_confirmation_template: "måste vara en bekräftelsemall"
@@ -6660,6 +6664,10 @@ sv:
         library_error: "Det gick inte att läsa in biblioteket. Försök igen."
         logo_width: "Logotypens bredd (px)"
         logo_width_help: "Hur bred logotypen visas i mejl och på varumärkta sidor. Ett sidhuvudblock kan åsidosätta den."
+        favicon: "Favicon"
+        favicon_preview: "Förhandsvisning av favicon"
+        favicon_help: "Ikonen i webbläsarfliken på denna kanals offentliga sidor: registreringsformulär, bekräftelse, avregistrerings- och inställningssidor samt webbarkivet. PNG (kvadratisk, minst 16 px), SVG eller ICO, under 1 MB. Utan favicon använder sidorna logotypen."
+        remove_favicon: "Ta bort favicon"
         website: "Webbplats"
         website_help: "Dit logotypen länkar."
         social_links: "Sociala länkar"

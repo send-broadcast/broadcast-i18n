@@ -178,6 +178,10 @@ da:
               logo_width_must_be_between_and: "logobredden skal være mellem %{min} og %{max} pixels"
               social_links_must_be_http_s: "sociale links skal være http(s)-URL'er"
               color_must_be_hex: "farven %{setting} skal være en hexværdi som #2563eb"
+            favicon:
+              favicon_must_be_square: "skal være kvadratisk (samme bredde og højde)"
+              favicon_too_small: "skal være mindst %{min} pixels bred"
+              favicon_unreadable: "er ikke en PNG-fil, der kan læses"
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "skal tilhøre samme kanal"
               must_be_a_confirmation_template: "skal være en bekræftelsesskabelon"
@@ -6660,6 +6664,10 @@ da:
         library_error: "Biblioteket kunne ikke indlæses. Prøv igen."
         logo_width: "Logobredde (px)"
         logo_width_help: "Hvor bredt logoet vises i e-mails og på brandede sider. En sidehovedblok kan tilsidesætte det."
+        favicon: "Favicon"
+        favicon_preview: "Forhåndsvisning af favicon"
+        favicon_help: "Ikonet i browserfanen på denne kanals offentlige sider: tilmeldingsformularer, bekræftelse, afmeldings- og præferencesider samt webarkivet. PNG (kvadratisk, mindst 16 px), SVG eller ICO, under 1 MB. Uden favicon bruger siderne logoet."
+        remove_favicon: "Fjern favicon"
         website: "Website"
         website_help: "Hvor logoet linker til."
         social_links: "Sociale links"

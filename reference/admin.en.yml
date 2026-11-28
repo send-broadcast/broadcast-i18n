@@ -162,6 +162,10 @@ en:
               logo_width_must_be_between_and: "logo width must be between %{min} and %{max} pixels"
               social_links_must_be_http_s: "social links must be http(s) URLs"
               color_must_be_hex: "%{setting} color must be a hex value such as #2563eb"
+            favicon:
+              favicon_must_be_square: "must be square (the same width and height)"
+              favicon_too_small: "must be at least %{min} pixels wide"
+              favicon_unreadable: "is not a PNG file that can be read"
         channel_dns_check:
           attributes:
             manual_dkim_selectors:
@@ -6703,6 +6707,10 @@ en:
         library_error: "Couldn't load the library. Try again."
         logo_width: "Logo width (px)"
         logo_width_help: "How wide the logo is shown in emails and on branded pages. A header block can override it."
+        favicon: "Favicon"
+        favicon_preview: "Favicon preview"
+        favicon_help: "The icon in the browser tab of this channel's public pages: sign-up forms, confirmation, unsubscribe and preference pages, and the web archive. PNG (square, at least 16 px), SVG or ICO, under 1 MB. With no favicon, the pages use the logo."
+        remove_favicon: "Remove the favicon"
         website: "Website"
         website_help: "Where the logo links to."
         social_links: "Social links"

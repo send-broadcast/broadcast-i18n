@@ -179,6 +179,10 @@ fr:
               logo_width_must_be_between_and: "la largeur du logo doit être comprise entre %{min} et %{max} pixels"
               social_links_must_be_http_s: "les liens sociaux doivent être des URL http(s)"
               color_must_be_hex: "la couleur %{setting} doit être une valeur hexadécimale comme #2563eb"
+            favicon:
+              favicon_must_be_square: "doit être carré (même largeur et même hauteur)"
+              favicon_too_small: "doit faire au moins %{min} pixels de large"
+              favicon_unreadable: "n'est pas un fichier PNG lisible"
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "doit appartenir au même canal"
               must_be_a_confirmation_template: "doit être un modèle de confirmation"
@@ -6661,6 +6665,10 @@ fr:
         library_error: "Impossible de charger la bibliothèque. Réessayez."
         logo_width: "Largeur du logo (px)"
         logo_width_help: "Largeur d'affichage du logo dans les e-mails et sur les pages à vos couleurs. Un bloc En-tête peut la remplacer."
+        favicon: "Favicon"
+        favicon_preview: "Aperçu du favicon"
+        favicon_help: "L'icône de l'onglet du navigateur sur les pages publiques de ce canal : formulaires d'inscription, confirmation, pages de désinscription et de préférences, et archives web. PNG (carré, au moins 16 px), SVG ou ICO, moins de 1 Mo. Sans favicon, les pages utilisent le logo."
+        remove_favicon: "Retirer le favicon"
         website: "Site web"
         website_help: "Destination du lien du logo."
         social_links: "Réseaux sociaux"

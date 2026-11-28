@@ -179,6 +179,10 @@ fi:
               logo_width_must_be_between_and: "logon leveyden on oltava %{min} ja %{max} pikselin välillä"
               social_links_must_be_http_s: "somelinkkien on oltava http(s)-URL-osoitteita"
               color_must_be_hex: "värin %{setting} on oltava heksadesimaaliarvo, esimerkiksi #2563eb"
+            favicon:
+              favicon_must_be_square: "on oltava neliö (sama leveys ja korkeus)"
+              favicon_too_small: "on oltava vähintään %{min} pikseliä leveä"
+              favicon_unreadable: "ei ole luettava PNG-tiedosto"
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "on kuuluttava samaan kanavaan"
               must_be_a_confirmation_template: "on oltava vahvistuspohja"
@@ -6661,6 +6665,10 @@ fi:
         library_error: "Kirjaston lataaminen epäonnistui. Yritä uudelleen."
         logo_width: "Logon leveys (px)"
         logo_width_help: "Kuinka leveänä logo näytetään sähköposteissa ja brändätyillä sivuilla. Ylätunniste-lohko voi ohittaa tämän."
+        favicon: "Favicon"
+        favicon_preview: "Faviconin esikatselu"
+        favicon_help: "Kuvake selaimen välilehdessä tämän kanavan julkisilla sivuilla: tilauslomakkeet, vahvistus, tilauksen peruutus- ja asetussivut sekä verkkoarkisto. PNG (neliö, vähintään 16 px), SVG tai ICO, alle 1 Mt. Ilman faviconia sivut käyttävät logoa."
+        remove_favicon: "Poista favicon"
         website: "Verkkosivusto"
         website_help: "Minne logo linkittää."
         social_links: "Sosiaalisen median linkit"

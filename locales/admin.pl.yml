@@ -180,6 +180,10 @@ pl:
               logo_width_must_be_between_and: "szerokość logo musi wynosić od %{min} do %{max} pikseli"
               social_links_must_be_http_s: "linki społecznościowe muszą być adresami URL http(s)"
               color_must_be_hex: "kolor %{setting} musi być wartością szesnastkową, np. #2563eb"
+            favicon:
+              favicon_must_be_square: "musi być kwadratowy (ta sama szerokość i wysokość)"
+              favicon_too_small: "musi mieć co najmniej %{min} pikseli szerokości"
+              favicon_unreadable: "nie jest czytelnym plikiem PNG"
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "musi należeć do tego samego kanału"
               must_be_a_confirmation_template: "musi być szablonem potwierdzenia"
@@ -6904,6 +6908,10 @@ pl:
         library_error: "Nie udało się wczytać biblioteki. Spróbuj ponownie."
         logo_width: "Szerokość logo (px)"
         logo_width_help: "Szerokość, z jaką logo jest wyświetlane w e-mailach i na stronach z marką. Blok nagłówka może ją zastąpić."
+        favicon: "Favicon"
+        favicon_preview: "Podgląd faviconu"
+        favicon_help: "Ikona na karcie przeglądarki na publicznych stronach tego kanału: formularze zapisu, potwierdzenie, strony wypisania i preferencji oraz archiwum internetowe. PNG (kwadratowy, co najmniej 16 px), SVG lub ICO, poniżej 1 MB. Bez faviconu strony używają logo."
+        remove_favicon: "Usuń favicon"
         website: "Strona internetowa"
         website_help: "Dokąd prowadzi logo."
         social_links: "Linki społecznościowe"

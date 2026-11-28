@@ -178,6 +178,10 @@ nb:
               logo_width_must_be_between_and: "logobredden må være mellom %{min} og %{max} piksler"
               social_links_must_be_http_s: "lenker til sosiale medier må være http(s)-URL-er"
               color_must_be_hex: "fargen %{setting} må være en heksadesimal verdi, for eksempel #2563eb"
+            favicon:
+              favicon_must_be_square: "må være kvadratisk (samme bredde og høyde)"
+              favicon_too_small: "må være minst %{min} piksler bred"
+              favicon_unreadable: "er ikke en PNG-fil som kan leses"
             confirmation_reminder_template:
               must_belong_to_the_same_channel: "må tilhøre samme kanal"
               must_be_a_confirmation_template: "må være en bekreftelsesmal"
@@ -6660,6 +6664,10 @@ nb:
         library_error: "Kunne ikke laste inn biblioteket. Prøv igjen."
         logo_width: "Logobredde (px)"
         logo_width_help: "Hvor bred logoen vises i e-poster og på sider med merkevaren. En topptekstblokk kan overstyre den."
+        favicon: "Favicon"
+        favicon_preview: "Forhåndsvisning av favicon"
+        favicon_help: "Ikonet i nettleserfanen på de offentlige sidene til denne kanalen: påmeldingsskjemaer, bekreftelse, avmeldings- og innstillingssider og nettarkivet. PNG (kvadratisk, minst 16 px), SVG eller ICO, under 1 MB. Uten favicon bruker sidene logoen."
+        remove_favicon: "Fjern favicon"
         website: "Nettsted"
         website_help: "Hvor logoen lenker til."
         social_links: "Sosiale lenker"
