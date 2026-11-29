@@ -325,6 +325,7 @@ fi:
         overlaps_included: "eivät voi sisältää segmenttiä, joka on myös yleisössä"
         is_not_a_block_document: "ei ole lohkodokumentti"
         subscribe_link_channel_not_allowed: "sisältää tilauslinkin kanavaan, jota et voi hallita: %{channels}"
+        subscribe_link_needs_channel: "käyttää subscribe_links-tagia ilman kanavan tunnusta tai slugia; kirjoita {{ subscribe_links.<kanavan tunnus> }}"
         is_not_valid_json: "ei ole kelvollista JSONia"
         must_be_an_object: "on oltava objekti"
         has_an_unknown_setting: "sisältää tuntemattoman asetuksen: %{key}"

@@ -326,6 +326,7 @@ pl:
         overlaps_included: "nie mogą zawierać segmentu, który jest też w grupie odbiorców"
         is_not_a_block_document: "nie jest dokumentem bloków"
         subscribe_link_channel_not_allowed: "zawiera link do zapisu na kanał, którym nie możesz zarządzać: %{channels}"
+        subscribe_link_needs_channel: "używa subscribe_links bez ID ani sluga kanału; wpisz {{ subscribe_links.<ID kanału> }}"
         is_not_valid_json: "nie jest prawidłowym JSON-em"
         must_be_an_object: "musi być obiektem"
         has_an_unknown_setting: "ma nieznane ustawienie: %{key}"

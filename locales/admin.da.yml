@@ -324,6 +324,7 @@ da:
         overlaps_included: "kan ikke indeholde et segment, der også er i målgruppen"
         is_not_a_block_document: "er ikke et blokdokument"
         subscribe_link_channel_not_allowed: "har et tilmeldingslink til en kanal, du ikke kan administrere: %{channels}"
+        subscribe_link_needs_channel: "bruger subscribe_links uden et kanal-id eller en slug; skriv {{ subscribe_links.<kanal-id> }}"
         is_not_valid_json: "er ikke gyldig JSON"
         must_be_an_object: "skal være et objekt"
         has_an_unknown_setting: "har en ukendt indstilling: %{key}"

@@ -326,6 +326,7 @@ nl:
         overlaps_included: "mogen geen segment bevatten dat ook in de doelgroep zit"
         is_not_a_block_document: "is geen blokdocument"
         subscribe_link_channel_not_allowed: "bevat een aanmeldlink naar een kanaal dat je niet kunt beheren: %{channels}"
+        subscribe_link_needs_channel: "gebruikt subscribe_links zonder kanaal-ID of slug; schrijf {{ subscribe_links.<kanaal-ID> }}"
         is_not_valid_json: "is geen geldige JSON"
         must_be_an_object: "moet een object zijn"
         has_an_unknown_setting: "heeft een onbekende instelling: %{key}"

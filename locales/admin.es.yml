@@ -325,6 +325,7 @@ es:
         overlaps_included: "no pueden incluir un segmento que también está en el público"
         is_not_a_block_document: "no es un documento de bloques"
         subscribe_link_channel_not_allowed: "tiene un enlace de suscripción a un canal que no puedes gestionar: %{channels}"
+        subscribe_link_needs_channel: "usa subscribe_links sin un ID o slug de canal; escribe {{ subscribe_links.<ID del canal> }}"
         is_not_valid_json: "no es un JSON válido"
         must_be_an_object: "debe ser un objeto"
         has_an_unknown_setting: "tiene un ajuste desconocido: %{key}"
