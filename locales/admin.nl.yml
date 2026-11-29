@@ -687,6 +687,8 @@ nl:
         backups_description: "Back-ups maken en beheren"
         storage: "Opslag"
         storage_description: "Opslaglocatie voor bestanden instellen"
+        geolocation: "Geolocatie"
+        geolocation_description: "Kliklocatie uit een lokale database"
         license: "Licentie"
         security: "Beveiliging"
         security_description: "Beleid voor tweestapsverificatie"
@@ -893,6 +895,54 @@ nl:
       test_connection:
         success: "Verbinding geslaagd. De bucket is bereikbaar."
         failure: "Verbinding mislukt: %{error}"
+    geolocation:
+      show:
+        title: "Geolocatie"
+        meta_description: "De lokale database voor de locatie van linkklikken"
+        heading: "Kliklocatie"
+        intro: "Broadcast toont het land, de regio en de stad van elke klik op een link. Het zoekt ze op in een database op deze server."
+        privacy: "De opzoeking is lokaal. Geen enkel IP-adres van een abonnee verlaat deze server."
+        download_note: "De database komt van DB-IP. Een download vraagt één bestand op bij download.db-ip.com en verstuurt geen gegevens over jou of je abonnees. Zonder database hebben klikken geen locatie."
+        learn_more: "Hoe kliklocatie werkt"
+        database: "Database"
+        editions:
+          city:
+            name: "Stedendatabase"
+            help: "Land, regio en stad. Een download van ongeveer 60 MB die ongeveer 130 MB schijfruimte gebruikt."
+          country:
+            name: "Landendatabase"
+            help: "Alleen het land. Een download van ongeveer 4 MB die ongeveer 9 MB schijfruimte gebruikt."
+        auto_update: "De database elke maand bijwerken"
+        auto_update_help: "DB-IP publiceert elke maand een nieuw bestand. Als dit aan staat, vraagt Broadcast één keer per dag bij download.db-ip.com en downloadt het bestand als het nieuw is. Als dit uit staat, neemt Broadcast alleen contact op met DB-IP wanneer je een download start."
+        save_and_download: "Opslaan en downloaden"
+        download_now: "Het nieuwste bestand nu downloaden"
+        remove: "De database verwijderen"
+        remove_help: "Klikken behouden de locatie die ze hebben."
+        release: "Uitgave"
+        downloaded: "Gedownload"
+        size: "Grootte op schijf"
+        status:
+          none: "Geen database."
+          none_body: "Klikken hebben geen locatie. Selecteer een database en download die om kliklocatie in te schakelen."
+          downloading: "Download bezig."
+          downloading_body: "Broadcast downloadt: %{database}. Deze pagina toont het resultaat wanneer het klaar is."
+          ready: "Geïnstalleerd."
+          ready_body: "Nieuwe klikken krijgen hun locatie uit: %{database}."
+          failed: "De download is mislukt."
+          failed_unknown: "Er is geen reden vastgelegd."
+          failed_body: "Controleer of deze server download.db-ip.com kan bereiken en download daarna opnieuw."
+          update_failed: "De laatste maandelijkse update is mislukt: %{error}"
+          missing: "Het bestand staat niet in de opslagmap."
+          missing_body: "Klikken hebben geen locatie. Download de database opnieuw."
+      update:
+        choose_a_database: "Selecteer een database."
+        download_started: "De download is gestart."
+        saved: "Geolocatie-instellingen opgeslagen."
+      download:
+        started: "De download is gestart."
+        no_database: "Selecteer eerst een database."
+      destroy:
+        removed: "De database is verwijderd. Kliklocatie staat uit."
     storage:
       show:
         subtitle: "Stel de bestandsopslag voor uploads en assets in."
@@ -4857,6 +4907,7 @@ nl:
           check_for_updates: "Controleren op updates"
           backups: "Back-ups"
           storage: "Opslag"
+          geolocation: "Geolocatie"
           license: "Licentie"
           license_key: "Licentiesleutel"
           api_management: "API-beheer"
@@ -8579,6 +8630,9 @@ nl:
         cancel: "Annuleren"
 
   shared:
+    click_location_note:
+      "off": "Kliklocatie staat uit. Broadcast zoekt die op in een database op deze server, en er is geen database geïnstalleerd."
+      set_up: "Geolocatie instellen"
     confirm_dialog:
       title: "Bevestig dit"
       confirm: "Bevestigen"

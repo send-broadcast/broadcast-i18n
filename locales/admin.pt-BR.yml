@@ -685,6 +685,8 @@ pt-BR:
         backups_description: "Crie e gerencie backups"
         storage: "Armazenamento"
         storage_description: "Configure o local de armazenamento dos arquivos"
+        geolocation: "Geolocalização"
+        geolocation_description: "Localização dos cliques a partir de um banco de dados local"
         license: "Licença"
         security: "Segurança"
         security_description: "Política de autenticação de dois fatores"
@@ -891,6 +893,54 @@ pt-BR:
       test_connection:
         success: "Conexão bem-sucedida. O bucket está acessível."
         failure: "Falha na conexão: %{error}"
+    geolocation:
+      show:
+        title: "Geolocalização"
+        meta_description: "O banco de dados local para a localização dos cliques em links"
+        heading: "Localização dos cliques"
+        intro: "O Broadcast mostra o país, a região e a cidade de cada clique em um link. Ele os encontra em um banco de dados neste servidor."
+        privacy: "A consulta é local. Nenhum endereço IP de assinante sai deste servidor."
+        download_note: "O banco de dados vem da DB-IP. Um download pede um arquivo a download.db-ip.com e não envia dados sobre você nem sobre seus assinantes. Sem banco de dados, os cliques não têm localização."
+        learn_more: "Como funciona a localização dos cliques"
+        database: "Banco de dados"
+        editions:
+          city:
+            name: "Banco de dados de cidades"
+            help: "País, região e cidade. Um download de cerca de 60 MB que ocupa cerca de 130 MB de espaço em disco."
+          country:
+            name: "Banco de dados de países"
+            help: "Somente o país. Um download de cerca de 4 MB que ocupa cerca de 9 MB de espaço em disco."
+        auto_update: "Atualizar o banco de dados todo mês"
+        auto_update_help: "A DB-IP publica um novo arquivo todo mês. Quando esta opção está ativada, o Broadcast consulta download.db-ip.com uma vez por dia e baixa o arquivo quando ele é novo. Quando está desativada, o Broadcast só entra em contato com a DB-IP quando você inicia um download."
+        save_and_download: "Salvar e baixar"
+        download_now: "Baixar o arquivo mais recente agora"
+        remove: "Remover o banco de dados"
+        remove_help: "Os cliques mantêm a localização que têm."
+        release: "Versão"
+        downloaded: "Baixado"
+        size: "Tamanho em disco"
+        status:
+          none: "Nenhum banco de dados."
+          none_body: "Os cliques não têm localização. Selecione um banco de dados e baixe-o para ativar a localização dos cliques."
+          downloading: "Download em andamento."
+          downloading_body: "O Broadcast está baixando: %{database}. Esta página mostra o resultado quando terminar."
+          ready: "Instalado."
+          ready_body: "Os novos cliques recebem a localização de: %{database}."
+          failed: "O download falhou."
+          failed_unknown: "Nenhum motivo foi registrado."
+          failed_body: "Verifique se este servidor consegue acessar download.db-ip.com e baixe novamente."
+          update_failed: "A última atualização mensal falhou: %{error}"
+          missing: "O arquivo não está na pasta de armazenamento."
+          missing_body: "Os cliques não têm localização. Baixe o banco de dados novamente."
+      update:
+        choose_a_database: "Selecione um banco de dados."
+        download_started: "O download começou."
+        saved: "Configurações de geolocalização salvas."
+      download:
+        started: "O download começou."
+        no_database: "Selecione primeiro um banco de dados."
+      destroy:
+        removed: "O banco de dados foi removido. A localização dos cliques está desativada."
     storage:
       show:
         subtitle: "Configure o armazenamento de arquivos para uploads e recursos."
@@ -4855,6 +4905,7 @@ pt-BR:
           check_for_updates: "Verificar atualizações"
           backups: "Backups"
           storage: "Armazenamento"
+          geolocation: "Geolocalização"
           license: "Licença"
           license_key: "Chave de licença"
           api_management: "Gerenciamento da API"
@@ -8577,6 +8628,9 @@ pt-BR:
         cancel: "Cancelar"
 
   shared:
+    click_location_note:
+      "off": "A localização dos cliques está desativada. O Broadcast a encontra em um banco de dados neste servidor, e nenhum banco de dados está instalado."
+      set_up: "Configurar a geolocalização"
     confirm_dialog:
       title: "Confirme"
       confirm: "Confirmar"

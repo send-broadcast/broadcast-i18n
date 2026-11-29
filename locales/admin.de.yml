@@ -687,6 +687,8 @@ de:
         backups_description: "Backups erstellen und verwalten"
         storage: "Speicher"
         storage_description: "Speicherort für Dateien konfigurieren"
+        geolocation: "Geolokalisierung"
+        geolocation_description: "Klick-Standort aus einer lokalen Datenbank"
         license: "Lizenz"
         security: "Sicherheit"
         security_description: "Richtlinie für Zwei-Faktor-Authentifizierung"
@@ -893,6 +895,54 @@ de:
       test_connection:
         success: "Verbindung erfolgreich. Der Bucket ist erreichbar."
         failure: "Verbindung fehlgeschlagen: %{error}"
+    geolocation:
+      show:
+        title: "Geolokalisierung"
+        meta_description: "Die lokale Datenbank für den Standort von Link-Klicks"
+        heading: "Klick-Standort"
+        intro: "Broadcast zeigt Land, Region und Stadt jedes Link-Klicks. Es ermittelt sie in einer Datenbank auf diesem Server."
+        privacy: "Die Abfrage erfolgt lokal. Keine IP-Adresse eines Abonnenten verlässt diesen Server."
+        download_note: "Die Datenbank stammt von DB-IP. Ein Download fragt bei download.db-ip.com eine Datei an und sendet keine Daten über Sie oder Ihre Abonnenten. Ohne Datenbank haben Klicks keinen Standort."
+        learn_more: "So funktioniert der Klick-Standort"
+        database: "Datenbank"
+        editions:
+          city:
+            name: "Städte-Datenbank"
+            help: "Land, Region und Stadt. Ein Download von etwa 60 MB, der etwa 130 MB Speicherplatz belegt."
+          country:
+            name: "Länder-Datenbank"
+            help: "Nur das Land. Ein Download von etwa 4 MB, der etwa 9 MB Speicherplatz belegt."
+        auto_update: "Datenbank jeden Monat aktualisieren"
+        auto_update_help: "DB-IP veröffentlicht jeden Monat eine neue Datei. Ist diese Option aktiv, fragt Broadcast einmal täglich bei download.db-ip.com an und lädt die Datei herunter, wenn sie neu ist. Ist sie nicht aktiv, kontaktiert Broadcast DB-IP nur, wenn Sie einen Download starten."
+        save_and_download: "Speichern und herunterladen"
+        download_now: "Neueste Datei jetzt herunterladen"
+        remove: "Datenbank entfernen"
+        remove_help: "Klicks behalten ihren bisherigen Standort."
+        release: "Ausgabe"
+        downloaded: "Heruntergeladen"
+        size: "Größe auf dem Datenträger"
+        status:
+          none: "Keine Datenbank."
+          none_body: "Klicks haben keinen Standort. Wählen Sie eine Datenbank und laden Sie sie herunter, um den Klick-Standort einzuschalten."
+          downloading: "Download läuft."
+          downloading_body: "Broadcast lädt herunter: %{database}. Diese Seite zeigt das Ergebnis, sobald der Download fertig ist."
+          ready: "Installiert."
+          ready_body: "Neue Klicks erhalten ihren Standort aus: %{database}."
+          failed: "Der Download ist fehlgeschlagen."
+          failed_unknown: "Es wurde kein Grund aufgezeichnet."
+          failed_body: "Prüfen Sie, ob dieser Server download.db-ip.com erreichen kann, und starten Sie den Download erneut."
+          update_failed: "Die letzte monatliche Aktualisierung ist fehlgeschlagen: %{error}"
+          missing: "Die Datei befindet sich nicht im Speicherordner."
+          missing_body: "Klicks haben keinen Standort. Laden Sie die Datenbank erneut herunter."
+      update:
+        choose_a_database: "Wählen Sie eine Datenbank."
+        download_started: "Der Download wurde gestartet."
+        saved: "Einstellungen zur Geolokalisierung gespeichert."
+      download:
+        started: "Der Download wurde gestartet."
+        no_database: "Wählen Sie zuerst eine Datenbank."
+      destroy:
+        removed: "Die Datenbank wurde entfernt. Der Klick-Standort ist ausgeschaltet."
     storage:
       show:
         subtitle: "Speichereinstellungen für Uploads und Assets konfigurieren."
@@ -4857,6 +4907,7 @@ de:
           check_for_updates: "Nach Updates suchen"
           backups: "Backups"
           storage: "Speicher"
+          geolocation: "Geolokalisierung"
           license: "Lizenz"
           license_key: "Lizenzschlüssel"
           api_management: "API-Verwaltung"
@@ -8579,6 +8630,9 @@ de:
         cancel: "Abbrechen"
 
   shared:
+    click_location_note:
+      "off": "Der Klick-Standort ist ausgeschaltet. Broadcast ermittelt ihn in einer Datenbank auf diesem Server, und es ist keine Datenbank installiert."
+      set_up: "Geolokalisierung einrichten"
     confirm_dialog:
       title: "Bitte bestätigen"
       confirm: "Bestätigen"

@@ -686,6 +686,8 @@ fr:
         backups_description: "Créer et gérer des sauvegardes"
         storage: "Stockage"
         storage_description: "Configurer l'emplacement de stockage des fichiers"
+        geolocation: "Géolocalisation"
+        geolocation_description: "Localisation des clics à partir d'une base de données locale"
         license: "Licence"
         security: "Sécurité"
         security_description: "Politique d'authentification à deux facteurs"
@@ -892,6 +894,54 @@ fr:
       test_connection:
         success: "Connexion réussie. Le bucket est accessible."
         failure: "Échec de la connexion : %{error}"
+    geolocation:
+      show:
+        title: "Géolocalisation"
+        meta_description: "La base de données locale pour la localisation des clics sur les liens"
+        heading: "Localisation des clics"
+        intro: "Broadcast affiche le pays, la région et la ville de chaque clic sur un lien. Il les trouve dans une base de données sur ce serveur."
+        privacy: "La recherche est locale. Aucune adresse IP d'abonné ne quitte ce serveur."
+        download_note: "La base de données provient de DB-IP. Un téléchargement demande un fichier à download.db-ip.com et n'envoie aucune donnée sur vous ou vos abonnés. Sans base de données, les clics n'ont pas de localisation."
+        learn_more: "Comment fonctionne la localisation des clics"
+        database: "Base de données"
+        editions:
+          city:
+            name: "Base de données des villes"
+            help: "Pays, région et ville. Un téléchargement d'environ 60 Mo qui occupe environ 130 Mo d'espace disque."
+          country:
+            name: "Base de données des pays"
+            help: "Pays uniquement. Un téléchargement d'environ 4 Mo qui occupe environ 9 Mo d'espace disque."
+        auto_update: "Mettre à jour la base de données chaque mois"
+        auto_update_help: "DB-IP publie un nouveau fichier chaque mois. Lorsque cette option est activée, Broadcast interroge download.db-ip.com une fois par jour et télécharge le fichier lorsqu'il est nouveau. Lorsqu'elle est désactivée, Broadcast ne contacte DB-IP que lorsque vous lancez un téléchargement."
+        save_and_download: "Enregistrer et télécharger"
+        download_now: "Télécharger le fichier le plus récent maintenant"
+        remove: "Supprimer la base de données"
+        remove_help: "Les clics conservent leur localisation actuelle."
+        release: "Version"
+        downloaded: "Téléchargée"
+        size: "Taille sur le disque"
+        status:
+          none: "Aucune base de données."
+          none_body: "Les clics n'ont pas de localisation. Sélectionnez une base de données et téléchargez-la pour activer la localisation des clics."
+          downloading: "Téléchargement en cours."
+          downloading_body: "Broadcast télécharge : %{database}. Cette page affiche le résultat une fois le téléchargement terminé."
+          ready: "Installée."
+          ready_body: "Les nouveaux clics obtiennent leur localisation à partir de : %{database}."
+          failed: "Le téléchargement a échoué."
+          failed_unknown: "Aucune raison n'a été enregistrée."
+          failed_body: "Vérifiez que ce serveur peut joindre download.db-ip.com, puis relancez le téléchargement."
+          update_failed: "La dernière mise à jour mensuelle a échoué : %{error}"
+          missing: "Le fichier ne se trouve pas dans le dossier de stockage."
+          missing_body: "Les clics n'ont pas de localisation. Téléchargez à nouveau la base de données."
+      update:
+        choose_a_database: "Sélectionnez une base de données."
+        download_started: "Le téléchargement a commencé."
+        saved: "Paramètres de géolocalisation enregistrés."
+      download:
+        started: "Le téléchargement a commencé."
+        no_database: "Sélectionnez d'abord une base de données."
+      destroy:
+        removed: "La base de données est supprimée. La localisation des clics est désactivée."
     storage:
       show:
         subtitle: "Configurez le stockage des fichiers envoyés et des ressources."
@@ -4856,6 +4906,7 @@ fr:
           check_for_updates: "Rechercher des mises à jour"
           backups: "Sauvegardes"
           storage: "Stockage"
+          geolocation: "Géolocalisation"
           license: "Licence"
           license_key: "Clé de licence"
           api_management: "Gestion de l'API"
@@ -8578,6 +8629,9 @@ fr:
         cancel: "Annuler"
 
   shared:
+    click_location_note:
+      "off": "La localisation des clics est désactivée. Broadcast la trouve dans une base de données sur ce serveur, et aucune base de données n'est installée."
+      set_up: "Configurer la géolocalisation"
     confirm_dialog:
       title: "Veuillez confirmer"
       confirm: "Confirmer"

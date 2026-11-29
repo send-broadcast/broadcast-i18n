@@ -685,6 +685,8 @@ da:
         backups_description: "Opret og administrer sikkerhedskopier"
         storage: "Lagring"
         storage_description: "Konfigurer placering til fillagring"
+        geolocation: "Geolokalisering"
+        geolocation_description: "Klikplacering fra en lokal database"
         license: "Licens"
         security: "Sikkerhed"
         security_description: "Politik for totrinsbekræftelse"
@@ -891,6 +893,54 @@ da:
       test_connection:
         success: "Forbindelsen lykkedes. Bucketen kan nås."
         failure: "Forbindelsen mislykkedes: %{error}"
+    geolocation:
+      show:
+        title: "Geolokalisering"
+        meta_description: "Den lokale database til placeringen af linkklik"
+        heading: "Klikplacering"
+        intro: "Broadcast viser land, region og by for hvert linkklik. Det finder dem i en database på denne server."
+        privacy: "Opslaget er lokalt. Ingen abonnents IP-adresse forlader denne server."
+        download_note: "Databasen kommer fra DB-IP. En download beder download.db-ip.com om én fil og sender ingen data om dig eller dine abonnenter. Uden database har klik ingen placering."
+        learn_more: "Sådan fungerer klikplacering"
+        database: "Database"
+        editions:
+          city:
+            name: "Bydatabase"
+            help: "Land, region og by. En download på cirka 60 MB, som bruger cirka 130 MB diskplads."
+          country:
+            name: "Landedatabase"
+            help: "Kun land. En download på cirka 4 MB, som bruger cirka 9 MB diskplads."
+        auto_update: "Opdater databasen hver måned"
+        auto_update_help: "DB-IP udgiver en ny fil hver måned. Når dette er slået til, spørger Broadcast download.db-ip.com én gang om dagen og downloader filen, når den er ny. Når dette er slået fra, kontakter Broadcast kun DB-IP, når du starter en download."
+        save_and_download: "Gem og download"
+        download_now: "Download den nyeste fil nu"
+        remove: "Fjern databasen"
+        remove_help: "Klik beholder den placering, de har."
+        release: "Udgave"
+        downloaded: "Downloadet"
+        size: "Størrelse på disk"
+        status:
+          none: "Ingen database."
+          none_body: "Klik har ingen placering. Vælg en database, og download den for at slå klikplacering til."
+          downloading: "Download i gang."
+          downloading_body: "Broadcast downloader: %{database}. Denne side viser resultatet, når det er færdigt."
+          ready: "Installeret."
+          ready_body: "Nye klik får deres placering fra: %{database}."
+          failed: "Downloaden mislykkedes."
+          failed_unknown: "Der blev ikke registreret nogen årsag."
+          failed_body: "Kontrollér, at denne server kan nå download.db-ip.com, og download derefter igen."
+          update_failed: "Den seneste månedlige opdatering mislykkedes: %{error}"
+          missing: "Filen findes ikke i lagermappen."
+          missing_body: "Klik har ingen placering. Download databasen igen."
+      update:
+        choose_a_database: "Vælg en database."
+        download_started: "Downloaden er startet."
+        saved: "Indstillinger for geolokalisering gemt."
+      download:
+        started: "Downloaden er startet."
+        no_database: "Vælg først en database."
+      destroy:
+        removed: "Databasen er fjernet. Klikplacering er slået fra."
     storage:
       show:
         subtitle: "Konfigurer indstillinger for fillagring af uploads og filer."
@@ -4855,6 +4905,7 @@ da:
           check_for_updates: "Søg efter opdateringer"
           backups: "Sikkerhedskopier"
           storage: "Lager"
+          geolocation: "Geolokalisering"
           license: "Licens"
           license_key: "Licensnøgle"
           api_management: "API-administration"
@@ -8577,6 +8628,9 @@ da:
         cancel: "Annuller"
 
   shared:
+    click_location_note:
+      "off": "Klikplacering er slået fra. Broadcast finder den i en database på denne server, og der er ikke installeret nogen database."
+      set_up: "Konfigurer geolokalisering"
     confirm_dialog:
       title: "Bekræft venligst"
       confirm: "Bekræft"

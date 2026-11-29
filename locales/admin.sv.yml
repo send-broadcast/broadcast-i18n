@@ -685,6 +685,8 @@ sv:
         backups_description: "Skapa och hantera säkerhetskopior"
         storage: "Lagring"
         storage_description: "Konfigurera lagringsplats för filer"
+        geolocation: "Geolokalisering"
+        geolocation_description: "Klickplats från en lokal databas"
         license: "Licens"
         security: "Säkerhet"
         security_description: "Policy för tvåstegsverifiering"
@@ -891,6 +893,54 @@ sv:
       test_connection:
         success: "Anslutningen lyckades. Bucketen kan nås."
         failure: "Anslutningen misslyckades: %{error}"
+    geolocation:
+      show:
+        title: "Geolokalisering"
+        meta_description: "Den lokala databasen för platsen för länkklick"
+        heading: "Klickplats"
+        intro: "Broadcast visar land, region och stad för varje länkklick. Det hittar dem i en databas på den här servern."
+        privacy: "Sökningen är lokal. Ingen prenumerants IP-adress lämnar den här servern."
+        download_note: "Databasen kommer från DB-IP. En nedladdning ber download.db-ip.com om en fil och skickar inga uppgifter om dig eller dina prenumeranter. Utan databas har klick ingen plats."
+        learn_more: "Så fungerar klickplats"
+        database: "Databas"
+        editions:
+          city:
+            name: "Stadsdatabas"
+            help: "Land, region och stad. En nedladdning på cirka 60 MB som använder cirka 130 MB diskutrymme."
+          country:
+            name: "Landsdatabas"
+            help: "Endast land. En nedladdning på cirka 4 MB som använder cirka 9 MB diskutrymme."
+        auto_update: "Uppdatera databasen varje månad"
+        auto_update_help: "DB-IP publicerar en ny fil varje månad. När detta är på frågar Broadcast download.db-ip.com en gång om dagen och laddar ner filen när den är ny. När detta är av kontaktar Broadcast DB-IP bara när du startar en nedladdning."
+        save_and_download: "Spara och ladda ner"
+        download_now: "Ladda ner den senaste filen nu"
+        remove: "Ta bort databasen"
+        remove_help: "Klick behåller den plats de har."
+        release: "Utgåva"
+        downloaded: "Nedladdad"
+        size: "Storlek på disk"
+        status:
+          none: "Ingen databas."
+          none_body: "Klick har ingen plats. Välj en databas och ladda ner den för att slå på klickplats."
+          downloading: "Nedladdning pågår."
+          downloading_body: "Broadcast laddar ner: %{database}. Den här sidan visar resultatet när det är klart."
+          ready: "Installerad."
+          ready_body: "Nya klick får sin plats från: %{database}."
+          failed: "Nedladdningen misslyckades."
+          failed_unknown: "Ingen orsak registrerades."
+          failed_body: "Kontrollera att den här servern kan nå download.db-ip.com och ladda sedan ner igen."
+          update_failed: "Den senaste månatliga uppdateringen misslyckades: %{error}"
+          missing: "Filen finns inte i lagringsmappen."
+          missing_body: "Klick har ingen plats. Ladda ner databasen igen."
+      update:
+        choose_a_database: "Välj en databas."
+        download_started: "Nedladdningen har startat."
+        saved: "Inställningar för geolokalisering sparade."
+      download:
+        started: "Nedladdningen har startat."
+        no_database: "Välj en databas först."
+      destroy:
+        removed: "Databasen är borttagen. Klickplats är av."
     storage:
       show:
         subtitle: "Konfigurera lagringsinställningar för uppladdningar och resurser."
@@ -4855,6 +4905,7 @@ sv:
           check_for_updates: "Sök efter uppdateringar"
           backups: "Säkerhetskopior"
           storage: "Lagring"
+          geolocation: "Geolokalisering"
           license: "Licens"
           license_key: "Licensnyckel"
           api_management: "API-hantering"
@@ -8577,6 +8628,9 @@ sv:
         cancel: "Avbryt"
 
   shared:
+    click_location_note:
+      "off": "Klickplats är av. Broadcast hittar den i en databas på den här servern, och ingen databas är installerad."
+      set_up: "Konfigurera geolokalisering"
     confirm_dialog:
       title: "Bekräfta"
       confirm: "Bekräfta"

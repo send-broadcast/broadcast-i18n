@@ -686,6 +686,8 @@ fi:
         backups_description: "Luo ja hallitse varmuuskopioita"
         storage: "Tallennustila"
         storage_description: "Määritä tiedostojen tallennussijainti"
+        geolocation: "Geopaikannus"
+        geolocation_description: "Klikkausten sijainti paikallisesta tietokannasta"
         license: "Lisenssi"
         security: "Tietoturva"
         security_description: "Kaksivaiheisen tunnistautumisen käytäntö"
@@ -892,6 +894,54 @@ fi:
       test_connection:
         success: "Yhteys onnistui. Säilö on tavoitettavissa."
         failure: "Yhteys epäonnistui: %{error}"
+    geolocation:
+      show:
+        title: "Geopaikannus"
+        meta_description: "Paikallinen tietokanta linkkien klikkausten sijaintia varten"
+        heading: "Klikkausten sijainti"
+        intro: "Broadcast näyttää jokaisen linkin klikkauksen maan, alueen ja kaupungin. Se hakee ne tällä palvelimella olevasta tietokannasta."
+        privacy: "Haku on paikallinen. Yhdenkään tilaajan IP-osoite ei poistu tältä palvelimelta."
+        download_note: "Tietokanta on peräisin DB-IP:ltä. Lataus pyytää yhtä tiedostoa osoitteesta download.db-ip.com eikä lähetä tietoja sinusta tai tilaajistasi. Ilman tietokantaa klikkauksilla ei ole sijaintia."
+        learn_more: "Näin klikkausten sijainti toimii"
+        database: "Tietokanta"
+        editions:
+          city:
+            name: "Kaupunkitietokanta"
+            help: "Maa, alue ja kaupunki. Noin 60 Mt:n lataus, joka vie noin 130 Mt levytilaa."
+          country:
+            name: "Maatietokanta"
+            help: "Vain maa. Noin 4 Mt:n lataus, joka vie noin 9 Mt levytilaa."
+        auto_update: "Päivitä tietokanta joka kuukausi"
+        auto_update_help: "DB-IP julkaisee uuden tiedoston joka kuukausi. Kun tämä on käytössä, Broadcast kysyy osoitteesta download.db-ip.com kerran päivässä ja lataa tiedoston, kun se on uusi. Kun tämä ei ole käytössä, Broadcast ottaa yhteyttä DB-IP:hen vain, kun käynnistät latauksen."
+        save_and_download: "Tallenna ja lataa"
+        download_now: "Lataa uusin tiedosto nyt"
+        remove: "Poista tietokanta"
+        remove_help: "Klikkaukset säilyttävät nykyisen sijaintinsa."
+        release: "Julkaisu"
+        downloaded: "Ladattu"
+        size: "Koko levyllä"
+        status:
+          none: "Ei tietokantaa."
+          none_body: "Klikkauksilla ei ole sijaintia. Valitse tietokanta ja lataa se, niin klikkausten sijainti otetaan käyttöön."
+          downloading: "Lataus käynnissä."
+          downloading_body: "Broadcast lataa: %{database}. Tämä sivu näyttää tuloksen, kun lataus on valmis."
+          ready: "Asennettu."
+          ready_body: "Uudet klikkaukset saavat sijaintinsa tästä: %{database}."
+          failed: "Lataus epäonnistui."
+          failed_unknown: "Syytä ei tallennettu."
+          failed_body: "Tarkista, että tämä palvelin saa yhteyden osoitteeseen download.db-ip.com, ja lataa sitten uudelleen."
+          update_failed: "Viimeisin kuukausittainen päivitys epäonnistui: %{error}"
+          missing: "Tiedosto ei ole tallennuskansiossa."
+          missing_body: "Klikkauksilla ei ole sijaintia. Lataa tietokanta uudelleen."
+      update:
+        choose_a_database: "Valitse tietokanta."
+        download_started: "Lataus on aloitettu."
+        saved: "Geopaikannuksen asetukset tallennettu."
+      download:
+        started: "Lataus on aloitettu."
+        no_database: "Valitse ensin tietokanta."
+      destroy:
+        removed: "Tietokanta on poistettu. Klikkausten sijainti on pois käytöstä."
     storage:
       show:
         subtitle: "Määritä tiedostojen tallennusasetukset latauksille ja resursseille."
@@ -4856,6 +4906,7 @@ fi:
           check_for_updates: "Tarkista päivitykset"
           backups: "Varmuuskopiot"
           storage: "Tallennustila"
+          geolocation: "Geopaikannus"
           license: "Lisenssi"
           license_key: "Lisenssiavain"
           api_management: "API:n hallinta"
@@ -8578,6 +8629,9 @@ fi:
         cancel: "Peruuta"
 
   shared:
+    click_location_note:
+      "off": "Klikkausten sijainti on pois käytöstä. Broadcast hakee sen tällä palvelimella olevasta tietokannasta, eikä tietokantaa ole asennettu."
+      set_up: "Määritä geopaikannus"
     confirm_dialog:
       title: "Vahvista"
       confirm: "Vahvista"

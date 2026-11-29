@@ -685,6 +685,8 @@ nb:
         backups_description: "Opprett og administrer sikkerhetskopier"
         storage: "Lagring"
         storage_description: "Konfigurer lagringssted for filer"
+        geolocation: "Geolokalisering"
+        geolocation_description: "Klikksted fra en lokal database"
         license: "Lisens"
         security: "Sikkerhet"
         security_description: "Retningslinjer for tofaktorautentisering"
@@ -891,6 +893,54 @@ nb:
       test_connection:
         success: "Tilkoblingen var vellykket. Bøtten kan nås."
         failure: "Tilkoblingen mislyktes: %{error}"
+    geolocation:
+      show:
+        title: "Geolokalisering"
+        meta_description: "Den lokale databasen for stedet til lenkeklikk"
+        heading: "Klikksted"
+        intro: "Broadcast viser land, region og by for hvert lenkeklikk. Det finner dem i en database på denne serveren."
+        privacy: "Oppslaget er lokalt. Ingen abonnents IP-adresse forlater denne serveren."
+        download_note: "Databasen kommer fra DB-IP. En nedlasting ber download.db-ip.com om én fil og sender ingen data om deg eller abonnentene dine. Uten database har klikk ikke noe sted."
+        learn_more: "Slik fungerer klikksted"
+        database: "Database"
+        editions:
+          city:
+            name: "Bydatabase"
+            help: "Land, region og by. En nedlasting på omtrent 60 MB som bruker omtrent 130 MB diskplass."
+          country:
+            name: "Landdatabase"
+            help: "Bare land. En nedlasting på omtrent 4 MB som bruker omtrent 9 MB diskplass."
+        auto_update: "Oppdater databasen hver måned"
+        auto_update_help: "DB-IP publiserer en ny fil hver måned. Når dette er på, spør Broadcast download.db-ip.com én gang om dagen og laster ned filen når den er ny. Når dette er av, kontakter Broadcast DB-IP bare når du starter en nedlasting."
+        save_and_download: "Lagre og last ned"
+        download_now: "Last ned den nyeste filen nå"
+        remove: "Fjern databasen"
+        remove_help: "Klikk beholder stedet de har."
+        release: "Utgave"
+        downloaded: "Lastet ned"
+        size: "Størrelse på disk"
+        status:
+          none: "Ingen database."
+          none_body: "Klikk har ikke noe sted. Velg en database og last den ned for å slå på klikksted."
+          downloading: "Nedlasting pågår."
+          downloading_body: "Broadcast laster ned: %{database}. Denne siden viser resultatet når det er ferdig."
+          ready: "Installert."
+          ready_body: "Nye klikk får stedet sitt fra: %{database}."
+          failed: "Nedlastingen mislyktes."
+          failed_unknown: "Ingen årsak ble registrert."
+          failed_body: "Kontroller at denne serveren kan nå download.db-ip.com, og last deretter ned på nytt."
+          update_failed: "Den siste månedlige oppdateringen mislyktes: %{error}"
+          missing: "Filen finnes ikke i lagringsmappen."
+          missing_body: "Klikk har ikke noe sted. Last ned databasen på nytt."
+      update:
+        choose_a_database: "Velg en database."
+        download_started: "Nedlastingen har startet."
+        saved: "Innstillinger for geolokalisering lagret."
+      download:
+        started: "Nedlastingen har startet."
+        no_database: "Velg en database først."
+      destroy:
+        removed: "Databasen er fjernet. Klikksted er av."
     storage:
       show:
         subtitle: "Konfigurer fillagring for opplastinger og ressurser."
@@ -4855,6 +4905,7 @@ nb:
           check_for_updates: "Se etter oppdateringer"
           backups: "Sikkerhetskopier"
           storage: "Lagring"
+          geolocation: "Geolokalisering"
           license: "Lisens"
           license_key: "Lisensnøkkel"
           api_management: "API-administrasjon"
@@ -8577,6 +8628,9 @@ nb:
         cancel: "Avbryt"
 
   shared:
+    click_location_note:
+      "off": "Klikksted er av. Broadcast finner det i en database på denne serveren, og ingen database er installert."
+      set_up: "Konfigurer geolokalisering"
     confirm_dialog:
       title: "Bekreft"
       confirm: "Bekreft"

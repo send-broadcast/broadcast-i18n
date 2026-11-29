@@ -693,6 +693,8 @@ pl:
         backups_description: "Twórz kopie zapasowe i zarządzaj nimi"
         storage: "Magazyn plików"
         storage_description: "Skonfiguruj miejsce przechowywania plików"
+        geolocation: "Geolokalizacja"
+        geolocation_description: "Lokalizacja kliknięć z lokalnej bazy danych"
         license: "Licencja"
         security: "Bezpieczeństwo"
         security_description: "Zasady uwierzytelniania dwuskładnikowego"
@@ -901,6 +903,54 @@ pl:
       test_connection:
         success: "Połączenie udane. Bucket jest osiągalny."
         failure: "Połączenie nie powiodło się: %{error}"
+    geolocation:
+      show:
+        title: "Geolokalizacja"
+        meta_description: "Lokalna baza danych do lokalizacji kliknięć linków"
+        heading: "Lokalizacja kliknięć"
+        intro: "Broadcast pokazuje kraj, region i miasto każdego kliknięcia linku. Znajduje je w bazie danych na tym serwerze."
+        privacy: "Wyszukiwanie jest lokalne. Żaden adres IP subskrybenta nie opuszcza tego serwera."
+        download_note: "Baza danych pochodzi z DB-IP. Pobieranie prosi download.db-ip.com o jeden plik i nie wysyła żadnych danych o Tobie ani Twoich subskrybentach. Bez bazy danych kliknięcia nie mają lokalizacji."
+        learn_more: "Jak działa lokalizacja kliknięć"
+        database: "Baza danych"
+        editions:
+          city:
+            name: "Baza danych miast"
+            help: "Kraj, region i miasto. Pobieranie około 60 MB, które zajmuje około 130 MB miejsca na dysku."
+          country:
+            name: "Baza danych krajów"
+            help: "Tylko kraj. Pobieranie około 4 MB, które zajmuje około 9 MB miejsca na dysku."
+        auto_update: "Aktualizuj bazę danych co miesiąc"
+        auto_update_help: "DB-IP publikuje nowy plik co miesiąc. Gdy ta opcja jest włączona, Broadcast raz dziennie pyta download.db-ip.com i pobiera plik, gdy jest nowy. Gdy jest wyłączona, Broadcast kontaktuje się z DB-IP tylko wtedy, gdy rozpoczniesz pobieranie."
+        save_and_download: "Zapisz i pobierz"
+        download_now: "Pobierz teraz najnowszy plik"
+        remove: "Usuń bazę danych"
+        remove_help: "Kliknięcia zachowują lokalizację, którą mają."
+        release: "Wydanie"
+        downloaded: "Pobrano"
+        size: "Rozmiar na dysku"
+        status:
+          none: "Brak bazy danych."
+          none_body: "Kliknięcia nie mają lokalizacji. Wybierz bazę danych i pobierz ją, aby włączyć lokalizację kliknięć."
+          downloading: "Trwa pobieranie."
+          downloading_body: "Broadcast pobiera: %{database}. Ta strona pokaże wynik po zakończeniu."
+          ready: "Zainstalowano."
+          ready_body: "Nowe kliknięcia otrzymują lokalizację z: %{database}."
+          failed: "Pobieranie nie powiodło się."
+          failed_unknown: "Nie zapisano przyczyny."
+          failed_body: "Sprawdź, czy ten serwer może połączyć się z download.db-ip.com, a następnie pobierz ponownie."
+          update_failed: "Ostatnia miesięczna aktualizacja nie powiodła się: %{error}"
+          missing: "Pliku nie ma w folderze magazynu."
+          missing_body: "Kliknięcia nie mają lokalizacji. Pobierz bazę danych ponownie."
+      update:
+        choose_a_database: "Wybierz bazę danych."
+        download_started: "Pobieranie zostało rozpoczęte."
+        saved: "Zapisano ustawienia geolokalizacji."
+      download:
+        started: "Pobieranie zostało rozpoczęte."
+        no_database: "Najpierw wybierz bazę danych."
+      destroy:
+        removed: "Baza danych została usunięta. Lokalizacja kliknięć jest wyłączona."
     storage:
       show:
         subtitle: "Skonfiguruj przechowywanie plików dla przesyłanych plików i zasobów."
@@ -5049,6 +5099,7 @@ pl:
           check_for_updates: "Sprawdź aktualizacje"
           backups: "Kopie zapasowe"
           storage: "Magazyn plików"
+          geolocation: "Geolokalizacja"
           license: "Licencja"
           license_key: "Klucz licencyjny"
           api_management: "Zarządzanie API"
@@ -8891,6 +8942,9 @@ pl:
         cancel: "Anuluj"
 
   shared:
+    click_location_note:
+      "off": "Lokalizacja kliknięć jest wyłączona. Broadcast znajduje ją w bazie danych na tym serwerze, a żadna baza danych nie jest zainstalowana."
+      set_up: "Skonfiguruj geolokalizację"
     confirm_dialog:
       title: "Potwierdź"
       confirm: "Potwierdź"

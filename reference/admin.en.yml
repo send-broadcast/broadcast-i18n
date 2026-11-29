@@ -666,6 +666,8 @@ en:
         backups_description: "Create and manage backups"
         storage: "Storage"
         storage_description: "Configure file storage location"
+        geolocation: "Geolocation"
+        geolocation_description: "Click location from a local database"
         license: "License"
         security: "Security"
         security_description: "Two-factor authentication policy"
@@ -872,6 +874,54 @@ en:
       test_connection:
         success: "Connection successful. The bucket is reachable."
         failure: "Connection failed: %{error}"
+    geolocation:
+      show:
+        title: "Geolocation"
+        meta_description: "The local database for the location of link clicks"
+        heading: "Click location"
+        intro: "Broadcast shows the country, region and city of each link click. It finds them in a database on this server."
+        privacy: "The lookup is local. No subscriber IP address leaves this server."
+        download_note: "The database comes from DB-IP. A download asks download.db-ip.com for one file and sends no data about you or your subscribers. With no database, clicks have no location."
+        learn_more: "How click location works"
+        database: "Database"
+        editions:
+          city:
+            name: "City database"
+            help: "Country, region and city. A download of about 60 MB that uses about 130 MB of disk space."
+          country:
+            name: "Country database"
+            help: "Country only. A download of about 4 MB that uses about 9 MB of disk space."
+        auto_update: "Update the database each month"
+        auto_update_help: "DB-IP publishes a new file each month. When this is on, Broadcast asks download.db-ip.com one time each day and downloads the file when it is new. When this is off, Broadcast contacts DB-IP only when you start a download."
+        save_and_download: "Save and download"
+        download_now: "Download the newest file now"
+        remove: "Remove the database"
+        remove_help: "Clicks keep the location they have."
+        release: "Release"
+        downloaded: "Downloaded"
+        size: "Size on disk"
+        status:
+          none: "No database."
+          none_body: "Clicks have no location. Select a database and download it to turn click location on."
+          downloading: "Download in progress."
+          downloading_body: "Broadcast downloads the %{database}. This page shows the result when it is done."
+          ready: "Installed."
+          ready_body: "New clicks get their location from the %{database}."
+          failed: "The download failed."
+          failed_unknown: "No reason was recorded."
+          failed_body: "Check that this server can reach download.db-ip.com, then download again."
+          update_failed: "The last monthly update failed: %{error}"
+          missing: "The file is not in the storage folder."
+          missing_body: "Clicks have no location. Download the database again."
+      update:
+        choose_a_database: "Select a database."
+        download_started: "The download started."
+        saved: "Geolocation settings saved."
+      download:
+        started: "The download started."
+        no_database: "Select a database first."
+      destroy:
+        removed: "The database is removed. Click location is off."
     storage:
       show:
         subtitle: "Configure file storage settings for uploads and assets."
@@ -4837,6 +4887,7 @@ en:
           check_for_updates: "Check for Updates"
           backups: "Backups"
           storage: "Storage"
+          geolocation: "Geolocation"
           license: "License"
           license_key: "License Key"
           api_management: "API Management"
@@ -8561,6 +8612,9 @@ en:
         not_saved: "Not saved: %{errors}"
 
   shared:
+    click_location_note:
+      "off": "Click location is off. Broadcast finds it in a database on this server, and no database is installed."
+      set_up: "Set up Geolocation"
     confirm_dialog:
       title: "Please confirm"
       confirm: "Confirm"
