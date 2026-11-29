@@ -324,6 +324,7 @@ fi:
         excluded_elsewhere: "Tämän segmentin sulkee pois %{names}. Poista se ensin niiden poissuljetuista segmenteistä."
         overlaps_included: "eivät voi sisältää segmenttiä, joka on myös yleisössä"
         is_not_a_block_document: "ei ole lohkodokumentti"
+        subscribe_link_channel_not_allowed: "sisältää tilauslinkin kanavaan, jota et voi hallita: %{channels}"
         is_not_valid_json: "ei ole kelvollista JSONia"
         must_be_an_object: "on oltava objekti"
         has_an_unknown_setting: "sisältää tuntemattoman asetuksen: %{key}"

@@ -325,6 +325,7 @@ nl:
         excluded_elsewhere: "Dit segment wordt uitgesloten door %{names}. Haal het daar eerst uit de uitgesloten segmenten."
         overlaps_included: "mogen geen segment bevatten dat ook in de doelgroep zit"
         is_not_a_block_document: "is geen blokdocument"
+        subscribe_link_channel_not_allowed: "bevat een aanmeldlink naar een kanaal dat je niet kunt beheren: %{channels}"
         is_not_valid_json: "is geen geldige JSON"
         must_be_an_object: "moet een object zijn"
         has_an_unknown_setting: "heeft een onbekende instelling: %{key}"

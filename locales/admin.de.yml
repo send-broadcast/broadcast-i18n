@@ -325,6 +325,7 @@ de:
         excluded_elsewhere: "Dieses Segment wird von %{names} ausgeschlossen. Entfernen Sie es dort zuerst aus den ausgeschlossenen Segmenten."
         overlaps_included: "dürfen kein Segment enthalten, das auch in der Zielgruppe ist"
         is_not_a_block_document: "ist kein Block-Dokument"
+        subscribe_link_channel_not_allowed: "enthält einen Anmeldelink zu einem Kanal, den Sie nicht verwalten können: %{channels}"
         is_not_valid_json: "ist kein gültiges JSON"
         must_be_an_object: "muss ein Objekt sein"
         has_an_unknown_setting: "enthält eine unbekannte Einstellung: %{key}"

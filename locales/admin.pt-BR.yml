@@ -323,6 +323,7 @@ pt-BR:
         excluded_elsewhere: "Este segmento é excluído por %{names}. Remova-o primeiro dos segmentos excluídos deles."
         overlaps_included: "não podem incluir um segmento que também está no público"
         is_not_a_block_document: "não é um documento de blocos"
+        subscribe_link_channel_not_allowed: "tem um link de inscrição para um canal que você não pode gerenciar: %{channels}"
         is_not_valid_json: "não é um JSON válido"
         must_be_an_object: "precisa ser um objeto"
         has_an_unknown_setting: "tem uma configuração desconhecida: %{key}"

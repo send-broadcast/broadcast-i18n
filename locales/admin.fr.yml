@@ -324,6 +324,7 @@ fr:
         excluded_elsewhere: "Ce segment est exclu par %{names}. Retirez-le d'abord de leurs segments exclus."
         overlaps_included: "ne peuvent pas contenir un segment qui fait aussi partie de l'audience"
         is_not_a_block_document: "n'est pas un document à blocs"
+        subscribe_link_channel_not_allowed: "contient un lien d’inscription vers une chaîne que vous ne pouvez pas gérer : %{channels}"
         is_not_valid_json: "n'est pas un JSON valide"
         must_be_an_object: "doit être un objet"
         has_an_unknown_setting: "contient un paramètre inconnu : %{key}"

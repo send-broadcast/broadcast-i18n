@@ -302,6 +302,7 @@ en:
               already_suppressed: "is already on the suppression list"
       messages:
         is_not_a_block_document: "is not a block document"
+        subscribe_link_channel_not_allowed: "has a subscribe link to a channel you cannot manage: %{channels}"
         overlaps_included: "cannot include a segment that is also in the audience"
         excluded_elsewhere: "This segment is excluded by %{names}. Remove it from their excluded segments first."
         is_not_valid_json: "is not valid JSON"
