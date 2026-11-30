@@ -932,6 +932,11 @@ nb:
           update_failed: "Den siste månedlige oppdateringen mislyktes: %{error}"
           missing: "Filen finnes ikke i lagringsmappen."
           missing_body: "Klikk har ikke noe sted. Last ned databasen på nytt."
+        progress:
+          starting: "Nedlastingen starter."
+          downloading: "%{received} av %{total} er lastet ned."
+          downloading_unknown: "%{received} er lastet ned."
+          checking: "Nedlastingen er ferdig. Broadcast pakker ut og kontrollerer filen."
         errors:
           no_release: "DB-IP har ingen fil for disse månedene: %{detail}."
           not_gzip: "Nedlastingen er ikke en gzip-fil."

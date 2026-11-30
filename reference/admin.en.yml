@@ -913,6 +913,11 @@ en:
           update_failed: "The last monthly update failed: %{error}"
           missing: "The file is not in the storage folder."
           missing_body: "Clicks have no location. Download the database again."
+        progress:
+          starting: "The download starts."
+          downloading: "Downloaded %{received} of %{total}."
+          downloading_unknown: "Downloaded %{received}."
+          checking: "The download is complete. Broadcast unpacks and checks the file."
         errors:
           no_release: "DB-IP has no file for these months: %{detail}."
           not_gzip: "The download is not a gzip file."

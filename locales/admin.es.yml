@@ -933,6 +933,11 @@ es:
           update_failed: "La última actualización mensual ha fallado: %{error}"
           missing: "El archivo no está en la carpeta de almacenamiento."
           missing_body: "Los clics no tienen ubicación. Descarga de nuevo la base de datos."
+        progress:
+          starting: "La descarga comienza."
+          downloading: "Descargados %{received} de %{total}."
+          downloading_unknown: "Descargados %{received}."
+          checking: "La descarga ha terminado. Broadcast descomprime y comprueba el archivo."
         errors:
           no_release: "DB-IP no tiene ningún archivo para estos meses: %{detail}."
           not_gzip: "La descarga no es un archivo gzip."

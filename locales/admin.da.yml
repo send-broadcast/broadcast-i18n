@@ -932,6 +932,11 @@ da:
           update_failed: "Den seneste månedlige opdatering mislykkedes: %{error}"
           missing: "Filen findes ikke i lagermappen."
           missing_body: "Klik har ingen placering. Download databasen igen."
+        progress:
+          starting: "Downloaden starter."
+          downloading: "%{received} af %{total} er downloadet."
+          downloading_unknown: "%{received} er downloadet."
+          checking: "Downloaden er færdig. Broadcast pakker filen ud og kontrollerer den."
         errors:
           no_release: "DB-IP har ingen fil for disse måneder: %{detail}."
           not_gzip: "Downloaden er ikke en gzip-fil."

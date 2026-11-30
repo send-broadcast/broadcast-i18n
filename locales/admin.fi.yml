@@ -933,6 +933,11 @@ fi:
           update_failed: "Viimeisin kuukausittainen päivitys epäonnistui: %{error}"
           missing: "Tiedosto ei ole tallennuskansiossa."
           missing_body: "Klikkauksilla ei ole sijaintia. Lataa tietokanta uudelleen."
+        progress:
+          starting: "Lataus alkaa."
+          downloading: "Ladattu %{received} / %{total}."
+          downloading_unknown: "Ladattu %{received}."
+          checking: "Lataus on valmis. Broadcast purkaa ja tarkistaa tiedoston."
         errors:
           no_release: "DB-IP:llä ei ole tiedostoa näille kuukausille: %{detail}."
           not_gzip: "Ladattu tiedosto ei ole gzip-tiedosto."

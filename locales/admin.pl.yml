@@ -942,6 +942,11 @@ pl:
           update_failed: "Ostatnia miesięczna aktualizacja nie powiodła się: %{error}"
           missing: "Pliku nie ma w folderze magazynu."
           missing_body: "Kliknięcia nie mają lokalizacji. Pobierz bazę danych ponownie."
+        progress:
+          starting: "Pobieranie się rozpoczyna."
+          downloading: "Pobrano %{received} z %{total}."
+          downloading_unknown: "Pobrano %{received}."
+          checking: "Pobieranie zostało ukończone. Broadcast rozpakowuje i sprawdza plik."
         errors:
           no_release: "DB-IP nie ma pliku dla tych miesięcy: %{detail}."
           not_gzip: "Pobrany plik nie jest plikiem gzip."

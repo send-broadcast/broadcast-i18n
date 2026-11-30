@@ -934,6 +934,11 @@ de:
           update_failed: "Die letzte monatliche Aktualisierung ist fehlgeschlagen: %{error}"
           missing: "Die Datei befindet sich nicht im Speicherordner."
           missing_body: "Klicks haben keinen Standort. Laden Sie die Datenbank erneut herunter."
+        progress:
+          starting: "Der Download beginnt."
+          downloading: "%{received} von %{total} heruntergeladen."
+          downloading_unknown: "%{received} heruntergeladen."
+          checking: "Der Download ist abgeschlossen. Broadcast entpackt und prüft die Datei."
         errors:
           no_release: "DB-IP hat keine Datei für diese Monate: %{detail}."
           not_gzip: "Der Download ist keine gzip-Datei."

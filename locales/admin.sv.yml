@@ -932,6 +932,11 @@ sv:
           update_failed: "Den senaste månatliga uppdateringen misslyckades: %{error}"
           missing: "Filen finns inte i lagringsmappen."
           missing_body: "Klick har ingen plats. Ladda ner databasen igen."
+        progress:
+          starting: "Nedladdningen startar."
+          downloading: "%{received} av %{total} har laddats ner."
+          downloading_unknown: "%{received} har laddats ner."
+          checking: "Nedladdningen är klar. Broadcast packar upp och kontrollerar filen."
         errors:
           no_release: "DB-IP har ingen fil för dessa månader: %{detail}."
           not_gzip: "Nedladdningen är inte en gzip-fil."

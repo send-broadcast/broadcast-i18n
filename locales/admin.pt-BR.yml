@@ -932,6 +932,11 @@ pt-BR:
           update_failed: "A última atualização mensal falhou: %{error}"
           missing: "O arquivo não está na pasta de armazenamento."
           missing_body: "Os cliques não têm localização. Baixe o banco de dados novamente."
+        progress:
+          starting: "O download está começando."
+          downloading: "Baixados %{received} de %{total}."
+          downloading_unknown: "Baixados %{received}."
+          checking: "O download terminou. O Broadcast descompacta e verifica o arquivo."
         errors:
           no_release: "A DB-IP não tem arquivo para estes meses: %{detail}."
           not_gzip: "O download não é um arquivo gzip."

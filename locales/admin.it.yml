@@ -930,6 +930,11 @@ it:
           update_failed: "L'ultimo aggiornamento mensile non è riuscito: %{error}"
           missing: "Il file non è nella cartella di archiviazione."
           missing_body: "I clic non hanno una posizione. Scarica di nuovo il database."
+        progress:
+          starting: "Il download inizia."
+          downloading: "Scaricati %{received} di %{total}."
+          downloading_unknown: "Scaricati %{received}."
+          checking: "Il download è terminato. Broadcast decomprime e controlla il file."
         errors:
           no_release: "DB-IP non ha un file per questi mesi: %{detail}."
           not_gzip: "Il download non è un file gzip."

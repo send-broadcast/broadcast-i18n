@@ -934,6 +934,11 @@ nl:
           update_failed: "De laatste maandelijkse update is mislukt: %{error}"
           missing: "Het bestand staat niet in de opslagmap."
           missing_body: "Klikken hebben geen locatie. Download de database opnieuw."
+        progress:
+          starting: "De download begint."
+          downloading: "%{received} van %{total} gedownload."
+          downloading_unknown: "%{received} gedownload."
+          checking: "De download is voltooid. Broadcast pakt het bestand uit en controleert het."
         errors:
           no_release: "DB-IP heeft geen bestand voor deze maanden: %{detail}."
           not_gzip: "De download is geen gzip-bestand."

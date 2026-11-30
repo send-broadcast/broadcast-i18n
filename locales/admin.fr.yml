@@ -933,6 +933,11 @@ fr:
           update_failed: "La dernière mise à jour mensuelle a échoué : %{error}"
           missing: "Le fichier ne se trouve pas dans le dossier de stockage."
           missing_body: "Les clics n'ont pas de localisation. Téléchargez à nouveau la base de données."
+        progress:
+          starting: "Le téléchargement commence."
+          downloading: "%{received} sur %{total} téléchargés."
+          downloading_unknown: "%{received} téléchargés."
+          checking: "Le téléchargement est terminé. Broadcast décompresse et vérifie le fichier."
         errors:
           no_release: "DB-IP n'a pas de fichier pour ces mois : %{detail}."
           not_gzip: "Le téléchargement n'est pas un fichier gzip."
