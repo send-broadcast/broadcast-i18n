@@ -1,0 +1,287 @@
+# Broadcast block email layouts: example text of the starter layouts, Dutch.
+#
+# Every key mirrors reference/block_layouts.en.yml. Keep each %{placeholder} as it is,
+# keep the HTML in keys ending in _html, keep the Liquid variable names (translate
+# only the default text), and never use long dashes.
+# bin/check validates the file; see CONTRIBUTING.md.
+#
+# Informal "je/jouw" (as in admin.nl.yml and in Dutch marketing email), never "u".
+# Compounds written as one word or with a hyphen after an abbreviation
+# ("e-mailadres", "Q2-update"). Dutch date order (donderdag 14 mei) and the 24-hour
+# clock. This is example email copy from the fictional company Example Co: write it
+# as a native copywriter would, at about the length of the English. Prices keep the
+# $ amounts; addresses are fictional Dutch addresses.
+# Glossary:
+#   broadcast -> campagne           subscriber -> abonnee (abonnees)
+#   unsubscribe -> afmelden / afmelding
+#   schedule -> inplannen           send -> verzenden
+#   dashboard -> dashboard          settings -> instellingen
+#   preheader -> voorbeeldtekst
+nl:
+  block_layouts:
+    abandoned-cart:
+      subject: "Je bent iets vergeten"
+      preheader: "Je winkelwagen is bewaard. Verzending blijft gratis."
+      b_000001:
+        text: "Twijfel je nog?"
+      b_000002:
+        html_html: '<p>Hoi {{ subscriber.first_name | default: "daar" }}, we hebben je winkelwagen bewaard. Alles is nog op voorraad en de verzending blijft gratis.</p>'
+      b_000003:
+        title: "Product één"
+        html_html: "<p><strong>$39.00</strong></p><p>Op voorraad. Binnen één werkdag verzonden.</p>"
+        alt: "Product één"
+        cta: "Afrekenen"
+      b_000004:
+        label: "Terug naar je winkelwagen"
+      b_000006:
+        text: "30 dagen gratis retour"
+      b_000007:
+        html_html: "<p>Toch niet goed? Stuur het terug, zonder vragen.</p>"
+      b_000008:
+        text: "Vragen?"
+      b_000009:
+        html_html: "<p>Beantwoord deze e-mail en een echt mens helpt je verder.</p>"
+      b_00000b:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    company-update:
+      subject: "Q2 bij Example Co: wat werkte en wat niet"
+      preheader: "Een eerlijke update van het team, in zo'n drie minuten."
+      b_000001:
+        text: "Q2 bij Example Co"
+      b_000002:
+        html_html: '<p>Hoi {{ subscriber.first_name | default: "daar" }},</p><p>Elk kwartaal schrijf ik op wat er echt is gebeurd, in plaats van wat we hadden gepland. Dit is de versie voor Q2.</p><p>In het kort: de omzet groeide met 22%, we hebben de nieuwe rapportage opgeleverd die we sinds januari beloofden, en we zaten twee keer mis met werven voordat het goed ging.</p>'
+      b_000003:
+        alt: "Het team in Q2"
+      b_000004:
+        text: "Drie mijlpalen"
+      b_000005:
+        html_html: "<ul><li><strong>April:</strong> rapportagedashboard live voor alle klanten.</li><li><strong>Mei:</strong> de eerste twee enterprisecontracten getekend.</li><li><strong>Juni:</strong> reactietijd van support blijvend onder de twee uur.</li></ul>"
+      b_000006:
+        text: "Wat niet werkte"
+      b_000007:
+        html_html: "<p>We namen twee mensen aan voor een rol die we nooit goed hadden omschreven, en allebei vertrokken ze binnen een maand. Volledig onze fout. Nu beschrijven we elke functie eerst als een lijst met resultaten voordat we de vacature openen.</p>"
+      b_000008:
+        html_html: "<p>Bedankt voor het lezen. Beantwoord deze e-mail en laat me weten waar je volgend kwartaal meer over wilt lezen.</p><p>Sam Chen<br>Oprichter, Example Co</p>"
+      b_000009:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    event-invitation:
+      subject: "Je bent uitgenodigd: de lenteshowcase van Example Co"
+      preheader: "Donderdag 14 mei, 16.00 uur CET. Online en gratis."
+      b_000001:
+        text: "Je bent uitgenodigd"
+      b_000002:
+        html_html: "<p>Doe mee met een live rondleiding van 45 minuten langs alles wat we deze lente hebben uitgebracht, met aan het eind tijd voor jouw vragen.</p>"
+      b_000003:
+        alt: "Lenteshowcase"
+      b_000004:
+        text: "Wanneer"
+      b_000005:
+        html_html: "<p>Donderdag 14 mei<br>16.00 tot 16.45 uur CET</p>"
+      b_000006:
+        text: "Waar"
+      b_000007:
+        html_html: "<p>Online. Je ontvangt de link op de ochtend van het evenement.</p>"
+      b_000009:
+        label: "Reserveer mijn gratis plek"
+      b_00000b:
+        text: "Wat we laten zien"
+      b_00000c:
+        html_html: "<ul><li>Het nieuwe rapportagedashboard, live</li><li>Automatiseringen, van trigger tot verzending</li><li>Wat er volgend kwartaal aankomt</li></ul>"
+      b_00000e:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    feature-announcement:
+      subject: "Nieuw: verzending inplannen"
+      preheader: "Nu schrijven, later verzenden. Vanaf vandaag in elk abonnement."
+      b_000001:
+        text: "Nieuw: verzending inplannen"
+      b_000002:
+        title: "Kies een tijd, wij doen de rest"
+        html_html: "<p>Schrijf je campagne wanneer de inspiratie toeslaat en plan hem in voor het moment waarop je publiek hem het meest waarschijnlijk leest.</p><p>Is de tijdzone van een abonnee bekend, dan houdt de planning daar rekening mee.</p>"
+        alt: "Kies een tijd, wij doen de rest"
+        cta: "Lees de documentatie"
+      b_000003:
+        text: "Zo werkt het"
+      b_000004:
+        html_html: "<ol><li>Schrijf je campagne zoals altijd.</li><li>Kies <strong>Inplannen</strong> in plaats van <strong>Verzenden</strong>.</li><li>Kies een datum en tijd. Je kunt het altijd nog aanpassen tot hij verstuurd is.</li></ol>"
+      b_000005:
+        label: "Plan een campagne in"
+      b_000007:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    holiday-greeting:
+      subject: "Bedankt voor een geweldig jaar"
+      preheader: "Een klein cadeautje van ons allemaal bij Example Co."
+      b_000001:
+        alt: "Fijne feestdagen"
+      b_000002:
+        text: "Bedankt voor een geweldig jaar"
+      b_000003:
+        html_html: "<p>Namens iedereen bij Example Co: bedankt dat je dit jaar deel uitmaakte van wat we hebben opgebouwd. We nemen even een korte pauze en zijn op 3 januari terug met genoeg te vertellen.</p><p>Tot die tijd een klein bedankje: 20% korting op alles in de shop, van ons.</p>"
+      b_000004:
+        label: "Claim je cadeau"
+      b_000007:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    newsletter:
+      subject: "De Example Co-nieuwsbrief: deze maand in drie verhalen"
+      preheader: "Een nieuwe release, een klantverhaal en wat wij lezen."
+      b_000001:
+        text: "Het maandoverzicht"
+      b_000002:
+        html_html: '<p>Hoi {{ subscriber.first_name | default: "daar" }}, dit zijn de drie dingen die deze maand je tijd waard zijn.</p>'
+      b_000003:
+        alt: "Hoofdverhaal"
+      b_000004:
+        text: "Onze grootste release van het jaar"
+      b_000005:
+        html_html: "<p>We hebben het rapportagedashboard vanaf nul opnieuw gebouwd. Het laadt in minder dan een seconde, filtert op segment en exporteert eindelijk naar CSV. Dit is wat er veranderd is, en waarom.</p>"
+      b_000006:
+        label: "Lees het verhaal"
+      b_000008:
+        alt: "Klantverhaal"
+      b_000009:
+        text: "Hoe Acme het verloop met 18% verlaagde"
+      b_00000a:
+        html_html: <p>Een korte casestudy over reeksen die stille accounts weer actief maken.</p><p><a href="%{link_1}">Lees verder</a></p>
+      b_00000b:
+        alt: "Leeslijst"
+      b_00000c:
+        text: "Wat wij lezen"
+      b_00000d:
+        html_html: <p>Vijf links van het team over deliverability, design en schrijven.</p><p><a href="%{link_1}">Bekijk de lijst</a></p>
+      b_00000h:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    order-confirmation:
+      subject: "Bestelling #48213 bevestigd"
+      preheader: "Bedankt voor je bestelling. Hier vind je het overzicht en de verwachte levering."
+      b_000001:
+        text: "Bedankt voor je bestelling"
+      b_000002:
+        html_html: '<p>Hoi {{ subscriber.first_name | default: "daar" }}, we hebben bestelling <strong>#48213</strong> ontvangen en zijn hem nu aan het inpakken. Zodra hij verzonden is, krijg je nog een e-mail met de track-and-trace.</p>'
+      b_000003:
+        html_html: '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:14px;"><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Product één x 1</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$39.00</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Product twee x 2</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$118.00</td></tr><tr><td style="padding:8px 0;">Verzending</td><td align="right" style="padding:8px 0;">Gratis</td></tr><tr><td style="padding:8px 0;font-weight:bold;">Totaal</td><td align="right" style="padding:8px 0;font-weight:bold;">$157.00</td></tr></table>'
+      b_000004:
+        text: "Bezorgadres"
+      b_000005:
+        html_html: "<p>Alex Rivera<br>Proeflaan 42<br>3511 AB Utrecht</p>"
+      b_000006:
+        text: "Verwachte levering"
+      b_000007:
+        html_html: "<p>Dinsdag 19 tot donderdag 21 mei</p>"
+      b_000009:
+        label: "Bekijk je bestelling"
+      b_00000b:
+        html_html: <p>Vragen? Beantwoord deze e-mail of ga naar ons <a href="%{link_1}">helpcentrum</a>.</p>
+      b_00000c:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    product-launch:
+      subject: "Maak kennis met Example Flow"
+      preheader: "Automatiseer de follow-ups die je steeds vergeet. Vanaf vandaag beschikbaar."
+      b_000001:
+        alt: "Example Flow"
+      b_000002:
+        text: "Follow-ups die zichzelf versturen"
+      b_000003:
+        html_html: "<p>Example Flow let op de momenten die ertoe doen (een aanmelding, een proefperiode die stilvalt, een verlenging die eraan komt) en stuurt het juiste bericht zonder dat jij er een vinger voor uitsteekt.</p>"
+      b_000004:
+        label: "Probeer Example Flow"
+      b_000006:
+        text: "In een paar minuten ingesteld"
+      b_000007:
+        html_html: "<p>Kies een trigger, schrijf de e-mail, klaar. Geen stroomschema's nodig.</p>"
+      b_000008:
+        text: "Verstuurt op het juiste moment"
+      b_000009:
+        html_html: "<p>Wachttijden en voorwaarden, zodat niemand om 3 uur 's nachts een herinnering krijgt.</p>"
+      b_00000a:
+        text: "Van begin tot eind meetbaar"
+      b_00000b:
+        html_html: "<p>Zie openingen, klikken en conversies per stap.</p>"
+      b_00000e:
+        html_html: "<p>Example Flow zit vanaf vandaag in elk abonnement. Open je dashboard en zoek naar <strong>Flows</strong> in de zijbalk.</p>"
+      b_00000f:
+        label: "Open je dashboard"
+      b_00000h:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    re-engagement:
+      subject: "Wil je nog van ons horen?"
+      preheader: "Geen probleem als het niet zo is. Eén klik om te blijven, één om te gaan."
+      b_000001:
+        text: "Wil je nog van ons horen?"
+      b_000002:
+        html_html: '<p>Hoi {{ subscriber.first_name | default: "daar" }},</p><p>Je hebt al een tijdje geen e-mail van ons geopend, en we vragen het liever even dan dat we in het niets blijven sturen.</p><p>Er is veel veranderd sinds je je aanmeldde. We mailen minder vaak, de inhoud is korter en elke editie bevat één praktisch ding dat je dezelfde dag nog kunt doen.</p>'
+      b_000003:
+        label: "Ja, ik blijf ingeschreven"
+      b_000004:
+        html_html: '<p>Zo niet, geen probleem: <a href="%{link_1}">meld je hier af</a> en je hoort niet meer van ons.</p>'
+      b_000006:
+        text: "Wat je hebt gemist"
+      b_000007:
+        html_html: "<ul><li>Een vernieuwd rapportagedashboard</li><li>Automatiseringen voor follow-ups</li><li>Een gratis tool om e-mailsjablonen te maken</li></ul>"
+      b_000008:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    sale-promotion:
+      subject: "25% korting op alles, alleen tot zondag"
+      preheader: "Gebruik code SPRING25 bij het afrekenen. Slechts drie dagen."
+      b_000001:
+        text: "25% korting op alles"
+      b_000002:
+        html_html: "<p>Onze voorjaarsuitverkoop loopt tot <strong>zondag middernacht</strong>. Gebruik code <strong>SPRING25</strong> bij het afrekenen.</p>"
+      b_000003:
+        label: "Shop de uitverkoop"
+      b_000005:
+        alt: "Product één"
+      b_000006:
+        text: "Product één"
+      b_000007:
+        html_html: "<p><strong>$39</strong> <span>$52</span></p>"
+      b_000008:
+        alt: "Product twee"
+      b_000009:
+        text: "Product twee"
+      b_00000a:
+        html_html: "<p><strong>$59</strong> <span>$79</span></p>"
+      b_00000b:
+        alt: "Product drie"
+      b_00000c:
+        text: "Product drie"
+      b_00000d:
+        html_html: "<p><strong>$24</strong> <span>$32</span></p>"
+      b_00000g:
+        html_html: "<p>Gratis verzending vanaf $50. Retourneren kan binnen 30 dagen, ook voor afgeprijsde artikelen.</p>"
+      b_00000h:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    webinar-reminder:
+      subject: "Over een uur begint het: de lenteshowcase"
+      preheader: "Je deelnamelink staat in deze mail. Tot 16.00 uur CET."
+      b_000001:
+        text: "Over een uur begint het"
+      b_000002:
+        html_html: '<p>Hoi {{ subscriber.first_name | default: "daar" }}, de lenteshowcase begint om <strong>16.00 uur CET</strong>. Hier is je link.</p>'
+      b_000003:
+        label: "Doe mee aan het webinar"
+      b_000004:
+        html_html: "<p>Of plak dit in je browser: %{url_1}</p>"
+      b_000006:
+        html_html: "<p>Lukt het niet? Geen probleem. Iedereen die zich heeft aangemeld, krijgt de opname de volgende ochtend.</p>"
+      b_000007:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"
+    welcome-email:
+      subject: 'Welkom bij Example Co, {{ subscriber.first_name | default: "fijn dat je er bent" }}'
+      preheader: "Dit kun je verwachten, en één ding om vandaag te doen."
+      b_000001:
+        alt: "Welkom"
+      b_000002:
+        text: 'Welkom aan boord, {{ subscriber.first_name | default: "fijn dat je er bent" }}'
+      b_000003:
+        html_html: "<p>Bedankt voor je aanmelding. Om de dinsdag krijg je één e-mail van ons: een kort, praktisch idee dat je dezelfde dag nog kunt gebruiken, en verder niets.</p><p>Haal er het meeste uit en neem nu twee minuten om je voorkeuren in te stellen, zodat we alleen sturen wat jij interessant vindt.</p>"
+      b_000004:
+        label: "Stel je voorkeuren in"
+      b_000006:
+        text: "Wat je krijgt"
+      b_000007:
+        html_html: "<p>Praktische tips, vroege toegang tot nieuwe functies en af en toe een korting. Geen dagelijkse spam.</p>"
+      b_000008:
+        text: "Hulp nodig?"
+      b_000009:
+        html_html: "<p>Beantwoord gewoon deze e-mail. Een echt mens leest elk bericht, meestal binnen een dag.</p>"
+      b_00000d:
+        address: "Voorbeeldstraat 12\n1012 AB Amsterdam"

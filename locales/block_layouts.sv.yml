@@ -1,0 +1,304 @@
+# Broadcast block email layouts: example text of the starter layouts, Swedish.
+#
+# Every key mirrors reference/block_layouts.en.yml. Keep the HTML in keys ending
+# in _html, keep the Liquid variable names (translate only the default text),
+# and never use long dashes. bin/check validates the file; see CONTRIBUTING.md.
+#
+# Informal "du". Glossary:
+#   broadcast -> kampanj            subscriber -> prenumerant
+#   sequence -> sekvens             template -> mall
+#   email -> e-post / mejl          unsubscribe -> avregistrera / avregistrering
+#   open / click -> öppning / klick schedule -> schemalägga   send -> skicka
+#   dashboard -> översikt           preheader -> förhandsvisningstext
+sv:
+  block_layouts:
+    abandoned-cart:
+      subject: "Du glömde något"
+      preheader: "Din varukorg är sparad. Fri frakt gäller fortfarande."
+      b_000001:
+        text: "Funderar du fortfarande?"
+      b_000002:
+        html_html: '<p>Hej {{ subscriber.first_name | default: "du" }}, vi har sparat din varukorg. Allt finns kvar i lager och den fria frakten gäller fortfarande.</p>'
+      b_000003:
+        title: "Produkt ett"
+        html_html: "<p><strong>$39.00</strong></p><p>I lager. Skickas inom en arbetsdag.</p>"
+        alt: "Produkt ett"
+        cta: "Slutför köpet"
+      b_000004:
+        label: "Tillbaka till varukorgen"
+      b_000006:
+        text: "Fri retur i 30 dagar"
+      b_000007:
+        html_html: "<p>Passar det inte? Skicka tillbaka det, inga frågor.</p>"
+      b_000008:
+        text: "Frågor?"
+      b_000009:
+        html_html: "<p>Svara på det här mejlet så hjälper en riktig människa dig.</p>"
+      b_00000b:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    company-update:
+      subject: "Q2 på Example Co: vad som fungerade och vad som inte gjorde det"
+      preheader: "En ärlig uppdatering från teamet, på ungefär tre minuter."
+      b_000001:
+        text: "Q2 på Example Co"
+      b_000002:
+        html_html: '<p>Hej {{ subscriber.first_name | default: "du" }},</p><p>Varje kvartal skriver jag ner vad som faktiskt hände, inte vad vi hade planerat. Här är versionen för Q2.</p><p>Kort sagt: intäkterna växte med 22 %, vi lanserade den nya rapporteringen som vi lovat sedan januari, och vi rekryterade fel två gånger innan vi fick det rätt.</p>'
+      b_000003:
+        alt: "Teamet under Q2"
+      b_000004:
+        text: "Tre milstolpar"
+      b_000005:
+        html_html: "<ul><li><strong>April:</strong> rapportöversikten lanserad för alla kunder.</li><li><strong>Maj:</strong> de två första företagsavtalen påskrivna.</li><li><strong>Juni:</strong> svarstid i supporten under två timmar, hela månaden.</li></ul>"
+      b_000006:
+        text: "Vad som inte fungerade"
+      b_000007:
+        html_html: "<p>Vi anställde två personer till en roll som vi inte hade definierat, och båda slutade inom en månad. Helt vårt fel. Nu beskriver vi tjänsten som en lista med resultat innan vi utannonserar den.</p>"
+      b_000008:
+        html_html: "<p>Tack för att du läste. Svara och berätta vad du vill se mer av nästa kvartal.</p><p>Sam Chen<br>Grundare, Example Co</p>"
+      b_000009:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    event-invitation:
+      subject: "Du är inbjuden: vårvisningen hos Example Co"
+      preheader: "Torsdag 14 maj kl. 16.00 CET. Online och gratis."
+      b_000001:
+        text: "Du är inbjuden"
+      b_000002:
+        html_html: "<p>Följ med på en 45 minuter lång livegenomgång av allt vi har lanserat i vår, med tid för dina frågor på slutet.</p>"
+      b_000003:
+        alt: "Vårvisning"
+      b_000004:
+        text: "När"
+      b_000005:
+        html_html: "<p>Torsdag 14 maj<br>kl. 16.00 till 16.45 CET</p>"
+      b_000006:
+        text: "Var"
+      b_000007:
+        html_html: "<p>Online. Länken kommer på morgonen samma dag.</p>"
+      b_000009:
+        label: "Boka min gratisplats"
+      b_00000b:
+        text: "Det här går vi igenom"
+      b_00000c:
+        html_html: "<ul><li>Den nya rapportöversikten, live</li><li>Automatiseringsflöden, från trigger till utskick</li><li>Vad som kommer nästa kvartal</li></ul>"
+      b_00000e:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    feature-announcement:
+      subject: "Nyhet: schemalagda utskick"
+      preheader: "Skriv nu, skicka senare. Finns i alla abonnemang från i dag."
+      b_000001:
+        text: "Nyhet: schemalagda utskick"
+      b_000002:
+        title: "Välj en tid, vi sköter resten"
+        html_html: "<p>Nu kan du skriva en kampanj när inspirationen slår till och schemalägga den till den stund då din publik helst läser den.</p><p>Schemat följer varje prenumerants tidszon om du har den sparad.</p>"
+        alt: "Välj en tid, vi sköter resten"
+        cta: "Läs dokumentationen"
+      b_000003:
+        text: "Så fungerar det"
+      b_000004:
+        html_html: "<ol><li>Skriv din kampanj som vanligt.</li><li>Välj <strong>Schemalägg</strong> i stället för <strong>Skicka</strong>.</li><li>Välj datum och tid. Du kan ändra dig när som helst innan den skickas.</li></ol>"
+      b_000005:
+        label: "Schemalägg en kampanj"
+      b_000007:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    holiday-greeting:
+      subject: "Tack för ett fantastiskt år"
+      preheader: "En liten gåva från oss alla på Example Co."
+      b_000001:
+        alt: "God helg"
+      b_000002:
+        text: "Tack för ett fantastiskt år"
+      b_000003:
+        html_html: "<p>Från alla oss på Example Co: tack för att du har varit en del av det vi byggt i år. Vi tar en kort paus och är tillbaka den 3 januari med mycket att berätta.</p><p>Till dess får du ett litet tack: 20 % rabatt på allt i butiken, det bjuder vi på.</p>"
+      b_000004:
+        label: "Hämta din gåva"
+      b_000007:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    newsletter:
+      subject: "Nyhetsbrevet från Example Co: månaden i tre historier"
+      preheader: "En ny release, en kundberättelse och vad vi läser just nu."
+      b_000001:
+        text: "Månadens sammanfattning"
+      b_000002:
+        html_html: '<p>Hej {{ subscriber.first_name | default: "du" }}, här är tre saker som är värda din tid den här månaden.</p>'
+      b_000003:
+        alt: "Huvudnyhet"
+      b_000004:
+        text: "Årets största release"
+      b_000005:
+        html_html: "<p>Vi har byggt om rapportöversikten från grunden. Den laddar på under en sekund, filtrerar på segment och kan äntligen exportera till CSV. Här är vad som har ändrats och varför.</p>"
+      b_000006:
+        label: "Läs hela historien"
+      b_000008:
+        alt: "Kundberättelse"
+      b_000009:
+        text: "Så minskade Acme kundbortfallet med 18 %"
+      b_00000a:
+        html_html: '<p>En kort fallstudie om hur sekvenser väcker liv i inaktiva konton.</p><p><a href="%{link_1}">Läs mer</a></p>'
+      b_00000b:
+        alt: "Läslista"
+      b_00000c:
+        text: "Vad vi läser"
+      b_00000d:
+        html_html: '<p>Fem länkar från teamet om leveransbarhet, design och skrivande.</p><p><a href="%{link_1}">Se listan</a></p>'
+      b_00000h:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    order-confirmation:
+      subject: "Order #48213 bekräftad"
+      preheader: "Tack för din beställning. Här är en sammanfattning och beräknad leveranstid."
+      b_000001:
+        text: "Tack för din beställning"
+      b_000002:
+        html_html: '<p>Hej {{ subscriber.first_name | default: "du" }}, vi har tagit emot order <strong>#48213</strong> och packar den just nu. Du får ett nytt mejl med spårning så snart den har skickats.</p>'
+      b_000003:
+        html_html: '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:14px;"><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Produkt ett x 1</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$39.00</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Produkt två x 2</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$118.00</td></tr><tr><td style="padding:8px 0;">Frakt</td><td align="right" style="padding:8px 0;">Gratis</td></tr><tr><td style="padding:8px 0;font-weight:bold;">Totalt</td><td align="right" style="padding:8px 0;font-weight:bold;">$157.00</td></tr></table>'
+      b_000004:
+        text: "Leveransadress"
+      b_000005:
+        html_html: "<p>Alex Rivera<br>Exempelvägen 42<br>411 01 Göteborg</p>"
+      b_000006:
+        text: "Beräknad leverans"
+      b_000007:
+        html_html: "<p>Tisdag 19 till torsdag 21 maj</p>"
+      b_000009:
+        label: "Visa din order"
+      b_00000b:
+        html_html: '<p>Frågor? Svara på det här mejlet eller besök vårt <a href="%{link_1}">hjälpcenter</a>.</p>'
+      b_00000c:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    product-launch:
+      subject: "Vi presenterar Example Flow"
+      preheader: "Automatisera uppföljningarna du alltid glömmer. Tillgängligt i dag."
+      b_000001:
+        alt: "Example Flow"
+      b_000002:
+        text: "Uppföljningar som skickar sig själva"
+      b_000003:
+        html_html: "<p>Example Flow håller koll på ögonblicken som spelar roll, en registrering, en provperiod som har stannat av, en förnyelse som närmar sig, och skickar rätt meddelande utan att du behöver lyfta ett finger.</p>"
+      b_000004:
+        label: "Prova Example Flow"
+      b_000006:
+        text: "Igång på några minuter"
+      b_000007:
+        html_html: "<p>Välj en trigger, skriv mejlet, klart. Inga flödesscheman behövs.</p>"
+      b_000008:
+        text: "Skickas vid rätt tidpunkt"
+      b_000009:
+        html_html: "<p>Fördröjningar och villkor, så att ingen får en påminnelse klockan tre på natten.</p>"
+      b_00000a:
+        text: "Mätbart hela vägen"
+      b_00000b:
+        html_html: "<p>Se öppningar, klick och konverteringar för varje steg.</p>"
+      b_00000e:
+        html_html: "<p>Example Flow ingår i alla abonnemang från och med i dag. Öppna din översikt och leta efter <strong>Flows</strong> i sidomenyn.</p>"
+      b_00000f:
+        label: "Öppna din översikt"
+      b_00000h:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    re-engagement:
+      subject: "Vill du fortfarande höra från oss?"
+      preheader: "Inga sura miner oavsett. Ett klick för att stanna, ett för att gå."
+      b_000001:
+        text: "Vill du fortfarande höra från oss?"
+      b_000002:
+        html_html: '<p>Hej {{ subscriber.first_name | default: "du" }},</p><p>Det var ett tag sedan du öppnade något av våra mejl, och vi frågar hellre än fortsätter att skicka ut i tomma intet.</p><p>Mycket har hänt sedan du registrerade dig. Vi skickar mer sällan, innehållet är kortare och varje utskick har en praktisk sak som du kan göra samma dag.</p>'
+      b_000003:
+        label: "Ja, jag vill fortsätta prenumerera"
+      b_000004:
+        html_html: '<p>Om inte, inga problem: <a href="%{link_1}">avregistrera dig här</a> så mejlar vi dig inte igen.</p>'
+      b_000006:
+        text: "Det här har du missat"
+      b_000007:
+        html_html: "<ul><li>En ombyggd rapportöversikt</li><li>Automatiseringsflöden för uppföljningar</li><li>Ett gratis verktyg för att bygga e-postmallar</li></ul>"
+      b_000008:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    sale-promotion:
+      subject: "25 % rabatt på allt, slutar på söndag"
+      preheader: "Använd koden SPRING25 i kassan. Bara tre dagar."
+      b_000001:
+        text: "25 % rabatt på allt"
+      b_000002:
+        html_html: "<p>Vårrean pågår till <strong>söndag vid midnatt</strong>. Använd koden <strong>SPRING25</strong> i kassan.</p>"
+      b_000003:
+        label: "Handla på rean"
+      b_000005:
+        alt: "Produkt ett"
+      b_000006:
+        text: "Produkt ett"
+      b_000007:
+        html_html: "<p><strong>$39</strong> <span>$52</span></p>"
+      b_000008:
+        alt: "Produkt två"
+      b_000009:
+        text: "Produkt två"
+      b_00000a:
+        html_html: "<p><strong>$59</strong> <span>$79</span></p>"
+      b_00000b:
+        alt: "Produkt tre"
+      b_00000c:
+        text: "Produkt tre"
+      b_00000d:
+        html_html: "<p><strong>$24</strong> <span>$32</span></p>"
+      b_00000g:
+        html_html: "<p>Fri frakt på beställningar över $50. Öppet köp i 30 dagar, även på reavaror.</p>"
+      b_00000h:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    webinar-reminder:
+      subject: "Börjar om en timme: vårvisningen"
+      preheader: "Din länk finns här inne. Vi ses kl. 16.00 CET."
+      b_000001:
+        text: "Börjar om en timme"
+      b_000002:
+        html_html: '<p>Hej {{ subscriber.first_name | default: "du" }}, vårvisningen börjar <strong>kl. 16.00 CET</strong>. Här är din länk.</p>'
+      b_000003:
+        label: "Gå med i webbinariet"
+      b_000004:
+        html_html: "<p>Eller klistra in det här i webbläsaren: %{url_1}</p>"
+      b_000006:
+        html_html: "<p>Kan du inte vara med? Inga problem. Alla anmälda får inspelningen nästa morgon.</p>"
+      b_000007:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm
+    welcome-email:
+      subject: 'Välkommen till Example Co, {{ subscriber.first_name | default: "vän" }}'
+      preheader: "Här är vad du kan förvänta dig, och en sak att göra i dag."
+      b_000001:
+        alt: "Välkommen"
+      b_000002:
+        text: 'Välkommen ombord, {{ subscriber.first_name | default: "vän" }}'
+      b_000003:
+        html_html: "<p>Tack för att du gick med. Varannan tisdag får du ett mejl från oss: en kort, praktisk idé som du kan använda samma dag, och inget annat.</p><p>Ta två minuter nu och ställ in dina önskemål, så skickar vi bara det som intresserar dig.</p>"
+      b_000004:
+        label: "Ställ in dina önskemål"
+      b_000006:
+        text: "Det här får du"
+      b_000007:
+        html_html: "<p>Praktiska tips, tidig tillgång till nya funktioner och en och annan rabatt. Inga dagliga massutskick.</p>"
+      b_000008:
+        text: "Behöver du hjälp?"
+      b_000009:
+        html_html: "<p>Svara bara på det här mejlet. En riktig människa läser varje meddelande, oftast inom en dag.</p>"
+      b_00000d:
+        address: |-
+          Storgatan 12
+          111 51 Stockholm

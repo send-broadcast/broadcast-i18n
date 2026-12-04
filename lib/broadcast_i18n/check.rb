@@ -12,6 +12,8 @@ module BroadcastI18n
     Result = Struct.new(:errors, :missing, :coverage, keyword_init: true)
 
     PLACEHOLDER = /%\{(\w+)\}/
+    # Liquid variables in email text ({{ subscriber.first_name | default: "there" }}): the name must stay
+    LIQUID = /\{\{\s*([\w.]+)/
     TAG = %r{</?([a-z][a-z0-9]*)\b}i
     # The characters, and the HTML entities that render as them
     LONG_DASH = /[\u2013\u2014]|&[mn]dash;|&#821[12];|&#x201[34];/i
@@ -93,6 +95,7 @@ module BroadcastI18n
       expected -= [ 'count' ] if plural
       actual -= [ 'count' ] if plural
       errors << "#{key_path}: placeholders #{actual.inspect} should be #{expected.inspect}" unless expected == actual
+      errors << "#{key_path}: Liquid variables #{liquid(text).inspect} should be #{liquid(source).inspect}" unless liquid(source) == liquid(text)
 
       return unless key_path.split('.').last.end_with?('_html') || key_path.split('.')[-2].to_s.end_with?('_html')
 
@@ -104,6 +107,8 @@ module BroadcastI18n
     def placeholders(text) = text.scan(PLACEHOLDER).flatten.uniq.sort
 
     def tags(text) = text.scan(TAG).flatten.map(&:downcase).sort
+
+    def liquid(text) = text.scan(LIQUID).flatten.sort
 
     def leaf_keys(hash, path = [])
       hash.flat_map do |key, value|

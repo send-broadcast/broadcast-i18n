@@ -5,7 +5,8 @@ Thank you for helping Broadcast read well in your language.
 ## What to change
 
 - Translations live in `locales/admin.<language>.yml`,
-  `locales/activerecord.<language>.yml` and `locales/plugins.<language>.yml`.
+  `locales/activerecord.<language>.yml`, `locales/plugins.<language>.yml` and
+  `locales/block_layouts.<language>.yml` (the example text of the email layouts).
   Change only these files.
 - `reference/admin.en.yml`, `reference/activerecord.en.yml` and
   `reference/plugins.en.yml` are generated
@@ -15,7 +16,8 @@ Thank you for helping Broadcast read well in your language.
 
 ## Rules every translation follows
 
-1. Keep `%{placeholders}` exactly as written. They are filled in by Broadcast
+1. Keep `%{placeholders}` exactly as written, and the variable names in Liquid
+   (`{{ subscriber.first_name | default: "there" }}`: translate only the default text). They are filled in by Broadcast
    (`%{name}`, `%{count}`...). You may move them within the sentence.
 2. Keys ending in `_html` contain HTML. Keep the tags and attributes; translate the text.
 3. Plurals have a `one` and an `other` form.

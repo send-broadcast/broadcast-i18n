@@ -24,8 +24,9 @@ module BroadcastI18n
 
   # The English files translated here: admin (the interface), activerecord
   # (field names and validation messages of the application's own models) and plugins (the v3
-  # plugin screens, permissions and emails)
-  FILES = %w[admin activerecord plugins].freeze
+  # plugin screens, permissions and emails) and block_layouts (the example text of the
+  # starter email layouts)
+  FILES = %w[admin activerecord plugins block_layouts].freeze
 
   def self.root = File.expand_path('..', __dir__)
 
