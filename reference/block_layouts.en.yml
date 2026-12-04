@@ -1,0 +1,298 @@
+# Broadcast block email layouts: example text of the starter layouts, English reference.
+#
+# Generated from the Broadcast application, where English is written. Do not
+# edit this file: suggest English changes in an issue instead. Translations in
+# locales/ follow its keys.
+
+en:
+  block_layouts:
+    abandoned-cart:
+      subject: You left something behind
+      preheader: Your cart is saved. Free shipping still applies.
+      b_000001:
+        text: Still thinking it over?
+      b_000002:
+        html_html: '<p>Hi {{ subscriber.first_name | default: "there" }}, we saved your cart. Everything is still in stock and free shipping still applies.</p>'
+      b_000003:
+        title: Product one
+        html_html: "<p><strong>$39.00</strong></p><p>In stock. Ships within one working day.</p>"
+        alt: Product one
+        cta: Finish checkout
+      b_000004:
+        label: Return to your cart
+      b_000006:
+        text: Free 30-day returns
+      b_000007:
+        html_html: "<p>Not right? Send it back, no questions asked.</p>"
+      b_000008:
+        text: Questions?
+      b_000009:
+        html_html: "<p>Reply to this email and a real person will help.</p>"
+      b_00000b:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    company-update:
+      subject: 'Q2 at Example Co: what worked, what did not'
+      preheader: A candid update from the team, in about three minutes.
+      b_000001:
+        text: Q2 at Example Co
+      b_000002:
+        html_html: '<p>Hi {{ subscriber.first_name | default: "there" }},</p><p>Every quarter I write down what actually happened, as opposed to what we planned. Here is the Q2 version.</p><p>The short version: revenue grew 22%, we shipped the reporting rebuild we had been promising since January, and we got hiring wrong twice before we got it right.</p>'
+      b_000003:
+        alt: The team in Q2
+      b_000004:
+        text: Three milestones
+      b_000005:
+        html_html: "<ul><li><strong>April:</strong> reporting dashboard shipped to all customers.</li><li><strong>May:</strong> first two enterprise contracts signed.</li><li><strong>June:</strong> support response time under two hours, sustained.</li></ul>"
+      b_000006:
+        text: What did not work
+      b_000007:
+        html_html: "<p>We hired two people into a role we had not defined and both left within a month. Entirely our fault. We now write the job as a list of outcomes before we open it.</p>"
+      b_000008:
+        html_html: "<p>Thanks for reading. Reply and tell me what you would like more of next quarter.</p><p>Sam Chen<br>Founder, Example Co</p>"
+      b_000009:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    event-invitation:
+      subject: 'You are invited: the Example Co spring showcase'
+      preheader: Thursday 14 May, 4pm CET. Online and free.
+      b_000001:
+        text: You are invited
+      b_000002:
+        html_html: "<p>Join us for a 45-minute live walkthrough of everything we shipped this spring, with time for your questions at the end.</p>"
+      b_000003:
+        alt: Spring showcase
+      b_000004:
+        text: When
+      b_000005:
+        html_html: "<p>Thursday 14 May<br>4:00pm to 4:45pm CET</p>"
+      b_000006:
+        text: Where
+      b_000007:
+        html_html: "<p>Online. The link arrives the morning of the event.</p>"
+      b_000009:
+        label: Save my free seat
+      b_00000b:
+        text: What we will cover
+      b_00000c:
+        html_html: "<ul><li>The new reporting dashboard, live</li><li>Automation flows, from trigger to send</li><li>What is coming next quarter</li></ul>"
+      b_00000e:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    feature-announcement:
+      subject: 'New: scheduled sending'
+      preheader: Write now, send later. Available in every plan today.
+      b_000001:
+        text: 'New: scheduled sending'
+      b_000002:
+        title: Pick a time, we handle the rest
+        html_html: "<p>You can now write a campaign whenever inspiration strikes and schedule it for the moment your audience is most likely to read it.</p><p>Schedules respect each subscriber's time zone if you have one on file.</p>"
+        alt: Pick a time, we handle the rest
+        cta: Read the docs
+      b_000003:
+        text: How it works
+      b_000004:
+        html_html: "<ol><li>Write your campaign as usual.</li><li>Choose <strong>Schedule</strong> instead of <strong>Send</strong>.</li><li>Pick a date and time. Change your mind any time before it goes out.</li></ol>"
+      b_000005:
+        label: Schedule a campaign
+      b_000007:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    holiday-greeting:
+      subject: Thank you for a great year
+      preheader: A small gift from all of us at Example Co.
+      b_000001:
+        alt: Season's greetings
+      b_000002:
+        text: Thank you for a great year
+      b_000003:
+        html_html: "<p>From everyone at Example Co, thank you for being part of what we built this year. We are taking a short break and will be back on 3 January with plenty to share.</p><p>Until then, here is a small thank-you: 20% off anything in the shop, on us.</p>"
+      b_000004:
+        label: Claim your gift
+      b_000007:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    newsletter:
+      subject: 'The Example Co newsletter: this month in three stories'
+      preheader: A new release, a customer story, and what we are reading.
+      b_000001:
+        text: The monthly roundup
+      b_000002:
+        html_html: '<p>Hi {{ subscriber.first_name | default: "there" }}, here are the three things worth your time this month.</p>'
+      b_000003:
+        alt: Lead story
+      b_000004:
+        text: Our biggest release of the year
+      b_000005:
+        html_html: "<p>We rebuilt the reporting dashboard from scratch. It loads in under a second, filters by segment, and finally exports to CSV. Here is what changed and why.</p>"
+      b_000006:
+        label: Read the story
+      b_000008:
+        alt: Customer story
+      b_000009:
+        text: How Acme cut churn 18%
+      b_00000a:
+        html_html: <p>A short case study on using sequences to re-engage quiet accounts.</p><p><a href="%{link_1}">Read more</a></p>
+      b_00000b:
+        alt: Reading list
+      b_00000c:
+        text: What we are reading
+      b_00000d:
+        html_html: <p>Five links from the team on deliverability, design and writing.</p><p><a href="%{link_1}">See the list</a></p>
+      b_00000h:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    order-confirmation:
+      subject: 'Order #48213 confirmed'
+      preheader: Thanks for your order. Here is your summary and delivery estimate.
+      b_000001:
+        text: Thanks for your order
+      b_000002:
+        html_html: '<p>Hi {{ subscriber.first_name | default: "there" }}, we have received order <strong>#48213</strong> and it is being packed now. You will get another email with tracking as soon as it ships.</p>'
+      b_000003:
+        html_html: '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:14px;"><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Product one x 1</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$39.00</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Product two x 2</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$118.00</td></tr><tr><td style="padding:8px 0;">Shipping</td><td align="right" style="padding:8px 0;">Free</td></tr><tr><td style="padding:8px 0;font-weight:bold;">Total</td><td align="right" style="padding:8px 0;font-weight:bold;">$157.00</td></tr></table>'
+      b_000004:
+        text: Delivery address
+      b_000005:
+        html_html: "<p>Alex Rivera<br>42 Sample Road<br>Portland, OR 97201</p>"
+      b_000006:
+        text: Estimated delivery
+      b_000007:
+        html_html: "<p>Tuesday 19 to Thursday 21 May</p>"
+      b_000009:
+        label: View your order
+      b_00000b:
+        html_html: <p>Questions? Reply to this email or visit our <a href="%{link_1}">help centre</a>.</p>
+      b_00000c:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    product-launch:
+      subject: Introducing Example Flow
+      preheader: Automate the follow-ups you keep forgetting. Available today.
+      b_000001:
+        alt: Example Flow
+      b_000002:
+        text: Follow-ups that send themselves
+      b_000003:
+        html_html: "<p>Example Flow watches for the moments that matter, a signup, a stalled trial, a renewal coming up, and sends the right message without you lifting a finger.</p>"
+      b_000004:
+        label: Try Example Flow
+      b_000006:
+        text: Set up in minutes
+      b_000007:
+        html_html: "<p>Pick a trigger, write the email, done. No flowcharts required.</p>"
+      b_000008:
+        text: Sends at the right time
+      b_000009:
+        html_html: "<p>Delays and conditions so nobody gets a nudge at 3am.</p>"
+      b_00000a:
+        text: Measured end to end
+      b_00000b:
+        html_html: "<p>See opens, clicks and conversions per step.</p>"
+      b_00000e:
+        html_html: "<p>Example Flow is included in every plan starting today. Open your dashboard and look for <strong>Flows</strong> in the sidebar.</p>"
+      b_00000f:
+        label: Open your dashboard
+      b_00000h:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    re-engagement:
+      subject: Still want to hear from us?
+      preheader: No hard feelings either way. One click to stay, one to go.
+      b_000001:
+        text: Still want to hear from us?
+      b_000002:
+        html_html: '<p>Hi {{ subscriber.first_name | default: "there" }},</p><p>It has been a while since you opened one of our emails, and we would rather ask than keep sending into the void.</p><p>A lot has changed since you signed up. We send less often, the content is shorter, and every issue has one practical thing you can do the same day.</p>'
+      b_000003:
+        label: Yes, keep me subscribed
+      b_000004:
+        html_html: '<p>If not, no problem: <a href="%{link_1}">unsubscribe here</a> and we will not email you again.</p>'
+      b_000006:
+        text: What you missed
+      b_000007:
+        html_html: "<ul><li>A rebuilt reporting dashboard</li><li>Automation flows for follow-ups</li><li>A free email template builder</li></ul>"
+      b_000008:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    sale-promotion:
+      subject: 25% off everything, ends Sunday
+      preheader: Use code SPRING25 at checkout. Three days only.
+      b_000001:
+        text: 25% off everything
+      b_000002:
+        html_html: "<p>Our spring sale is on until <strong>Sunday at midnight</strong>. Use code <strong>SPRING25</strong> at checkout.</p>"
+      b_000003:
+        label: Shop the sale
+      b_000005:
+        alt: Product one
+      b_000006:
+        text: Product one
+      b_000007:
+        html_html: "<p><strong>$39</strong> <span>$52</span></p>"
+      b_000008:
+        alt: Product two
+      b_000009:
+        text: Product two
+      b_00000a:
+        html_html: "<p><strong>$59</strong> <span>$79</span></p>"
+      b_00000b:
+        alt: Product three
+      b_00000c:
+        text: Product three
+      b_00000d:
+        html_html: "<p><strong>$24</strong> <span>$32</span></p>"
+      b_00000g:
+        html_html: "<p>Free shipping on orders over $50. Returns accepted for 30 days, sale items included.</p>"
+      b_00000h:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    webinar-reminder:
+      subject: 'Starting in one hour: the spring showcase'
+      preheader: Your join link is inside. See you at 4pm CET.
+      b_000001:
+        text: Starting in one hour
+      b_000002:
+        html_html: '<p>Hi {{ subscriber.first_name | default: "there" }}, the spring showcase starts at <strong>4:00pm CET</strong>. Here is your link.</p>'
+      b_000003:
+        label: Join the webinar
+      b_000004:
+        html_html: "<p>Or paste this into your browser: %{url_1}</p>"
+      b_000006:
+        html_html: "<p>Cannot make it? No problem. Everyone registered gets the recording the next morning.</p>"
+      b_000007:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103
+    welcome-email:
+      subject: 'Welcome to Example Co, {{ subscriber.first_name | default: "there" }}'
+      preheader: Here is what to expect, and one thing to do today.
+      b_000001:
+        alt: Welcome
+      b_000002:
+        text: 'Welcome aboard, {{ subscriber.first_name | default: "there" }}'
+      b_000003:
+        html_html: "<p>Thanks for joining. Every other Tuesday you will get one email from us: a short, practical idea you can use the same day, and nothing else.</p><p>To get the most out of it, take two minutes now to set your preferences so we only send what you care about.</p>"
+      b_000004:
+        label: Set your preferences
+      b_000006:
+        text: What you will get
+      b_000007:
+        html_html: "<p>Practical tips, early access to new features and the occasional discount. No daily blasts.</p>"
+      b_000008:
+        text: Need a hand?
+      b_000009:
+        html_html: "<p>Just reply to this email. A real person reads every message, usually within a day.</p>"
+      b_00000d:
+        address: |-
+          123 Market Street
+          San Francisco, CA 94103

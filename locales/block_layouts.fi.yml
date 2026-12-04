@@ -1,0 +1,305 @@
+# Broadcast block email layouts: example text of the starter layouts, Finnish.
+#
+# Every key mirrors reference/block_layouts.en.yml. Keep the HTML in keys ending
+# in _html, keep the Liquid variable names (translate only the default text),
+# and never use long dashes. bin/check validates the file; see CONTRIBUTING.md.
+#
+# Address the reader with plain imperatives and "sinä" forms where a pronoun is needed.
+# Glossary:
+#   broadcast -> kampanja           subscriber -> tilaaja
+#   sequence -> sarja               template -> malli
+#   email -> sähköposti             unsubscribe -> peruuttaa tilaus / tilauksen peruutus
+#   open / click -> avaus / klikkaus   schedule -> ajastaa   send -> lähettää
+#   dashboard -> koontinäkymä       preheader -> esikatseluteksti
+fi:
+  block_layouts:
+    abandoned-cart:
+      subject: "Jotain jäi ostoskoriin"
+      preheader: "Ostoskorisi on tallessa. Ilmainen toimitus on yhä voimassa."
+      b_000001:
+        text: "Vieläkö mietit?"
+      b_000002:
+        html_html: '<p>Hei {{ subscriber.first_name | default: "ystävä" }}, tallensimme ostoskorisi. Kaikki tuotteet ovat yhä varastossa, ja ilmainen toimitus on edelleen voimassa.</p>'
+      b_000003:
+        title: "Tuote yksi"
+        html_html: "<p><strong>$39.00</strong></p><p>Varastossa. Lähtee yhden arkipäivän kuluessa.</p>"
+        alt: "Tuote yksi"
+        cta: "Viimeistele tilaus"
+      b_000004:
+        label: "Palaa ostoskoriin"
+      b_000006:
+        text: "Ilmainen palautus 30 päivän ajan"
+      b_000007:
+        html_html: "<p>Eikö tuote sopinut? Palauta se, ei kysymyksiä.</p>"
+      b_000008:
+        text: "Kysyttävää?"
+      b_000009:
+        html_html: "<p>Vastaa tähän sähköpostiin, niin oikea ihminen auttaa sinua.</p>"
+      b_00000b:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    company-update:
+      subject: "Q2 Example Co:ssa: mikä toimi ja mikä ei"
+      preheader: "Suora katsaus tiimiltä, noin kolmen minuutin luettava."
+      b_000001:
+        text: "Q2 Example Co:ssa"
+      b_000002:
+        html_html: '<p>Hei {{ subscriber.first_name | default: "ystävä" }},</p><p>Kirjoitan joka neljännes ylös, mitä oikeasti tapahtui, enkä sitä, mitä suunnittelimme. Tässä on Q2:n versio.</p><p>Lyhyesti: liikevaihto kasvoi 22 %, julkaisimme raportoinnin uudistuksen, jota olimme luvanneet tammikuusta asti, ja epäonnistuimme rekrytoinnissa kahdesti ennen kuin onnistuimme.</p>'
+      b_000003:
+        alt: "Tiimi Q2:lla"
+      b_000004:
+        text: "Kolme virstanpylvästä"
+      b_000005:
+        html_html: "<ul><li><strong>Huhtikuu:</strong> raportoinnin koontinäkymä julkaistiin kaikille asiakkaille.</li><li><strong>Toukokuu:</strong> kaksi ensimmäistä yrityssopimusta allekirjoitettiin.</li><li><strong>Kesäkuu:</strong> tuen vastausaika pysyi alle kahdessa tunnissa koko kuukauden.</li></ul>"
+      b_000006:
+        text: "Mikä ei toiminut"
+      b_000007:
+        html_html: "<p>Palkkasimme kaksi ihmistä rooliin, jota emme olleet määritelleet, ja molemmat lähtivät kuukauden sisällä. Täysin meidän vikamme. Nyt kirjoitamme tehtävän tulosten listaksi ennen kuin avaamme haun.</p>"
+      b_000008:
+        html_html: "<p>Kiitos, että luit. Vastaa ja kerro, mitä haluaisit lisää ensi neljänneksellä.</p><p>Sam Chen<br>Perustaja, Example Co</p>"
+      b_000009:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    event-invitation:
+      subject: "Sinut on kutsuttu: Example Co:n kevätesittely"
+      preheader: "Torstaina 14.5. klo 16.00 CET. Verkossa ja maksuton."
+      b_000001:
+        text: "Sinut on kutsuttu"
+      b_000002:
+        html_html: "<p>Tule mukaan 45 minuutin suoraan läpikäyntiin kaikesta, mitä julkaisimme tänä keväänä. Lopussa on aikaa kysymyksillesi.</p>"
+      b_000003:
+        alt: "Kevätesittely"
+      b_000004:
+        text: "Milloin"
+      b_000005:
+        html_html: "<p>Torstaina 14.5.<br>klo 16.00 - 16.45 CET</p>"
+      b_000006:
+        text: "Missä"
+      b_000007:
+        html_html: "<p>Verkossa. Linkki tulee tapahtumapäivän aamuna.</p>"
+      b_000009:
+        label: "Varaa maksuton paikkani"
+      b_00000b:
+        text: "Mitä käymme läpi"
+      b_00000c:
+        html_html: "<ul><li>Uusi raportoinnin koontinäkymä livenä</li><li>Automaatiot laukaisimesta lähetykseen</li><li>Mitä on tulossa ensi neljänneksellä</li></ul>"
+      b_00000e:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    feature-announcement:
+      subject: "Uutta: ajastettu lähetys"
+      preheader: "Kirjoita nyt, lähetä myöhemmin. Käytössä kaikissa paketeissa tänään alkaen."
+      b_000001:
+        text: "Uutta: ajastettu lähetys"
+      b_000002:
+        title: "Valitse aika, me hoidamme loput"
+        html_html: "<p>Voit nyt kirjoittaa kampanjan silloin, kun inspiraatio iskee, ja ajastaa sen hetkeen, jolloin yleisösi todennäköisimmin lukee sen.</p><p>Ajastus noudattaa kunkin tilaajan aikavyöhykettä, jos se on tiedossa.</p>"
+        alt: "Valitse aika, me hoidamme loput"
+        cta: "Lue ohjeet"
+      b_000003:
+        text: "Näin se toimii"
+      b_000004:
+        html_html: "<ol><li>Kirjoita kampanjasi tavalliseen tapaan.</li><li>Valitse <strong>Ajasta</strong> vaihtoehdon <strong>Lähetä</strong> sijaan.</li><li>Valitse päivä ja kellonaika. Voit muuttaa mieltäsi milloin tahansa ennen lähetystä.</li></ol>"
+      b_000005:
+        label: "Ajasta kampanja"
+      b_000007:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    holiday-greeting:
+      subject: "Kiitos upeasta vuodesta"
+      preheader: "Pieni lahja meiltä kaikilta Example Co:ssa."
+      b_000001:
+        alt: "Hyvää joulua"
+      b_000002:
+        text: "Kiitos upeasta vuodesta"
+      b_000003:
+        html_html: "<p>Kiitos kaikilta meiltä Example Co:ssa, että olit mukana siinä, mitä rakensimme tänä vuonna. Pidämme lyhyen tauon ja palaamme 3. tammikuuta, ja kerrottavaa riittää.</p><p>Siihen asti pieni kiitos: 20 % alennus kaikesta kaupassa, meidän piikkiin.</p>"
+      b_000004:
+        label: "Lunasta lahjasi"
+      b_000007:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    newsletter:
+      subject: "Example Co:n uutiskirje: kuukausi kolmessa tarinassa"
+      preheader: "Uusi julkaisu, asiakastarina ja mitä luemme juuri nyt."
+      b_000001:
+        text: "Kuukauden kooste"
+      b_000002:
+        html_html: '<p>Hei {{ subscriber.first_name | default: "ystävä" }}, tässä kolme asiaa, jotka ovat aikasi arvoisia tässä kuussa.</p>'
+      b_000003:
+        alt: "Pääjuttu"
+      b_000004:
+        text: "Vuoden suurin julkaisumme"
+      b_000005:
+        html_html: "<p>Rakensimme raportoinnin koontinäkymän alusta asti uudelleen. Se latautuu alle sekunnissa, suodattaa segmentin mukaan ja osaa vihdoin viedä tiedot CSV:ksi. Tässä mikä muuttui ja miksi.</p>"
+      b_000006:
+        label: "Lue juttu"
+      b_000008:
+        alt: "Asiakastarina"
+      b_000009:
+        text: "Näin Acme vähensi asiakaspoistumaa 18 %"
+      b_00000a:
+        html_html: '<p>Lyhyt asiakastapaus siitä, miten sarjoilla aktivoidaan hiljaiset tilit uudelleen.</p><p><a href="%{link_1}">Lue lisää</a></p>'
+      b_00000b:
+        alt: "Lukulista"
+      b_00000c:
+        text: "Mitä luemme"
+      b_00000d:
+        html_html: '<p>Viisi tiimin linkkiä toimitettavuudesta, suunnittelusta ja kirjoittamisesta.</p><p><a href="%{link_1}">Katso lista</a></p>'
+      b_00000h:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    order-confirmation:
+      subject: "Tilaus #48213 vahvistettu"
+      preheader: "Kiitos tilauksestasi. Tässä yhteenveto ja arvioitu toimitusaika."
+      b_000001:
+        text: "Kiitos tilauksestasi"
+      b_000002:
+        html_html: '<p>Hei {{ subscriber.first_name | default: "ystävä" }}, olemme vastaanottaneet tilauksen <strong>#48213</strong>, ja sitä pakataan parhaillaan. Saat toisen sähköpostin seurantatiedoilla heti, kun paketti lähtee.</p>'
+      b_000003:
+        html_html: '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:14px;"><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Tuote yksi x 1</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$39.00</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e4e4e7;">Tuote kaksi x 2</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e4e4e7;">$118.00</td></tr><tr><td style="padding:8px 0;">Toimitus</td><td align="right" style="padding:8px 0;">Ilmainen</td></tr><tr><td style="padding:8px 0;font-weight:bold;">Yhteensä</td><td align="right" style="padding:8px 0;font-weight:bold;">$157.00</td></tr></table>'
+      b_000004:
+        text: "Toimitusosoite"
+      b_000005:
+        html_html: "<p>Alex Rivera<br>Esimerkkitie 42<br>33100 Tampere</p>"
+      b_000006:
+        text: "Arvioitu toimitus"
+      b_000007:
+        html_html: "<p>Tiistaista 19.5. torstaihin 21.5.</p>"
+      b_000009:
+        label: "Näytä tilauksesi"
+      b_00000b:
+        html_html: '<p>Kysyttävää? Vastaa tähän sähköpostiin tai käy <a href="%{link_1}">ohjekeskuksessamme</a>.</p>'
+      b_00000c:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    product-launch:
+      subject: "Esittelyssä Example Flow"
+      preheader: "Automatisoi seurantaviestit, jotka aina unohtuvat. Saatavilla tänään."
+      b_000001:
+        alt: "Example Flow"
+      b_000002:
+        text: "Seurantaviestit, jotka lähtevät itsestään"
+      b_000003:
+        html_html: "<p>Example Flow seuraa tärkeitä hetkiä, kuten rekisteröitymistä, jumiin jäänyttä kokeilujaksoa tai lähestyvää uusimista, ja lähettää oikean viestin ilman, että sinun tarvitsee nostaa sormeakaan.</p>"
+      b_000004:
+        label: "Kokeile Example Flow'ta"
+      b_000006:
+        text: "Käyttöön minuuteissa"
+      b_000007:
+        html_html: "<p>Valitse laukaisin, kirjoita viesti, valmis. Vuokaavioita ei tarvita.</p>"
+      b_000008:
+        text: "Lähtee oikeaan aikaan"
+      b_000009:
+        html_html: "<p>Viiveet ja ehdot, jotta kukaan ei saa muistutusta kolmelta yöllä.</p>"
+      b_00000a:
+        text: "Mitattu alusta loppuun"
+      b_00000b:
+        html_html: "<p>Näet avaukset, klikkaukset ja konversiot jokaisesta vaiheesta.</p>"
+      b_00000e:
+        html_html: "<p>Example Flow sisältyy tänään alkaen jokaiseen pakettiin. Avaa koontinäkymä ja etsi sivupalkista <strong>Flows</strong>.</p>"
+      b_00000f:
+        label: "Avaa koontinäkymä"
+      b_00000h:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    re-engagement:
+      subject: "Haluatko yhä kuulla meistä?"
+      preheader: "Kumpikin vaihtoehto käy. Yksi klikkaus jäämiseen, yksi lähtemiseen."
+      b_000001:
+        text: "Haluatko yhä kuulla meistä?"
+      b_000002:
+        html_html: '<p>Hei {{ subscriber.first_name | default: "ystävä" }},</p><p>Edellisestä kerrasta, kun avasit sähköpostimme, on jo aikaa, ja kysymme mieluummin kuin jatkamme lähettämistä tyhjyyteen.</p><p>Paljon on muuttunut siitä, kun liityit. Lähetämme harvemmin, sisältö on lyhyempää, ja jokaisessa viestissä on yksi käytännön asia, jonka voit tehdä samana päivänä.</p>'
+      b_000003:
+        label: "Kyllä, pidä tilaukseni voimassa"
+      b_000004:
+        html_html: '<p>Jos et, ei hätää: <a href="%{link_1}">peruuta tilaus tästä</a>, niin emme lähetä sinulle enää sähköpostia.</p>'
+      b_000006:
+        text: "Mitä jäi välistä"
+      b_000007:
+        html_html: "<ul><li>Uudistettu raportoinnin koontinäkymä</li><li>Automaatiot seurantaviesteille</li><li>Ilmainen sähköpostimallien työkalu</li></ul>"
+      b_000008:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    sale-promotion:
+      subject: "-25 % kaikesta, päättyy sunnuntaina"
+      preheader: "Käytä kassalla koodia SPRING25. Vain kolme päivää."
+      b_000001:
+        text: "-25 % kaikesta"
+      b_000002:
+        html_html: "<p>Kevätale jatkuu <strong>sunnuntaina keskiyöhön</strong> asti. Käytä kassalla koodia <strong>SPRING25</strong>.</p>"
+      b_000003:
+        label: "Tutustu aletuotteisiin"
+      b_000005:
+        alt: "Tuote yksi"
+      b_000006:
+        text: "Tuote yksi"
+      b_000007:
+        html_html: "<p><strong>$39</strong> <span>$52</span></p>"
+      b_000008:
+        alt: "Tuote kaksi"
+      b_000009:
+        text: "Tuote kaksi"
+      b_00000a:
+        html_html: "<p><strong>$59</strong> <span>$79</span></p>"
+      b_00000b:
+        alt: "Tuote kolme"
+      b_00000c:
+        text: "Tuote kolme"
+      b_00000d:
+        html_html: "<p><strong>$24</strong> <span>$32</span></p>"
+      b_00000g:
+        html_html: "<p>Ilmainen toimitus yli $50 tilauksiin. Palautusoikeus 30 päivää, myös aletuotteille.</p>"
+      b_00000h:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    webinar-reminder:
+      subject: "Alkaa tunnin kuluttua: kevätesittely"
+      preheader: "Liittymislinkki on tässä viestissä. Nähdään klo 16.00 CET."
+      b_000001:
+        text: "Alkaa tunnin kuluttua"
+      b_000002:
+        html_html: '<p>Hei {{ subscriber.first_name | default: "ystävä" }}, kevätesittely alkaa <strong>klo 16.00 CET</strong>. Tässä on linkkisi.</p>'
+      b_000003:
+        label: "Liity webinaariin"
+      b_000004:
+        html_html: "<p>Tai liitä tämä selaimeesi: %{url_1}</p>"
+      b_000006:
+        html_html: "<p>Etkö pääse paikalle? Ei hätää. Kaikki ilmoittautuneet saavat tallenteen seuraavana aamuna.</p>"
+      b_000007:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki
+    welcome-email:
+      subject: 'Tervetuloa Example Co:lle, {{ subscriber.first_name | default: "ystävä" }}'
+      preheader: "Tässä mitä on luvassa, ja yksi asia tehtäväksi tänään."
+      b_000001:
+        alt: "Tervetuloa"
+      b_000002:
+        text: 'Tervetuloa mukaan, {{ subscriber.first_name | default: "ystävä" }}'
+      b_000003:
+        html_html: "<p>Kiitos, että liityit. Joka toinen tiistai saat meiltä yhden sähköpostin: lyhyen, käytännöllisen idean, jota voit käyttää samana päivänä, eikä mitään muuta.</p><p>Saat siitä eniten irti, kun käytät nyt kaksi minuuttia asetustesi valintaan. Silloin lähetämme vain sitä, mikä sinua kiinnostaa.</p>"
+      b_000004:
+        label: "Valitse asetuksesi"
+      b_000006:
+        text: "Mitä saat"
+      b_000007:
+        html_html: "<p>Käytännön vinkkejä, uusia ominaisuuksia ennakkoon ja silloin tällöin alennuksen. Ei päivittäisiä massaviestejä.</p>"
+      b_000008:
+        text: "Tarvitsetko apua?"
+      b_000009:
+        html_html: "<p>Vastaa vain tähän sähköpostiin. Oikea ihminen lukee jokaisen viestin, yleensä vuorokauden sisällä.</p>"
+      b_00000d:
+        address: |-
+          Esimerkkikatu 12
+          00100 Helsinki

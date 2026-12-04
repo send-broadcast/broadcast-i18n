@@ -19,10 +19,11 @@ pages people use to run their newsletters, subscribers, sequences and sending.
 
 Each language also has `locales/activerecord.<language>.yml`: the field names and
 validation messages of Broadcast's own records, and `locales/plugins.<language>.yml`:
-the plugin screens, permissions and emails.
+the plugin screens, permissions and emails, and `locales/block_layouts.<language>.yml`:
+the example text of the starter email layouts (subject, preview text and the text of each block).
 
 English is written in the Broadcast application itself. `reference/admin.en.yml`,
-`reference/activerecord.en.yml` and `reference/plugins.en.yml` are copies of it, kept here so you can see
+`reference/activerecord.en.yml`, `reference/plugins.en.yml` and `reference/block_layouts.en.yml` are copies of it, kept here so you can see
 what every key says. Pages subscribers
 see (unsubscribe, confirmation and opt-in pages) are not in this repository.
 

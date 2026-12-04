@@ -72,4 +72,16 @@ class CheckTest < Minitest::Test
   def test_invalid_yaml_fails
     assert_includes check("fr:\n  save: \"unterminated\n").errors.join, 'YAML'
   end
+  def test_a_renamed_or_dropped_liquid_variable_fails
+    Dir.mktmpdir do |dir|
+      reference = File.join(dir, 'block_layouts.en.yml')
+      file = File.join(dir, 'block_layouts.de.yml')
+      File.write(reference, { 'en' => { 'hi_html' => '<p>Hi {{ subscriber.first_name | default: "there" }}</p>' } }.to_yaml)
+      check = ->(text) { File.write(file, { 'de' => { 'hi_html' => text } }.to_yaml); BroadcastI18n::Check.new(reference:, file:, locale: 'de').run }
+
+      assert_empty check.('<p>Hallo {{ subscriber.first_name | default: "zusammen" }}</p>').errors
+      assert_includes check.('<p>Hallo {{ subscriber.vorname }}</p>').errors.join, 'Liquid variables'
+      assert_includes check.('<p>Hallo zusammen</p>').errors.join, 'Liquid variables'
+    end
+  end
 end

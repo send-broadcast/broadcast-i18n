@@ -1,0 +1,305 @@
+# Broadcast block email layouts: French.
+#
+# Every key mirrors reference/block_layouts.en.yml. Keep the Liquid variable
+# names (translate only the default text), keep the HTML in keys ending in
+# _html, and never use long dashes. bin/check validates the file; see
+# CONTRIBUTING.md.
+#
+# Style: formal "vous" (as in admin.fr.yml, and the norm for French consumer
+# e-mails), sentence case, "e-mail" (plural "e-mails"), a space before : ; ! ?
+# and « » quotes, French date order and the 24-hour clock. Amounts stay in $.
+# Example addresses are fictional French addresses. Glossary:
+#   subscriber -> abonné   unsubscribe -> se désabonner   schedule -> programmer
+#   send -> envoyer        dashboard -> tableau de bord
+fr:
+  block_layouts:
+    abandoned-cart:
+      subject: "Vous avez oublié quelque chose"
+      preheader: "Votre panier est sauvegardé. La livraison reste offerte."
+      b_000001:
+        text: "Vous hésitez encore ?"
+      b_000002:
+        html_html: "<p>Bonjour {{ subscriber.first_name | default: \"à vous\" }}, nous avons gardé votre panier. Tout est encore en stock et la livraison reste offerte.</p>"
+      b_000003:
+        title: "Produit un"
+        html_html: "<p><strong>$39.00</strong></p><p>En stock. Expédié sous un jour ouvré.</p>"
+        alt: "Produit un"
+        cta: "Finaliser ma commande"
+      b_000004:
+        label: "Retrouver mon panier"
+      b_000006:
+        text: "Retours gratuits sous 30 jours"
+      b_000007:
+        html_html: "<p>Il ne vous convient pas ? Renvoyez-le, sans justification.</p>"
+      b_000008:
+        text: "Une question ?"
+      b_000009:
+        html_html: "<p>Répondez à cet e-mail : une vraie personne vous aidera.</p>"
+      b_00000b:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    company-update:
+      subject: "Le T2 chez Example Co : ce qui a marché, ce qui a coincé"
+      preheader: "Un bilan sincère de l'équipe, à lire en trois minutes."
+      b_000001:
+        text: "Le T2 chez Example Co"
+      b_000002:
+        html_html: "<p>Bonjour {{ subscriber.first_name | default: \"à vous\" }},</p><p>Chaque trimestre, je note ce qui s'est réellement passé, et pas ce que nous avions prévu. Voici la version du T2.</p><p>En bref : le chiffre d'affaires a progressé de 22 %, nous avons livré la refonte des rapports promise depuis janvier, et nous avons raté deux recrutements avant de trouver la bonne méthode.</p>"
+      b_000003:
+        alt: "L'équipe au T2"
+      b_000004:
+        text: "Trois étapes clés"
+      b_000005:
+        html_html: "<ul><li><strong>Avril :</strong> tableau de bord des rapports disponible pour tous les clients.</li><li><strong>Mai :</strong> deux premiers contrats grands comptes signés.</li><li><strong>Juin :</strong> délai de réponse du support sous les deux heures, de façon durable.</li></ul>"
+      b_000006:
+        text: "Ce qui n'a pas marché"
+      b_000007:
+        html_html: "<p>Nous avons recruté deux personnes sur un poste mal défini, et toutes deux sont parties en moins d'un mois. Entièrement notre faute. Désormais, nous décrivons chaque poste par ses résultats attendus avant de l'ouvrir.</p>"
+      b_000008:
+        html_html: "<p>Merci de votre lecture. Répondez-moi pour me dire ce que vous aimeriez voir davantage au prochain trimestre.</p><p>Sam Chen<br>Fondateur, Example Co</p>"
+      b_000009:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    event-invitation:
+      subject: "Vous êtes invité : le showcase de printemps d'Example Co"
+      preheader: "Jeudi 14 mai, 16 h CET. En ligne et gratuit."
+      b_000001:
+        text: "Vous êtes invité"
+      b_000002:
+        html_html: "<p>Rejoignez-nous pour 45 minutes de démonstration en direct de toutes nos nouveautés du printemps, avec un temps pour vos questions à la fin.</p>"
+      b_000003:
+        alt: "Showcase de printemps"
+      b_000004:
+        text: "Quand"
+      b_000005:
+        html_html: "<p>Jeudi 14 mai<br>De 16 h 00 à 16 h 45 CET</p>"
+      b_000006:
+        text: "Où"
+      b_000007:
+        html_html: "<p>En ligne. Le lien arrive le matin de l'événement.</p>"
+      b_000009:
+        label: "Réserver ma place gratuite"
+      b_00000b:
+        text: "Au programme"
+      b_00000c:
+        html_html: "<ul><li>Le nouveau tableau de bord des rapports, en direct</li><li>Les automatisations, du déclencheur à l'envoi</li><li>Ce qui arrive au prochain trimestre</li></ul>"
+      b_00000e:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    feature-announcement:
+      subject: "Nouveau : l'envoi programmé"
+      preheader: "Écrivez maintenant, envoyez plus tard. Disponible dès aujourd'hui dans toutes les offres."
+      b_000001:
+        text: "Nouveau : l'envoi programmé"
+      b_000002:
+        title: "Choisissez l'heure, on s'occupe du reste"
+        html_html: "<p>Rédigez vos campagnes quand l'inspiration vous vient et programmez-les au moment où votre audience a le plus de chances de les lire.</p><p>La programmation respecte le fuseau horaire de chaque abonné, si vous le connaissez.</p>"
+        alt: "Choisissez l'heure, on s'occupe du reste"
+        cta: "Lire la documentation"
+      b_000003:
+        text: "Comment ça marche"
+      b_000004:
+        html_html: "<ol><li>Rédigez votre campagne comme d'habitude.</li><li>Choisissez <strong>Programmer</strong> au lieu d'<strong>Envoyer</strong>.</li><li>Choisissez une date et une heure. Vous pouvez changer d'avis à tout moment avant l'envoi.</li></ol>"
+      b_000005:
+        label: "Programmer une campagne"
+      b_000007:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    holiday-greeting:
+      subject: "Merci pour cette belle année"
+      preheader: "Un petit cadeau de toute l'équipe Example Co."
+      b_000001:
+        alt: "Joyeuses fêtes"
+      b_000002:
+        text: "Merci pour cette belle année"
+      b_000003:
+        html_html: "<p>Toute l'équipe Example Co vous remercie d'avoir fait partie de ce que nous avons construit cette année. Nous faisons une courte pause et serons de retour le 3 janvier avec plein de nouveautés.</p><p>D'ici là, voici un petit merci : 20 % de remise sur toute la boutique, offerts par nous.</p>"
+      b_000004:
+        label: "Profiter de mon cadeau"
+      b_000007:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    newsletter:
+      subject: "La newsletter Example Co : le mois en trois histoires"
+      preheader: "Une nouvelle version, un témoignage client et nos lectures du moment."
+      b_000001:
+        text: "L'essentiel du mois"
+      b_000002:
+        html_html: "<p>Bonjour {{ subscriber.first_name | default: \"à vous\" }}, voici les trois choses qui méritent votre temps ce mois-ci.</p>"
+      b_000003:
+        alt: "Article principal"
+      b_000004:
+        text: "Notre plus grosse nouveauté de l'année"
+      b_000005:
+        html_html: "<p>Nous avons reconstruit le tableau de bord des rapports de zéro. Il se charge en moins d'une seconde, se filtre par segment et s'exporte enfin en CSV. Voici ce qui a changé, et pourquoi.</p>"
+      b_000006:
+        label: "Lire l'article"
+      b_000008:
+        alt: "Témoignage client"
+      b_000009:
+        text: "Comment Acme a réduit son churn de 18 %"
+      b_00000a:
+        html_html: "<p>Une courte étude de cas sur les séquences pour relancer les comptes inactifs.</p><p><a href=\"%{link_1}\">Lire la suite</a></p>"
+      b_00000b:
+        alt: "Nos lectures"
+      b_00000c:
+        text: "Ce que nous lisons"
+      b_00000d:
+        html_html: "<p>Cinq liens choisis par l'équipe sur la délivrabilité, le design et l'écriture.</p><p><a href=\"%{link_1}\">Voir la liste</a></p>"
+      b_00000h:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    order-confirmation:
+      subject: "Commande n° 48213 confirmée"
+      preheader: "Merci pour votre commande. Voici le récapitulatif et la date de livraison estimée."
+      b_000001:
+        text: "Merci pour votre commande"
+      b_000002:
+        html_html: "<p>Bonjour {{ subscriber.first_name | default: \"à vous\" }}, nous avons bien reçu la commande <strong>n° 48213</strong> et elle est en cours de préparation. Vous recevrez un autre e-mail avec le suivi dès son expédition.</p>"
+      b_000003:
+        html_html: "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:14px;\"><tr><td style=\"padding:8px 0;border-bottom:1px solid #e4e4e7;\">Produit un x 1</td><td align=\"right\" style=\"padding:8px 0;border-bottom:1px solid #e4e4e7;\">$39.00</td></tr><tr><td style=\"padding:8px 0;border-bottom:1px solid #e4e4e7;\">Produit deux x 2</td><td align=\"right\" style=\"padding:8px 0;border-bottom:1px solid #e4e4e7;\">$118.00</td></tr><tr><td style=\"padding:8px 0;\">Livraison</td><td align=\"right\" style=\"padding:8px 0;\">Offerte</td></tr><tr><td style=\"padding:8px 0;font-weight:bold;\">Total</td><td align=\"right\" style=\"padding:8px 0;font-weight:bold;\">$157.00</td></tr></table>"
+      b_000004:
+        text: "Adresse de livraison"
+      b_000005:
+        html_html: "<p>Alex Martin<br>8 avenue des Tilleuls<br>69003 Lyon</p>"
+      b_000006:
+        text: "Livraison estimée"
+      b_000007:
+        html_html: "<p>Du mardi 19 au jeudi 21 mai</p>"
+      b_000009:
+        label: "Voir ma commande"
+      b_00000b:
+        html_html: "<p>Une question ? Répondez à cet e-mail ou consultez notre <a href=\"%{link_1}\">centre d'aide</a>.</p>"
+      b_00000c:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    product-launch:
+      subject: "Découvrez Example Flow"
+      preheader: "Automatisez les relances que vous oubliez toujours. Disponible dès aujourd'hui."
+      b_000001:
+        alt: "Example Flow"
+      b_000002:
+        text: "Des relances qui partent toutes seules"
+      b_000003:
+        html_html: "<p>Example Flow repère les moments clés (une inscription, un essai qui stagne, un renouvellement qui approche) et envoie le bon message sans que vous leviez le petit doigt.</p>"
+      b_000004:
+        label: "Essayer Example Flow"
+      b_000006:
+        text: "Prêt en quelques minutes"
+      b_000007:
+        html_html: "<p>Choisissez un déclencheur, rédigez l'e-mail, c'est fait. Aucun organigramme nécessaire.</p>"
+      b_000008:
+        text: "Envoyé au bon moment"
+      b_000009:
+        html_html: "<p>Délais et conditions : personne ne reçoit de relance à 3 h du matin.</p>"
+      b_00000a:
+        text: "Mesuré de bout en bout"
+      b_00000b:
+        html_html: "<p>Ouvertures, clics et conversions à chaque étape.</p>"
+      b_00000e:
+        html_html: "<p>Example Flow est inclus dans toutes les offres dès aujourd'hui. Ouvrez votre tableau de bord et cherchez <strong>Flows</strong> dans la barre latérale.</p>"
+      b_00000f:
+        label: "Ouvrir mon tableau de bord"
+      b_00000h:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    re-engagement:
+      subject: "Vous voulez encore de nos nouvelles ?"
+      preheader: "Aucune rancune. Un clic pour rester, un clic pour partir."
+      b_000001:
+        text: "Vous voulez encore de nos nouvelles ?"
+      b_000002:
+        html_html: "<p>Bonjour {{ subscriber.first_name | default: \"à vous\" }},</p><p>Cela fait un moment que vous n'avez pas ouvert nos e-mails, et nous préférons vous poser la question plutôt que d'écrire dans le vide.</p><p>Beaucoup de choses ont changé depuis votre inscription. Nous écrivons moins souvent, les contenus sont plus courts, et chaque numéro contient une idée concrète à appliquer le jour même.</p>"
+      b_000003:
+        label: "Oui, je reste abonné"
+      b_000004:
+        html_html: "<p>Sinon, pas de souci : <a href=\"%{link_1}\">désabonnez-vous ici</a> et nous ne vous écrirons plus.</p>"
+      b_000006:
+        text: "Ce que vous avez manqué"
+      b_000007:
+        html_html: "<ul><li>Un tableau de bord des rapports entièrement repensé</li><li>Des automatisations pour vos relances</li><li>Un éditeur de modèles d'e-mail gratuit</li></ul>"
+      b_000008:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    sale-promotion:
+      subject: "-25 % sur tout, jusqu'à dimanche"
+      preheader: "Code SPRING25 au paiement. Trois jours seulement."
+      b_000001:
+        text: "-25 % sur tout"
+      b_000002:
+        html_html: "<p>Nos soldes de printemps durent jusqu'à <strong>dimanche minuit</strong>. Utilisez le code <strong>SPRING25</strong> au moment du paiement.</p>"
+      b_000003:
+        label: "J'en profite"
+      b_000005:
+        alt: "Produit un"
+      b_000006:
+        text: "Produit un"
+      b_000007:
+        html_html: "<p><strong>$39</strong> <span>$52</span></p>"
+      b_000008:
+        alt: "Produit deux"
+      b_000009:
+        text: "Produit deux"
+      b_00000a:
+        html_html: "<p><strong>$59</strong> <span>$79</span></p>"
+      b_00000b:
+        alt: "Produit trois"
+      b_00000c:
+        text: "Produit trois"
+      b_00000d:
+        html_html: "<p><strong>$24</strong> <span>$32</span></p>"
+      b_00000g:
+        html_html: "<p>Livraison offerte dès $50 d'achat. Retours acceptés pendant 30 jours, articles soldés compris.</p>"
+      b_00000h:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    webinar-reminder:
+      subject: "Dans une heure : le showcase de printemps"
+      preheader: "Votre lien de connexion est à l'intérieur. À 16 h CET !"
+      b_000001:
+        text: "Ça commence dans une heure"
+      b_000002:
+        html_html: "<p>Bonjour {{ subscriber.first_name | default: \"à vous\" }}, le showcase de printemps commence à <strong>16 h 00 CET</strong>. Voici votre lien.</p>"
+      b_000003:
+        label: "Rejoindre le webinaire"
+      b_000004:
+        html_html: "<p>Ou collez cette adresse dans votre navigateur : %{url_1}</p>"
+      b_000006:
+        html_html: "<p>Vous ne pouvez pas venir ? Pas de souci. Tous les inscrits reçoivent l'enregistrement le lendemain matin.</p>"
+      b_000007:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
+    welcome-email:
+      subject: "{{ subscriber.first_name | default: \"Bonjour\" }}, bienvenue chez Example Co"
+      preheader: "Ce qui vous attend, et une chose à faire aujourd'hui."
+      b_000001:
+        alt: "Bienvenue"
+      b_000002:
+        text: "{{ subscriber.first_name | default: \"Bonjour\" }}, bienvenue à bord"
+      b_000003:
+        html_html: "<p>Merci de nous avoir rejoints. Un mardi sur deux, vous recevrez un seul e-mail de notre part : une idée courte et concrète à appliquer le jour même, rien de plus.</p><p>Pour en profiter pleinement, prenez deux minutes pour régler vos préférences : nous vous enverrons uniquement ce qui vous intéresse.</p>"
+      b_000004:
+        label: "Régler mes préférences"
+      b_000006:
+        text: "Ce que vous recevrez"
+      b_000007:
+        html_html: "<p>Des conseils pratiques, un accès anticipé aux nouveautés et parfois une réduction. Pas d'envois quotidiens.</p>"
+      b_000008:
+        text: "Besoin d'aide ?"
+      b_000009:
+        html_html: "<p>Répondez simplement à cet e-mail. Une vraie personne lit chaque message, en général sous 24 heures.</p>"
+      b_00000d:
+        address: |-
+          12 rue de l'Exemple
+          75011 Paris
