@@ -2955,11 +2955,17 @@ nb:
       opens:
         one: "%{formatted} åpning"
         other: "%{formatted} åpninger"
+      machine_opens_left_out:
+        one: "%{formatted} Apple MPP-åpning utelatt"
+        other: "%{formatted} Apple MPP-åpninger utelatt"
       awaiting_send: "venter på utsending"
       click_rate: "Klikkrate"
       clicks:
         one: "%{formatted} klikk"
         other: "%{formatted} klikk"
+      bot_clicks_left_out:
+        one: "%{formatted} botklikk utelatt"
+        other: "%{formatted} botklikk utelatt"
       tracking: "Sporing"
       opens_label: "Åpninger"
       clicks_label: "Klikk"

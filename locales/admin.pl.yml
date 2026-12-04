@@ -3045,6 +3045,11 @@ pl:
         few: "%{formatted} otwarcia"
         many: "%{formatted} otwarć"
         other: "%{formatted} otwarcia"
+      machine_opens_left_out:
+        one: "%{formatted} otwarcie Apple MPP pominięte"
+        few: "%{formatted} otwarcia Apple MPP pominięte"
+        many: "%{formatted} otwarć Apple MPP pominiętych"
+        other: "%{formatted} otwarcia Apple MPP pominięte"
       awaiting_send: "czeka na wysłanie"
       click_rate: "Wskaźnik kliknięć"
       clicks:
@@ -3052,6 +3057,11 @@ pl:
         few: "%{formatted} kliknięcia"
         many: "%{formatted} kliknięć"
         other: "%{formatted} kliknięcia"
+      bot_clicks_left_out:
+        one: "%{formatted} kliknięcie bota pominięte"
+        few: "%{formatted} kliknięcia botów pominięte"
+        many: "%{formatted} kliknięć botów pominiętych"
+        other: "%{formatted} kliknięcia botów pominięte"
       tracking: "Śledzenie"
       opens_label: "Otwarcia"
       clicks_label: "Kliknięcia"

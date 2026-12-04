@@ -2956,11 +2956,17 @@ fr:
       opens:
         one: "%{formatted} ouverture"
         other: "%{formatted} ouvertures"
+      machine_opens_left_out:
+        one: "%{formatted} ouverture Apple MPP exclue"
+        other: "%{formatted} ouvertures Apple MPP exclues"
       awaiting_send: "en attente d'envoi"
       click_rate: "Taux de clic"
       clicks:
         one: "%{formatted} clic"
         other: "%{formatted} clics"
+      bot_clicks_left_out:
+        one: "%{formatted} clic de robot exclu"
+        other: "%{formatted} clics de robots exclus"
       tracking: "Suivi"
       opens_label: "Ouvertures"
       clicks_label: "Clics"

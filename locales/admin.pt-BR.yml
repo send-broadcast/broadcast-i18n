@@ -2955,11 +2955,17 @@ pt-BR:
       opens:
         one: "%{formatted} abertura"
         other: "%{formatted} aberturas"
+      machine_opens_left_out:
+        one: "%{formatted} abertura do Apple MPP excluída"
+        other: "%{formatted} aberturas do Apple MPP excluídas"
       awaiting_send: "aguardando envio"
       click_rate: "Taxa de cliques"
       clicks:
         one: "%{formatted} clique"
         other: "%{formatted} cliques"
+      bot_clicks_left_out:
+        one: "%{formatted} clique de bot excluído"
+        other: "%{formatted} cliques de bot excluídos"
       tracking: "Rastreamento"
       opens_label: "Aberturas"
       clicks_label: "Cliques"

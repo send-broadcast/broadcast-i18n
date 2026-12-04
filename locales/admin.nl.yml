@@ -2957,11 +2957,17 @@ nl:
       opens:
         one: "%{formatted} opening"
         other: "%{formatted} openingen"
+      machine_opens_left_out:
+        one: "%{formatted} Apple MPP-opening niet meegeteld"
+        other: "%{formatted} Apple MPP-openingen niet meegeteld"
       awaiting_send: "wacht op verzending"
       click_rate: "Klikratio"
       clicks:
         one: "%{formatted} klik"
         other: "%{formatted} klikken"
+      bot_clicks_left_out:
+        one: "%{formatted} botklik niet meegeteld"
+        other: "%{formatted} botklikken niet meegeteld"
       tracking: "Tracking"
       opens_label: "Openingen"
       clicks_label: "Klikken"

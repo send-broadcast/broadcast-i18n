@@ -2936,11 +2936,17 @@ en:
       opens:
         one: "%{formatted} open"
         other: "%{formatted} opens"
+      machine_opens_left_out:
+        one: "%{formatted} Apple MPP open left out"
+        other: "%{formatted} Apple MPP opens left out"
       awaiting_send: "awaiting send"
       click_rate: "Click Rate"
       clicks:
         one: "%{formatted} click"
         other: "%{formatted} clicks"
+      bot_clicks_left_out:
+        one: "%{formatted} bot click left out"
+        other: "%{formatted} bot clicks left out"
       tracking: "Tracking"
       opens_label: "Opens"
       clicks_label: "Clicks"

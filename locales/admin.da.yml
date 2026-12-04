@@ -2955,11 +2955,17 @@ da:
       opens:
         one: "%{formatted} åbning"
         other: "%{formatted} åbninger"
+      machine_opens_left_out:
+        one: "%{formatted} Apple MPP-åbning udeladt"
+        other: "%{formatted} Apple MPP-åbninger udeladt"
       awaiting_send: "afventer afsendelse"
       click_rate: "Klikrate"
       clicks:
         one: "%{formatted} klik"
         other: "%{formatted} klik"
+      bot_clicks_left_out:
+        one: "%{formatted} botklik udeladt"
+        other: "%{formatted} botklik udeladt"
       tracking: "Sporing"
       opens_label: "Åbninger"
       clicks_label: "Klik"

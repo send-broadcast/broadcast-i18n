@@ -2957,11 +2957,17 @@ de:
       opens:
         one: "%{formatted} Öffnung"
         other: "%{formatted} Öffnungen"
+      machine_opens_left_out:
+        one: "%{formatted} Apple-MPP-Öffnung nicht gezählt"
+        other: "%{formatted} Apple-MPP-Öffnungen nicht gezählt"
       awaiting_send: "wartet auf Versand"
       click_rate: "Klickrate"
       clicks:
         one: "%{formatted} Klick"
         other: "%{formatted} Klicks"
+      bot_clicks_left_out:
+        one: "%{formatted} Bot-Klick nicht gezählt"
+        other: "%{formatted} Bot-Klicks nicht gezählt"
       tracking: "Tracking"
       opens_label: "Öffnungen"
       clicks_label: "Klicks"

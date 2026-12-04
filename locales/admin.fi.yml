@@ -2956,11 +2956,17 @@ fi:
       opens:
         one: "%{formatted} avaus"
         other: "%{formatted} avausta"
+      machine_opens_left_out:
+        one: "%{formatted} Apple MPP -avaus jätetty pois"
+        other: "%{formatted} Apple MPP -avausta jätetty pois"
       awaiting_send: "odottaa lähetystä"
       click_rate: "Klikkausprosentti"
       clicks:
         one: "%{formatted} klikkaus"
         other: "%{formatted} klikkausta"
+      bot_clicks_left_out:
+        one: "%{formatted} botin klikkaus jätetty pois"
+        other: "%{formatted} botin klikkausta jätetty pois"
       tracking: "Seuranta"
       opens_label: "Avaukset"
       clicks_label: "Klikkaukset"

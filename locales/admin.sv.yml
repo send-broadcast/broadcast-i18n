@@ -2955,11 +2955,17 @@ sv:
       opens:
         one: "%{formatted} öppning"
         other: "%{formatted} öppningar"
+      machine_opens_left_out:
+        one: "%{formatted} Apple MPP-öppning utelämnad"
+        other: "%{formatted} Apple MPP-öppningar utelämnade"
       awaiting_send: "väntar på utskick"
       click_rate: "Klickfrekvens"
       clicks:
         one: "%{formatted} klick"
         other: "%{formatted} klick"
+      bot_clicks_left_out:
+        one: "%{formatted} botklick utelämnat"
+        other: "%{formatted} botklick utelämnade"
       tracking: "Spårning"
       opens_label: "Öppningar"
       clicks_label: "Klick"
