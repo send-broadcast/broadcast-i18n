@@ -19,6 +19,13 @@ en:
         unset_receives: "Subscribers with no value"
       file_asset:
         stored_file: "File"
+      broadcast:
+        ab_test_enabled: "A/B test"
+        ab_subject_b: "Subject B"
+        ab_preheader_b: "Preheader B"
+        ab_test_percent: "Test group size"
+        ab_winner_metric: "Winner metric"
+        ab_wait_hours: "Wait before the winner is sent"
     errors:
       models:
         topic:
@@ -37,6 +44,10 @@ en:
           attributes:
             base:
               topic_turned_off_by_subscriber: "%{topics} was turned off by the subscriber. Only the subscriber can turn it back on, from their preference page."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "cannot be on for a retry: a retry sends only to the people a failed send missed"
         segment_rule:
           attributes:
             value:

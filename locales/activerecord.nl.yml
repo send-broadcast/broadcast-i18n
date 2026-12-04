@@ -18,6 +18,13 @@ nl:
         unset_receives: "Abonnees zonder waarde"
       file_asset:
         stored_file: "Het bestand"
+      broadcast:
+        ab_test_enabled: "A/B-test"
+        ab_subject_b: "Onderwerp B"
+        ab_preheader_b: "Voorbeeldtekst B"
+        ab_test_percent: "Grootte van de testgroep"
+        ab_winner_metric: "Winnaarscriterium"
+        ab_wait_hours: "Wachttijd voor het versturen van de winnaar"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ nl:
           attributes:
             base:
               topic_turned_off_by_subscriber: "De abonnee heeft %{topics} uitgezet. Alleen de abonnee kan het weer aanzetten, op de eigen voorkeurenpagina."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "kan niet aan staan voor een nieuwe poging: een nieuwe poging gaat alleen naar de mensen die een mislukte verzending niet bereikte"
         segment_rule:
           attributes:
             value:

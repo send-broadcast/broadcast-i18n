@@ -18,6 +18,13 @@ de:
         unset_receives: "Abonnenten ohne Wert"
       file_asset:
         stored_file: "Die Datei"
+      broadcast:
+        ab_test_enabled: "A/B-Test"
+        ab_subject_b: "Betreff B"
+        ab_preheader_b: "Vorschautext B"
+        ab_test_percent: "Größe der Testgruppe"
+        ab_winner_metric: "Gewinnerkriterium"
+        ab_wait_hours: "Wartezeit bis zum Versand des Gewinners"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ de:
           attributes:
             base:
               topic_turned_off_by_subscriber: "Der Abonnent hat %{topics} abgeschaltet. Nur der Abonnent kann es wieder anschalten, auf seiner Einstellungsseite."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "kann bei einem erneuten Versuch nicht aktiv sein: Ein erneuter Versuch geht nur an die Personen, die ein fehlgeschlagener Versand nicht erreicht hat"
         segment_rule:
           attributes:
             value:

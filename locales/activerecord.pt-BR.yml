@@ -18,6 +18,13 @@ pt-BR:
         unset_receives: "Assinantes sem valor"
       file_asset:
         stored_file: "O arquivo"
+      broadcast:
+        ab_test_enabled: "Teste A/B"
+        ab_subject_b: "Assunto B"
+        ab_preheader_b: "Texto de pré-visualização B"
+        ab_test_percent: "Tamanho do grupo de teste"
+        ab_winner_metric: "Critério do vencedor"
+        ab_wait_hours: "Espera antes de enviar o vencedor"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ pt-BR:
           attributes:
             base:
               topic_turned_off_by_subscriber: "O assinante desativou %{topics}. Só o assinante pode ativá-lo de novo, na página de preferências dele."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "não pode estar ativo em uma nova tentativa: uma nova tentativa vai apenas para as pessoas que um envio com falha não alcançou"
         segment_rule:
           attributes:
             value:

@@ -18,6 +18,13 @@ es:
         unset_receives: "Suscriptores sin valor"
       file_asset:
         stored_file: "El archivo"
+      broadcast:
+        ab_test_enabled: "Prueba A/B"
+        ab_subject_b: "Asunto B"
+        ab_preheader_b: "Texto de vista previa B"
+        ab_test_percent: "Tamaño del grupo de prueba"
+        ab_winner_metric: "Criterio del ganador"
+        ab_wait_hours: "Espera antes de enviar el ganador"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ es:
           attributes:
             base:
               topic_turned_off_by_subscriber: "El suscriptor desactivó %{topics}. Solo el suscriptor puede volver a activarlo, desde su página de preferencias."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "no puede estar activa en un reintento: un reintento solo se envía a las personas a las que no llegó un envío fallido"
         segment_rule:
           attributes:
             value:

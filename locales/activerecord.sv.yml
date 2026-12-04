@@ -18,6 +18,13 @@ sv:
         unset_receives: "Prenumeranter utan värde"
       file_asset:
         stored_file: "Filen"
+      broadcast:
+        ab_test_enabled: "A/B-test"
+        ab_subject_b: "Ämne B"
+        ab_preheader_b: "Förhandsvisningstext B"
+        ab_test_percent: "Testgruppens storlek"
+        ab_winner_metric: "Vinnarmått"
+        ab_wait_hours: "Väntetid innan vinnaren skickas"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ sv:
           attributes:
             base:
               topic_turned_off_by_subscriber: "Prenumeranten har stängt av %{topics}. Bara prenumeranten kan slå på det igen, på sin inställningssida."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "kan inte vara på för ett nytt försök: ett nytt försök går bara till dem som ett misslyckat utskick inte nådde"
         segment_rule:
           attributes:
             value:

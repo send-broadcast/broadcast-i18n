@@ -18,6 +18,13 @@ fr:
         unset_receives: "Abonnés sans valeur"
       file_asset:
         stored_file: "Le fichier"
+      broadcast:
+        ab_test_enabled: "Test A/B"
+        ab_subject_b: "Objet B"
+        ab_preheader_b: "Texte d'aperçu B"
+        ab_test_percent: "Taille du groupe de test"
+        ab_winner_metric: "Critère du gagnant"
+        ab_wait_hours: "Délai avant l'envoi du gagnant"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ fr:
           attributes:
             base:
               topic_turned_off_by_subscriber: "L'abonné a désactivé %{topics}. Seul l'abonné peut le réactiver, depuis sa page de préférences."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "ne peut pas être activé pour une nouvelle tentative : une nouvelle tentative n'est envoyée qu'aux personnes qu'un envoi échoué n'a pas atteintes"
         segment_rule:
           attributes:
             value:

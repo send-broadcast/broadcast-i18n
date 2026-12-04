@@ -18,6 +18,13 @@ fi:
         unset_receives: "Tilaajat ilman arvoa"
       file_asset:
         stored_file: "Tiedoston tallennus"
+      broadcast:
+        ab_test_enabled: "A/B-testi"
+        ab_subject_b: "Aihe B"
+        ab_preheader_b: "Esikatseluteksti B"
+        ab_test_percent: "Testiryhmän koko"
+        ab_winner_metric: "Voittajan mittari"
+        ab_wait_hours: "Odotus ennen voittajan lähetystä"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ fi:
           attributes:
             base:
               topic_turned_off_by_subscriber: "Tilaaja poisti käytöstä: %{topics}. Vain tilaaja voi ottaa sen uudelleen käyttöön omalla asetussivullaan."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "ei voi olla käytössä uudelleenyrityksessä: uudelleenyritys lähetetään vain niille, joille epäonnistunut lähetys ei mennyt"
         segment_rule:
           attributes:
             value:

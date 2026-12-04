@@ -18,6 +18,13 @@ da:
         unset_receives: "Abonnenter uden værdi"
       file_asset:
         stored_file: "Filen"
+      broadcast:
+        ab_test_enabled: "A/B-test"
+        ab_subject_b: "Emne B"
+        ab_preheader_b: "Forhåndsvisningstekst B"
+        ab_test_percent: "Testgruppens størrelse"
+        ab_winner_metric: "Vindermål"
+        ab_wait_hours: "Ventetid før vinderen sendes"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ da:
           attributes:
             base:
               topic_turned_off_by_subscriber: "Abonnenten har slået %{topics} fra. Kun abonnenten kan slå det til igen, på sin indstillingsside."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "kan ikke være slået til for et nyt forsøg: et nyt forsøg sender kun til dem, en mislykket afsendelse ikke nåede"
         segment_rule:
           attributes:
             value:

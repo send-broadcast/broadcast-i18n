@@ -18,6 +18,13 @@ it:
         unset_receives: "Iscritti senza valore"
       file_asset:
         stored_file: "Il file"
+      broadcast:
+        ab_test_enabled: "Test A/B"
+        ab_subject_b: "Oggetto B"
+        ab_preheader_b: "Testo di anteprima B"
+        ab_test_percent: "Dimensione del gruppo di test"
+        ab_winner_metric: "Criterio del vincitore"
+        ab_wait_hours: "Attesa prima dell'invio del vincitore"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ it:
           attributes:
             base:
               topic_turned_off_by_subscriber: "L'iscritto ha disattivato %{topics}. Solo l'iscritto può riattivarlo, dalla sua pagina delle preferenze."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "non può essere attivo per un nuovo tentativo: un nuovo tentativo va solo alle persone che un invio non riuscito non ha raggiunto"
         segment_rule:
           attributes:
             value:

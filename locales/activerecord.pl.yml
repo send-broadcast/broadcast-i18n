@@ -18,6 +18,13 @@ pl:
         unset_receives: "Subskrybenci bez wartości"
       file_asset:
         stored_file: "Plik"
+      broadcast:
+        ab_test_enabled: "Test A/B"
+        ab_subject_b: "Temat B"
+        ab_preheader_b: "Tekst podglądu B"
+        ab_test_percent: "Wielkość grupy testowej"
+        ab_winner_metric: "Kryterium zwycięzcy"
+        ab_wait_hours: "Czas oczekiwania przed wysłaniem zwycięzcy"
     errors:
       models:
         topic:
@@ -36,6 +43,10 @@ pl:
           attributes:
             base:
               topic_turned_off_by_subscriber: "Subskrybent wyłączył: %{topics}. Tylko subskrybent może to ponownie włączyć na swojej stronie preferencji."
+        broadcast:
+          attributes:
+            ab_test_enabled:
+              not_for_retry: "nie może być włączony dla ponownej próby: ponowna próba trafia tylko do osób, do których nie dotarła nieudana wysyłka"
         segment_rule:
           attributes:
             value:
