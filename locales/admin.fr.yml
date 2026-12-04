@@ -2948,6 +2948,9 @@ fr:
         previous: "Précédent"
         save_draft: "Enregistrer le brouillon"
         next_settings: "Suivant : Paramètres"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Un test A/B nécessite au moins %{minimum} personnes dans chaque groupe de test. %{percent} % de cette audience représentent %{group} personnes. Agrandissez les groupes de test ou envoyez sans test."
     ab_test_card:
       title: "Test A/B"
       split: "%{percent} % reçoivent A, %{percent} % reçoivent B, %{rest} % reçoivent le gagnant"

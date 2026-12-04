@@ -2947,6 +2947,9 @@ sv:
         previous: "Föregående"
         save_draft: "Spara utkast"
         next_settings: "Nästa: Inställningar"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Ett A/B-test behöver minst %{minimum} personer i varje testgrupp. %{percent} % av den här målgruppen är %{group}. Gör testgrupperna större eller skicka utan test."
     ab_test_card:
       title: "A/B-test"
       split: "%{percent} % får A, %{percent} % får B, %{rest} % får vinnaren"

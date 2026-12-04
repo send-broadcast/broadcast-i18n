@@ -2947,6 +2947,9 @@ pt-BR:
         previous: "Anterior"
         save_draft: "Salvar rascunho"
         next_settings: "Próximo: Configurações"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Um teste A/B precisa de pelo menos %{minimum} pessoas em cada grupo de teste. %{percent}% deste público são %{group}. Aumente os grupos de teste ou envie sem teste."
     ab_test_card:
       title: "Teste A/B"
       split: "%{percent}% recebem A, %{percent}% recebem B, %{rest}% recebem o vencedor"

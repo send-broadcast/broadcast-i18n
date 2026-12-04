@@ -2949,6 +2949,9 @@ de:
         previous: "Zurück"
         save_draft: "Entwurf speichern"
         next_settings: "Weiter: Einstellungen"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Ein A/B-Test braucht mindestens %{minimum} Personen in jeder Testgruppe. %{percent} % dieser Zielgruppe sind %{group}. Vergrößern Sie die Testgruppen oder senden Sie ohne Test."
     ab_test_card:
       title: "A/B-Test"
       split: "%{percent} % erhalten A, %{percent} % erhalten B, %{rest} % erhalten den Gewinner"

@@ -2945,6 +2945,9 @@ it:
         previous: "Indietro"
         save_draft: "Salva la bozza"
         next_settings: "Avanti: Impostazioni"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Un test A/B richiede almeno %{minimum} persone in ogni gruppo di test. Il %{percent} % di questo pubblico è %{group}. Ingrandisci i gruppi di test oppure invia senza test."
     ab_test_card:
       title: "Test A/B"
       split: "Il %{percent} % riceve A, il %{percent} % riceve B, il %{rest} % riceve il vincitore"

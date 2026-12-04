@@ -2947,6 +2947,9 @@ da:
         previous: "Forrige"
         save_draft: "Gem kladde"
         next_settings: "Næste: Indstillinger"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "En A/B-test kræver mindst %{minimum} personer i hver testgruppe. %{percent} % af denne målgruppe er %{group}. Gør testgrupperne større, eller send uden test."
     ab_test_card:
       title: "A/B-test"
       split: "%{percent} % får A, %{percent} % får B, %{rest} % får vinderen"

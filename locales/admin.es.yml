@@ -2948,6 +2948,9 @@ es:
         previous: "Anterior"
         save_draft: "Guardar borrador"
         next_settings: "Siguiente: Configuración"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Una prueba A/B necesita al menos %{minimum} personas en cada grupo de prueba. El %{percent} % de esta audiencia son %{group}. Amplíe los grupos de prueba o envíe sin prueba."
     ab_test_card:
       title: "Prueba A/B"
       split: "El %{percent} % recibe A, el %{percent} % recibe B y el %{rest} % recibe el ganador"

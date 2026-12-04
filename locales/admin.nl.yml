@@ -2949,6 +2949,9 @@ nl:
         previous: "Vorige"
         save_draft: "Concept opslaan"
         next_settings: "Volgende: instellingen"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Een A/B-test heeft minstens %{minimum} personen in elke testgroep nodig. %{percent}% van deze doelgroep is %{group}. Maak de testgroepen groter of verstuur zonder test."
     ab_test_card:
       title: "A/B-test"
       split: "%{percent}% krijgt A, %{percent}% krijgt B, %{rest}% krijgt de winnaar"

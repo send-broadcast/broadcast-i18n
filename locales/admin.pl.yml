@@ -3033,6 +3033,9 @@ pl:
         previous: "Wstecz"
         save_draft: "Zapisz wersję roboczą"
         next_settings: "Dalej: Ustawienia"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "Test A/B wymaga co najmniej %{minimum} osób w każdej grupie testowej. %{percent}% tej grupy odbiorców to %{group}. Powiększ grupy testowe albo wyślij bez testu."
     ab_test_card:
       title: "Test A/B"
       split: "%{percent}% dostaje A, %{percent}% dostaje B, %{rest}% dostaje zwycięzcę"

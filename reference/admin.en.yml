@@ -2928,6 +2928,9 @@ en:
         previous: "Previous"
         save_draft: "Save Draft"
         next_settings: "Next: Settings"
+    ab_test:
+      variant_name: "%{name} (%{letter})"
+      too_small: "An A/B test needs at least %{minimum} people in each test group. %{percent}% of this audience is %{group}. Make the test groups larger, or send without a test."
     ab_test_card:
       title: "A/B test"
       split: "%{percent}% get A, %{percent}% get B, %{rest}% get the winner"
