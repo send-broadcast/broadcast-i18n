@@ -5012,6 +5012,7 @@ en:
           web_archive: "Web Archive"
           topics: "Topics"
           ai_activity: "AI Activity"
+          email: "Email"
           email_servers: "Email Servers"
           dns_health: "Domain DNS Health"
           test_inbox: "Test Inbox"
@@ -8880,6 +8881,16 @@ en:
         html: "HTML"
         footer: "Footer"
       layout_picker:
+        categories:
+          announcements: "Announcements"
+          events: "Events"
+          general: "General"
+          lifecycle: "Lifecycle"
+          newsletters: "Newsletters"
+          onboarding: "Onboarding"
+          promotions: "Promotions"
+          seasonal: "Seasonal"
+          transactional: "Transactional"
         layouts:
           abandoned-cart:
             name: "Abandoned cart"
@@ -9340,6 +9351,7 @@ en:
       import_file: "Import CSV or TSV (comma or tab separated values)"
       remove: "Remove"
       columns:
+        email: "Email"
         first_name: "First Name"
         last_name: "Last Name"
         status: "Status"

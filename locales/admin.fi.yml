@@ -5030,6 +5030,7 @@ fi:
           unsubscribe_page: "Peruutussivu"
           web_archive: "Verkkoarkisto"
           ai_activity: "Tekoälyn toiminta"
+          email: "Sähköposti"
           email_servers: "Sähköpostipalvelimet"
           dns_health: "Verkkotunnuksen DNS-tila"
           test_inbox: "Testisaapuneet"
@@ -8897,6 +8898,16 @@ fi:
         html: "HTML"
         footer: "Alatunniste"
       layout_picker:
+        categories:
+          announcements: "Tiedotteet"
+          events: "Tapahtumat"
+          general: "Yleiset"
+          lifecycle: "Elinkaari"
+          newsletters: "Uutiskirjeet"
+          onboarding: "Perehdytys"
+          promotions: "Tarjoukset"
+          seasonal: "Kausittaiset"
+          transactional: "Transaktio"
         layouts:
           abandoned-cart:
             name: "Hylätty ostoskori"
@@ -9357,6 +9368,7 @@ fi:
       import_file: "Tuo CSV tai TSV (pilkuin tai sarkaimin erotellut arvot)"
       remove: "Poista"
       columns:
+        email: "Sähköposti"
         first_name: "Etunimi"
         last_name: "Sukunimi"
         status: "Tila"

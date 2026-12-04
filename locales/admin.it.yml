@@ -5027,6 +5027,7 @@ it:
           unsubscribe_page: "Pagina di disiscrizione"
           web_archive: "Archivio web"
           ai_activity: "Attività IA"
+          email: "Email"
           email_servers: "Server email"
           dns_health: "Stato DNS del dominio"
           test_inbox: "Casella di test"
@@ -8894,6 +8895,16 @@ it:
         html: "HTML"
         footer: "Piè di pagina"
       layout_picker:
+        categories:
+          announcements: "Annunci"
+          events: "Eventi"
+          general: "Generale"
+          lifecycle: "Ciclo di vita"
+          newsletters: "Newsletter"
+          onboarding: "Onboarding"
+          promotions: "Promozioni"
+          seasonal: "Stagionali"
+          transactional: "Transazionali"
         layouts:
           abandoned-cart:
             name: "Carrello abbandonato"
@@ -9354,6 +9365,7 @@ it:
       import_file: "Importa CSV o TSV (valori separati da virgole o tabulazioni)"
       remove: "Rimuovi"
       columns:
+        email: "Email"
         first_name: "Nome"
         last_name: "Cognome"
         status: "Stato"

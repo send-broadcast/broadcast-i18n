@@ -5029,6 +5029,7 @@ sv:
           unsubscribe_page: "Avregistreringssida"
           web_archive: "Webbarkiv"
           ai_activity: "AI-aktivitet"
+          email: "E-post"
           email_servers: "E-postservrar"
           dns_health: "DNS-hälsa för domäner"
           test_inbox: "Testinkorg"
@@ -8896,6 +8897,16 @@ sv:
         html: "HTML"
         footer: "Sidfot"
       layout_picker:
+        categories:
+          announcements: "Meddelanden"
+          events: "Evenemang"
+          general: "Allmänt"
+          lifecycle: "Livscykel"
+          newsletters: "Nyhetsbrev"
+          onboarding: "Onboarding"
+          promotions: "Erbjudanden"
+          seasonal: "Säsong"
+          transactional: "Transaktionella"
         layouts:
           abandoned-cart:
             name: "Övergiven varukorg"
@@ -9356,6 +9367,7 @@ sv:
       import_file: "Importera CSV eller TSV (komma- eller tabbseparerade värden)"
       remove: "Ta bort"
       columns:
+        email: "E-post"
         first_name: "Förnamn"
         last_name: "Efternamn"
         status: "Status"

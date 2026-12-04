@@ -5029,6 +5029,7 @@ nb:
           unsubscribe_page: "Avmeldingsside"
           web_archive: "Nettarkiv"
           ai_activity: "AI-aktivitet"
+          email: "E-post"
           email_servers: "E-postservere"
           dns_health: "DNS-helse for domener"
           test_inbox: "Testinnboks"
@@ -8896,6 +8897,16 @@ nb:
         html: "HTML"
         footer: "Bunntekst"
       layout_picker:
+        categories:
+          announcements: "Kunngjøringer"
+          events: "Arrangementer"
+          general: "Generelt"
+          lifecycle: "Livssyklus"
+          newsletters: "Nyhetsbrev"
+          onboarding: "Onboarding"
+          promotions: "Tilbud"
+          seasonal: "Sesong"
+          transactional: "Transaksjonelle"
         layouts:
           abandoned-cart:
             name: "Forlatt handlekurv"
@@ -9356,6 +9367,7 @@ nb:
       import_file: "Importer CSV eller TSV (komma- eller tabulatorseparerte verdier)"
       remove: "Fjern"
       columns:
+        email: "E-post"
         first_name: "Fornavn"
         last_name: "Etternavn"
         status: "Status"

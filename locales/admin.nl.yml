@@ -5031,6 +5031,7 @@ nl:
           unsubscribe_page: "Afmeldpagina"
           web_archive: "Webarchief"
           ai_activity: "AI-activiteit"
+          email: "E-mail"
           email_servers: "E-mailservers"
           dns_health: "DNS-gezondheid van domein"
           test_inbox: "Testinbox"
@@ -8898,6 +8899,16 @@ nl:
         html: "HTML"
         footer: "Voettekst"
       layout_picker:
+        categories:
+          announcements: "Aankondigingen"
+          events: "Evenementen"
+          general: "Algemeen"
+          lifecycle: "Levenscyclus"
+          newsletters: "Nieuwsbrieven"
+          onboarding: "Onboarding"
+          promotions: "Promoties"
+          seasonal: "Seizoensgebonden"
+          transactional: "Transactioneel"
         layouts:
           abandoned-cart:
             name: "Verlaten winkelwagen"
@@ -9358,6 +9369,7 @@ nl:
       import_file: "CSV of TSV importeren (waarden gescheiden door komma's of tabs)"
       remove: "Verwijderen"
       columns:
+        email: "E-mail"
         first_name: "Voornaam"
         last_name: "Achternaam"
         status: "Status"
