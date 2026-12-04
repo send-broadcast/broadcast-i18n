@@ -5228,6 +5228,7 @@ pl:
           unsubscribe_page: "Strona wypisania"
           web_archive: "Archiwum internetowe"
           ai_activity: "Aktywność AI"
+          email: "E-mail"
           email_servers: "Serwery poczty"
           dns_health: "Stan DNS domeny"
           test_inbox: "Skrzynka testowa"
@@ -9225,6 +9226,16 @@ pl:
         html: "HTML"
         footer: "Stopka"
       layout_picker:
+        categories:
+          announcements: "Ogłoszenia"
+          events: "Wydarzenia"
+          general: "Ogólne"
+          lifecycle: "Cykl życia"
+          newsletters: "Newslettery"
+          onboarding: "Wdrażanie"
+          promotions: "Promocje"
+          seasonal: "Sezonowe"
+          transactional: "Transakcyjne"
         layouts:
           abandoned-cart:
             name: "Porzucony koszyk"
@@ -9717,6 +9728,7 @@ pl:
       import_file: "Importuj CSV lub TSV (wartości oddzielone przecinkami lub tabulatorami)"
       remove: "Usuń"
       columns:
+        email: "E-mail"
         first_name: "Imię"
         last_name: "Nazwisko"
         status: "Stan"
