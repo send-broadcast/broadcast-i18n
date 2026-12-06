@@ -6459,6 +6459,10 @@ en:
       empty: "No activities found"
 
   sequence_steps:
+    defaults:
+      entry_point: "Entry Point"
+      email_subject: "New Email"
+      email_body: "Please edit this email content."
     new:
       title: "Add Step"
       labels:

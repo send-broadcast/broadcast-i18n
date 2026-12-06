@@ -6476,6 +6476,10 @@ fi:
       empty: "Toimintaa ei löytynyt"
 
   sequence_steps:
+    defaults:
+      entry_point: "Aloituskohta"
+      email_subject: "Uusi sähköposti"
+      email_body: "Muokkaa tämän sähköpostin sisältöä."
     new:
       title: "Lisää vaihe"
       labels:

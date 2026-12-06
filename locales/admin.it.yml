@@ -6473,6 +6473,10 @@ it:
       empty: "Nessuna attività trovata"
 
   sequence_steps:
+    defaults:
+      entry_point: "Punto di ingresso"
+      email_subject: "Nuova email"
+      email_body: "Modifica il contenuto di questa email."
     new:
       title: "Aggiungi un passaggio"
       labels:

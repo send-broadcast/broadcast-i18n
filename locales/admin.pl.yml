@@ -6721,6 +6721,10 @@ pl:
       empty: "Nie znaleziono aktywności"
 
   sequence_steps:
+    defaults:
+      entry_point: "Punkt wejścia"
+      email_subject: "Nowy e-mail"
+      email_body: "Edytuj treść tego e-maila."
     new:
       title: "Dodaj krok"
       labels:

@@ -6477,6 +6477,10 @@ nl:
       empty: "Geen activiteiten gevonden"
 
   sequence_steps:
+    defaults:
+      entry_point: "Startpunt"
+      email_subject: "Nieuwe e-mail"
+      email_body: "Bewerk de inhoud van deze e-mail."
     new:
       title: "Stap toevoegen"
       labels:

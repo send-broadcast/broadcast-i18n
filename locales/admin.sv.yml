@@ -6475,6 +6475,10 @@ sv:
       empty: "Inga aktiviteter hittades"
 
   sequence_steps:
+    defaults:
+      entry_point: "Startpunkt"
+      email_subject: "Nytt mejl"
+      email_body: "Redigera innehållet i det här mejlet."
     new:
       title: "Lägg till steg"
       labels:

@@ -6475,6 +6475,10 @@ da:
       empty: "Ingen aktiviteter fundet"
 
   sequence_steps:
+    defaults:
+      entry_point: "Startpunkt"
+      email_subject: "Ny e-mail"
+      email_body: "Rediger indholdet af denne e-mail."
     new:
       title: "Tilføj trin"
       labels:

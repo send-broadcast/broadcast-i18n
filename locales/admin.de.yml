@@ -6477,6 +6477,10 @@ de:
       empty: "Keine Aktivitäten gefunden"
 
   sequence_steps:
+    defaults:
+      entry_point: "Einstiegspunkt"
+      email_subject: "Neue E-Mail"
+      email_body: "Bitte bearbeiten Sie den Inhalt dieser E-Mail."
     new:
       title: "Schritt hinzufügen"
       labels:

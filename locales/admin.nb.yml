@@ -6475,6 +6475,10 @@ nb:
       empty: "Fant ingen aktiviteter"
 
   sequence_steps:
+    defaults:
+      entry_point: "Startpunkt"
+      email_subject: "Ny e-post"
+      email_body: "Rediger innholdet i denne e-posten."
     new:
       title: "Legg til trinn"
       labels:

@@ -6476,6 +6476,10 @@ es:
       empty: "No se encontraron actividades"
 
   sequence_steps:
+    defaults:
+      entry_point: "Punto de entrada"
+      email_subject: "Nuevo correo"
+      email_body: "Edita el contenido de este correo."
     new:
       title: "Añadir paso"
       labels:
