@@ -271,6 +271,7 @@ en:
               must_belong_to_the_same_broadcast: "must belong to the same broadcast channel as the sequence"
             parent_id:
               must_belong_to_a_sequence_in: "must belong to a sequence in the same broadcast channel"
+              must_be_in_the_same_version: "must be a step of the same sequence, in the same version (draft or published)"
         transactional:
           attributes:
             email_server_ids:
@@ -6468,6 +6469,50 @@ en:
       recipient: "Recipient"
       empty: "No activities found"
 
+  sequence_drafts:
+    unknown_step: "A step"
+    confirm_publish:
+      title: "Publish changes"
+      body: "Subscribers in this sequence follow the published version. Publishing replaces it with your draft."
+      changes: "Changes"
+      no_changes: "The draft has no changes."
+      change:
+        added: "New step: %{step}"
+        changed: "Changed: %{step}"
+        moved: "Moved: %{step}"
+        removed: "Removed: %{step}"
+      moves: "Subscribers on removed steps"
+      subscriber_count:
+        one: "%{count} %{status} subscriber"
+        other: "%{count} %{status} subscribers"
+      statuses:
+        active: "active"
+        busy: "running"
+        paused: "paused"
+        error: "errored"
+      moves_to: "Subscribers on %{step} (%{who}) move to %{target}."
+      completes: "Subscribers on %{step} (%{who}) complete the sequence, because no step comes after it."
+      errors_lose_step: "Subscribers on %{step} (%{who}) stay in error with no step, because no step comes after it."
+      completes_and_errors_lose_step: "Subscribers on %{step} (%{who}): no step comes after it, so the running ones complete the sequence and the errored ones stay in error with no step."
+      delay_note: "Subscribers who are waiting on a delay keep their current wait time. A changed delay applies to subscribers who reach it after you publish."
+      cannot_publish: "The draft cannot be published:"
+      publish: "Publish"
+    confirm_destroy:
+      title: "Discard the draft?"
+      body: "All unpublished changes to the steps are lost. The published version stays as it is."
+      discard: "Discard draft"
+    publish:
+      published: "The draft is published. Subscribers now follow the new version."
+      failed: "The draft could not be published: %{errors}"
+    destroy:
+      discarded: "The draft is discarded."
+    errors:
+      no_draft: "There is no draft to publish."
+      entry_point_count: "The draft must have exactly one entry point."
+      missing_parent: "%{step} is not connected to the entry point."
+      missing_branches: "The condition %{step} is missing its Yes or No branch."
+      invalid_step: "%{step} is not valid: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Entry Point"
@@ -6529,6 +6574,9 @@ en:
           other: "%{number} bounced"
       move_target:
         label: "Place step here"
+      draft_badge:
+        added: "New"
+        changed: "Changed"
     sub_forms:
       common:
         delay: "Delay"
@@ -6582,6 +6630,7 @@ en:
           other: "%{name}: %{count} subscribers"
         no_segments_html: "No segments available. %{link} to use this feature."
         create_segment: "Create a segment"
+        applies_now: "The tag and segment triggers apply at once. They are not part of a draft."
       make_http_request:
         title: "HTTP Request"
       move_sequence:
@@ -6662,6 +6711,8 @@ en:
     show:
       active: "Active"
       inactive: "Inactive"
+      unpublished_draft: "Unpublished draft"
+      unpublished_draft_hint: "The steps have changes that are not published. Subscribers follow the published version until you publish."
       reply_to: "Reply-To"
       duplicated_from_html: "Duplicated from %{link}"
       settings: "Settings"
@@ -6724,6 +6775,12 @@ en:
       page_title: "Delete sequence"
     sequence:
       time_ago: "%{time} ago"
+    draft_status:
+      unpublished_changes: "Unpublished changes. Subscribers follow the published version until you publish."
+      no_changes: "No changes"
+      discard: "Discard"
+      publish: "Publish"
+      not_live: "Changes apply at once, because no subscribers are in this sequence yet."
     show_editor:
       dragging: "Dragging"
       desktop_only: "Due to the large screen size required for the Sequence Editor, it is only available on desktop."
@@ -10492,6 +10549,12 @@ en:
       endpoint_status: "Endpoint Status"
       active: "Active"
       inactive: "Inactive"
+    retry:
+      button: "Retry"
+      button_title: "Send this event again now, as a new delivery with the same event id"
+      queued: "Sent again as a new delivery. It is listed at the top."
+      endpoint_inactive: "This endpoint is inactive, so nothing was sent. Activate it, then retry."
+      plugin_off: "The plugin that sends this event is off, so nothing was sent."
 
   webhook_endpoints:
     index:

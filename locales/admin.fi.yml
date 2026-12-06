@@ -291,6 +291,7 @@ fi:
               must_belong_to_the_same_broadcast: "on kuuluttava samaan kanavaan kuin sarja"
             parent_id:
               must_belong_to_a_sequence_in: "on kuuluttava samassa kanavassa olevaan sarjaan"
+              must_be_in_the_same_version: "on oltava saman sarjan vaihe samassa versiossa (luonnos tai julkaistu)"
         transactional:
           attributes:
             email_server_ids:
@@ -6483,6 +6484,50 @@ fi:
       recipient: "Vastaanottaja"
       empty: "Toimintaa ei löytynyt"
 
+  sequence_drafts:
+    unknown_step: "Vaihe"
+    confirm_publish:
+      title: "Julkaise muutokset"
+      body: "Tämän sarjan tilaajat seuraavat julkaistua versiota. Julkaiseminen korvaa sen luonnoksellasi."
+      changes: "Muutokset"
+      no_changes: "Luonnoksessa ei ole muutoksia."
+      change:
+        added: "Uusi vaihe: %{step}"
+        changed: "Muutettu: %{step}"
+        moved: "Siirretty: %{step}"
+        removed: "Poistettu: %{step}"
+      moves: "Tilaajat poistetuissa vaiheissa"
+      subscriber_count:
+        one: "%{status}: %{count} tilaaja"
+        other: "%{status}: %{count} tilaajaa"
+      statuses:
+        active: "aktiivinen"
+        busy: "käynnissä"
+        paused: "keskeytetty"
+        error: "virhe"
+      moves_to: "Vaiheen %{step} tilaajat (%{who}) siirtyvät vaiheeseen %{target}."
+      completes: "Vaiheen %{step} tilaajat (%{who}) suorittavat sarjan loppuun, koska sen jälkeen ei tule vaihetta."
+      errors_lose_step: "Vaiheen %{step} tilaajat (%{who}) jäävät virhetilaan ilman vaihetta, koska sen jälkeen ei tule vaihetta."
+      completes_and_errors_lose_step: "Vaiheen %{step} tilaajat (%{who}): sen jälkeen ei tule vaihetta, joten käynnissä olevat suorittavat sarjan loppuun ja virheelliset jäävät virhetilaan ilman vaihetta."
+      delay_note: "Viivettä odottavat tilaajat säilyttävät nykyisen odotusaikansa. Muutettu viive koskee tilaajia, jotka saavuttavat sen julkaisun jälkeen."
+      cannot_publish: "Luonnosta ei voi julkaista:"
+      publish: "Julkaise"
+    confirm_destroy:
+      title: "Hylätäänkö luonnos?"
+      body: "Kaikki vaiheiden julkaisemattomat muutokset menetetään. Julkaistu versio pysyy ennallaan."
+      discard: "Hylkää luonnos"
+    publish:
+      published: "Luonnos on julkaistu. Tilaajat seuraavat nyt uutta versiota."
+      failed: "Luonnosta ei voitu julkaista: %{errors}"
+    destroy:
+      discarded: "Luonnos on hylätty."
+    errors:
+      no_draft: "Julkaistavaa luonnosta ei ole."
+      entry_point_count: "Luonnoksessa on oltava täsmälleen yksi aloituskohta."
+      missing_parent: "%{step} ei ole yhteydessä aloituskohtaan."
+      missing_branches: "Ehdolta %{step} puuttuu Kyllä- tai Ei-haara."
+      invalid_step: "%{step} ei kelpaa: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Aloituskohta"
@@ -6544,6 +6589,9 @@ fi:
           other: "%{number} palautunutta"
       move_target:
         label: "Sijoita vaihe tähän"
+      draft_badge:
+        added: "Uusi"
+        changed: "Muutettu"
     sub_forms:
       common:
         delay: "Viive"
@@ -6597,6 +6645,7 @@ fi:
           other: "%{name}: %{count} tilaajaa"
         no_segments_html: "Segmenttejä ei ole saatavilla. %{link}, jotta voit käyttää tätä ominaisuutta."
         create_segment: "Luo segmentti"
+        applies_now: "Tunniste- ja segmenttikäynnistimet ovat voimassa heti. Ne eivät kuulu luonnokseen."
       make_http_request:
         title: "HTTP-pyyntö"
       move_sequence:
@@ -6677,6 +6726,8 @@ fi:
     show:
       active: "Aktiivinen"
       inactive: "Ei käytössä"
+      unpublished_draft: "Julkaisematon luonnos"
+      unpublished_draft_hint: "Vaiheissa on muutoksia, joita ei ole julkaistu. Tilaajat seuraavat julkaistua versiota, kunnes julkaiset."
       reply_to: "Vastausosoite"
       duplicated_from_html: "Monistettu sarjasta %{link}"
       settings: "Asetukset"
@@ -6739,6 +6790,12 @@ fi:
       page_title: "Poista sarja"
     sequence:
       time_ago: "%{time} sitten"
+    draft_status:
+      unpublished_changes: "Julkaisemattomia muutoksia. Tilaajat seuraavat julkaistua versiota, kunnes julkaiset."
+      no_changes: "Ei muutoksia"
+      discard: "Hylkää"
+      publish: "Julkaise"
+      not_live: "Muutokset ovat voimassa heti, koska tässä sarjassa ei ole vielä tilaajia."
     show_editor:
       dragging: "Vedetään"
       desktop_only: "Sarjaeditori vaatii suuren näytön, joten se on käytettävissä vain tietokoneella."
@@ -10507,6 +10564,12 @@ fi:
       endpoint_status: "Päätepisteen tila"
       active: "Aktiivinen"
       inactive: "Ei käytössä"
+    retry:
+      button: "Yritä uudelleen"
+      button_title: "Lähetä tämä tapahtuma uudelleen nyt uutena toimituksena samalla tapahtumatunnuksella"
+      queued: "Lähetetty uudelleen uutena toimituksena. Se näkyy luettelon alussa."
+      endpoint_inactive: "Tämä päätepiste ei ole käytössä, joten mitään ei lähetetty. Ota se käyttöön ja yritä sitten uudelleen."
+      plugin_off: "Tämän tapahtuman lähettävä plugin ei ole käytössä, joten mitään ei lähetetty."
 
   webhook_endpoints:
     index:

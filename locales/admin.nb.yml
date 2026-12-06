@@ -290,6 +290,7 @@ nb:
               must_belong_to_the_same_broadcast: "må tilhøre samme kanal som sekvensen"
             parent_id:
               must_belong_to_a_sequence_in: "må tilhøre en sekvens i samme kanal"
+              must_be_in_the_same_version: "må være et trinn i samme sekvens, i samme versjon (utkast eller publisert)"
         transactional:
           attributes:
             email_server_ids:
@@ -6482,6 +6483,50 @@ nb:
       recipient: "Mottaker"
       empty: "Fant ingen aktiviteter"
 
+  sequence_drafts:
+    unknown_step: "Et trinn"
+    confirm_publish:
+      title: "Publiser endringer"
+      body: "Abonnentene i denne sekvensen følger den publiserte versjonen. Når du publiserer, erstattes den av utkastet ditt."
+      changes: "Endringer"
+      no_changes: "Utkastet har ingen endringer."
+      change:
+        added: "Nytt trinn: %{step}"
+        changed: "Endret: %{step}"
+        moved: "Flyttet: %{step}"
+        removed: "Fjernet: %{step}"
+      moves: "Abonnenter på fjernede trinn"
+      subscriber_count:
+        one: "%{status}: %{count} abonnent"
+        other: "%{status}: %{count} abonnenter"
+      statuses:
+        active: "aktiv"
+        busy: "pågår"
+        paused: "satt på pause"
+        error: "feil"
+      moves_to: "Abonnentene på %{step} (%{who}) flyttes til %{target}."
+      completes: "Abonnentene på %{step} (%{who}) fullfører sekvensen, fordi ingen trinn kommer etter."
+      errors_lose_step: "Abonnentene på %{step} (%{who}) blir værende i feil uten trinn, fordi ingen trinn kommer etter."
+      completes_and_errors_lose_step: "Abonnenter på %{step} (%{who}): ingen trinn kommer etter, så de som pågår fullfører sekvensen, og de med feil blir værende i feil uten trinn."
+      delay_note: "Abonnenter som venter på en forsinkelse, beholder den nåværende ventetiden. En endret forsinkelse gjelder abonnenter som når den etter at du har publisert."
+      cannot_publish: "Utkastet kan ikke publiseres:"
+      publish: "Publiser"
+    confirm_destroy:
+      title: "Forkaste utkastet?"
+      body: "Alle upubliserte endringer i trinnene går tapt. Den publiserte versjonen forblir som den er."
+      discard: "Forkast utkast"
+    publish:
+      published: "Utkastet er publisert. Abonnentene følger nå den nye versjonen."
+      failed: "Utkastet kunne ikke publiseres: %{errors}"
+    destroy:
+      discarded: "Utkastet er forkastet."
+    errors:
+      no_draft: "Det finnes ikke noe utkast å publisere."
+      entry_point_count: "Utkastet må ha nøyaktig ett startpunkt."
+      missing_parent: "%{step} er ikke koblet til startpunktet."
+      missing_branches: "Betingelsen %{step} mangler Ja- eller Nei-grenen sin."
+      invalid_step: "%{step} er ikke gyldig: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Startpunkt"
@@ -6543,6 +6588,9 @@ nb:
           other: "%{number} returnert"
       move_target:
         label: "Plasser trinnet her"
+      draft_badge:
+        added: "Nytt"
+        changed: "Endret"
     sub_forms:
       common:
         delay: "Forsinkelse"
@@ -6596,6 +6644,7 @@ nb:
           other: "%{name}: %{count} abonnenter"
         no_segments_html: "Ingen segmenter tilgjengelig. %{link} for å bruke denne funksjonen."
         create_segment: "Opprett et segment"
+        applies_now: "Tagg- og segmentutløserne gjelder med en gang. De er ikke en del av et utkast."
       make_http_request:
         title: "HTTP-forespørsel"
       move_sequence:
@@ -6676,6 +6725,8 @@ nb:
     show:
       active: "Aktiv"
       inactive: "Inaktiv"
+      unpublished_draft: "Upublisert utkast"
+      unpublished_draft_hint: "Trinnene har endringer som ikke er publisert. Abonnentene følger den publiserte versjonen til du publiserer."
       reply_to: "Svar til"
       duplicated_from_html: "Duplisert fra %{link}"
       settings: "Innstillinger"
@@ -6738,6 +6789,12 @@ nb:
       page_title: "Slett sekvens"
     sequence:
       time_ago: "for %{time} siden"
+    draft_status:
+      unpublished_changes: "Upubliserte endringer. Abonnentene følger den publiserte versjonen til du publiserer."
+      no_changes: "Ingen endringer"
+      discard: "Forkast"
+      publish: "Publiser"
+      not_live: "Endringer gjelder med en gang, fordi ingen abonnenter er i denne sekvensen ennå."
     show_editor:
       dragging: "Drar"
       desktop_only: "Fordi sekvenseditoren krever en stor skjerm, er den bare tilgjengelig på datamaskin."
@@ -10506,6 +10563,12 @@ nb:
       endpoint_status: "Status for endepunkt"
       active: "Aktivt"
       inactive: "Inaktivt"
+    retry:
+      button: "Prøv igjen"
+      button_title: "Send denne hendelsen på nytt nå, som en ny levering med samme hendelses-ID"
+      queued: "Sendt på nytt som en ny levering. Den står øverst i listen."
+      endpoint_inactive: "Dette endepunktet er inaktivt, så ingenting ble sendt. Aktiver det, og prøv igjen."
+      plugin_off: "Pluginen som sender denne hendelsen, er slått av, så ingenting ble sendt."
 
   webhook_endpoints:
     index:

@@ -290,6 +290,7 @@ da:
               must_belong_to_the_same_broadcast: "skal tilhøre samme kanal som sekvensen"
             parent_id:
               must_belong_to_a_sequence_in: "skal tilhøre en sekvens i samme kanal"
+              must_be_in_the_same_version: "skal være et trin i samme sekvens, i samme version (kladde eller udgivet)"
         transactional:
           attributes:
             email_server_ids:
@@ -6482,6 +6483,50 @@ da:
       recipient: "Modtager"
       empty: "Ingen aktiviteter fundet"
 
+  sequence_drafts:
+    unknown_step: "Et trin"
+    confirm_publish:
+      title: "Udgiv ændringer"
+      body: "Abonnenterne i denne sekvens følger den udgivne version. Når du udgiver, erstattes den af din kladde."
+      changes: "Ændringer"
+      no_changes: "Kladden har ingen ændringer."
+      change:
+        added: "Nyt trin: %{step}"
+        changed: "Ændret: %{step}"
+        moved: "Flyttet: %{step}"
+        removed: "Fjernet: %{step}"
+      moves: "Abonnenter på fjernede trin"
+      subscriber_count:
+        one: "%{status}: %{count} abonnent"
+        other: "%{status}: %{count} abonnenter"
+      statuses:
+        active: "aktiv"
+        busy: "i gang"
+        paused: "sat på pause"
+        error: "fejl"
+      moves_to: "Abonnenterne på %{step} (%{who}) flyttes til %{target}."
+      completes: "Abonnenterne på %{step} (%{who}) gennemfører sekvensen, fordi der ikke kommer noget trin efter."
+      errors_lose_step: "Abonnenterne på %{step} (%{who}) forbliver i fejl uden trin, fordi der ikke kommer noget trin efter."
+      completes_and_errors_lose_step: "Abonnenter på %{step} (%{who}): der kommer ikke noget trin efter, så dem i gang gennemfører sekvensen, og dem med fejl forbliver i fejl uden trin."
+      delay_note: "Abonnenter, der venter på en forsinkelse, beholder deres nuværende ventetid. En ændret forsinkelse gælder for abonnenter, der når den, efter du har udgivet."
+      cannot_publish: "Kladden kan ikke udgives:"
+      publish: "Udgiv"
+    confirm_destroy:
+      title: "Kassér kladden?"
+      body: "Alle ikke-udgivne ændringer i trinnene går tabt. Den udgivne version forbliver, som den er."
+      discard: "Kassér kladde"
+    publish:
+      published: "Kladden er udgivet. Abonnenterne følger nu den nye version."
+      failed: "Kladden kunne ikke udgives: %{errors}"
+    destroy:
+      discarded: "Kladden er kasseret."
+    errors:
+      no_draft: "Der er ingen kladde at udgive."
+      entry_point_count: "Kladden skal have præcis ét startpunkt."
+      missing_parent: "%{step} er ikke forbundet med startpunktet."
+      missing_branches: "Betingelsen %{step} mangler sin Ja- eller Nej-gren."
+      invalid_step: "%{step} er ikke gyldigt: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Startpunkt"
@@ -6543,6 +6588,9 @@ da:
           other: "%{number} bouncet"
       move_target:
         label: "Placer trinnet her"
+      draft_badge:
+        added: "Nyt"
+        changed: "Ændret"
     sub_forms:
       common:
         delay: "Forsinkelse"
@@ -6596,6 +6644,7 @@ da:
           other: "%{name}: %{count} abonnenter"
         no_segments_html: "Der er ingen segmenter. %{link} for at bruge denne funktion."
         create_segment: "Opret et segment"
+        applies_now: "Tag- og segmentudløserne gælder med det samme. De er ikke en del af en kladde."
       make_http_request:
         title: "HTTP-anmodning"
       move_sequence:
@@ -6676,6 +6725,8 @@ da:
     show:
       active: "Aktiv"
       inactive: "Inaktiv"
+      unpublished_draft: "Ikke-udgivet kladde"
+      unpublished_draft_hint: "Trinnene har ændringer, der ikke er udgivet. Abonnenterne følger den udgivne version, indtil du udgiver."
       reply_to: "Svaradresse"
       duplicated_from_html: "Kopieret fra %{link}"
       settings: "Indstillinger"
@@ -6738,6 +6789,12 @@ da:
       page_title: "Slet sekvens"
     sequence:
       time_ago: "for %{time} siden"
+    draft_status:
+      unpublished_changes: "Ikke-udgivne ændringer. Abonnenterne følger den udgivne version, indtil du udgiver."
+      no_changes: "Ingen ændringer"
+      discard: "Kassér"
+      publish: "Udgiv"
+      not_live: "Ændringer gælder med det samme, fordi der endnu ikke er nogen abonnenter i denne sekvens."
     show_editor:
       dragging: "Trækker"
       desktop_only: "Sekvenseditoren kræver en stor skærm og er derfor kun tilgængelig på computer."
@@ -10506,6 +10563,12 @@ da:
       endpoint_status: "Endpointets status"
       active: "Aktiv"
       inactive: "Inaktiv"
+    retry:
+      button: "Prøv igen"
+      button_title: "Send denne hændelse igen nu, som en ny levering med samme hændelses-id"
+      queued: "Sendt igen som en ny levering. Den står øverst i listen."
+      endpoint_inactive: "Dette endpoint er inaktivt, så intet blev sendt. Aktivér det, og prøv så igen."
+      plugin_off: "Det plugin, der sender denne hændelse, er slået fra, så intet blev sendt."
 
   webhook_endpoints:
     index:

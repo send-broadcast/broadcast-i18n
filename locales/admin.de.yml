@@ -292,6 +292,7 @@ de:
               must_belong_to_the_same_broadcast: "muss zum selben Kanal gehören wie die Sequenz"
             parent_id:
               must_belong_to_a_sequence_in: "muss zu einer Sequenz im selben Kanal gehören"
+              must_be_in_the_same_version: "muss ein Schritt derselben Sequenz in derselben Version sein (Entwurf oder veröffentlicht)"
         transactional:
           attributes:
             email_server_ids:
@@ -6484,6 +6485,50 @@ de:
       recipient: "Empfänger"
       empty: "Keine Aktivitäten gefunden"
 
+  sequence_drafts:
+    unknown_step: "Ein Schritt"
+    confirm_publish:
+      title: "Änderungen veröffentlichen"
+      body: "Die Abonnenten dieser Sequenz folgen der veröffentlichten Version. Beim Veröffentlichen wird sie durch Ihren Entwurf ersetzt."
+      changes: "Änderungen"
+      no_changes: "Der Entwurf enthält keine Änderungen."
+      change:
+        added: "Neuer Schritt: %{step}"
+        changed: "Geändert: %{step}"
+        moved: "Verschoben: %{step}"
+        removed: "Entfernt: %{step}"
+      moves: "Abonnenten auf entfernten Schritten"
+      subscriber_count:
+        one: "%{status}: %{count} Abonnent"
+        other: "%{status}: %{count} Abonnenten"
+      statuses:
+        active: "aktiv"
+        busy: "laufend"
+        paused: "pausiert"
+        error: "fehlerhaft"
+      moves_to: "Die Abonnenten auf %{step} (%{who}) wechseln zu %{target}."
+      completes: "Die Abonnenten auf %{step} (%{who}) schließen die Sequenz ab, weil kein Schritt darauf folgt."
+      errors_lose_step: "Die Abonnenten auf %{step} (%{who}) bleiben ohne Schritt im Fehlerstatus, weil kein Schritt darauf folgt."
+      completes_and_errors_lose_step: "Abonnenten auf %{step} (%{who}): Kein Schritt folgt darauf. Die laufenden schließen die Sequenz ab, die fehlerhaften bleiben ohne Schritt im Fehlerstatus."
+      delay_note: "Abonnenten, die gerade eine Wartezeit abwarten, behalten ihre aktuelle Wartezeit. Eine geänderte Wartezeit gilt für Abonnenten, die sie nach dem Veröffentlichen erreichen."
+      cannot_publish: "Der Entwurf kann nicht veröffentlicht werden:"
+      publish: "Veröffentlichen"
+    confirm_destroy:
+      title: "Entwurf verwerfen?"
+      body: "Alle nicht veröffentlichten Änderungen an den Schritten gehen verloren. Die veröffentlichte Version bleibt unverändert."
+      discard: "Entwurf verwerfen"
+    publish:
+      published: "Der Entwurf ist veröffentlicht. Die Abonnenten folgen jetzt der neuen Version."
+      failed: "Der Entwurf konnte nicht veröffentlicht werden: %{errors}"
+    destroy:
+      discarded: "Der Entwurf wurde verworfen."
+    errors:
+      no_draft: "Es gibt keinen Entwurf zum Veröffentlichen."
+      entry_point_count: "Der Entwurf muss genau einen Einstiegspunkt haben."
+      missing_parent: "%{step} ist nicht mit dem Einstiegspunkt verbunden."
+      missing_branches: "Der Bedingung %{step} fehlt ihr Ja- oder Nein-Zweig."
+      invalid_step: "%{step} ist ungültig: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Einstiegspunkt"
@@ -6545,6 +6590,9 @@ de:
           other: "%{number} Bounces"
       move_target:
         label: "Schritt hier platzieren"
+      draft_badge:
+        added: "Neu"
+        changed: "Geändert"
     sub_forms:
       common:
         delay: "Wartezeit"
@@ -6598,6 +6646,7 @@ de:
           other: "%{name}: %{count} Abonnenten"
         no_segments_html: "Keine Segmente verfügbar. %{link}, um diese Funktion zu nutzen."
         create_segment: "Segment erstellen"
+        applies_now: "Tag- und Segment-Auslöser gelten sofort. Sie sind nicht Teil eines Entwurfs."
       make_http_request:
         title: "HTTP-Anfrage"
       move_sequence:
@@ -6678,6 +6727,8 @@ de:
     show:
       active: "Aktiv"
       inactive: "Inaktiv"
+      unpublished_draft: "Nicht veröffentlichter Entwurf"
+      unpublished_draft_hint: "Die Schritte haben nicht veröffentlichte Änderungen. Die Abonnenten folgen der veröffentlichten Version, bis Sie veröffentlichen."
       reply_to: "Antwort an"
       duplicated_from_html: "Dupliziert von %{link}"
       settings: "Einstellungen"
@@ -6740,6 +6791,12 @@ de:
       page_title: "Sequenz löschen"
     sequence:
       time_ago: "vor %{time}"
+    draft_status:
+      unpublished_changes: "Nicht veröffentlichte Änderungen. Die Abonnenten folgen der veröffentlichten Version, bis Sie veröffentlichen."
+      no_changes: "Keine Änderungen"
+      discard: "Verwerfen"
+      publish: "Veröffentlichen"
+      not_live: "Änderungen gelten sofort, weil noch keine Abonnenten in dieser Sequenz sind."
     show_editor:
       dragging: "Wird gezogen"
       desktop_only: "Da der Sequenz-Editor einen großen Bildschirm benötigt, ist er nur auf dem Desktop verfügbar."
@@ -10508,6 +10565,12 @@ de:
       endpoint_status: "Status des Endpunkts"
       active: "Aktiv"
       inactive: "Inaktiv"
+    retry:
+      button: "Wiederholen"
+      button_title: "Dieses Ereignis jetzt erneut senden, als neue Zustellung mit derselben Ereignis-ID"
+      queued: "Als neue Zustellung erneut gesendet. Sie steht oben in der Liste."
+      endpoint_inactive: "Dieser Endpunkt ist inaktiv, daher wurde nichts gesendet. Aktivieren Sie ihn und wiederholen Sie dann."
+      plugin_off: "Das Plugin, das dieses Ereignis sendet, ist ausgeschaltet, daher wurde nichts gesendet."
 
   webhook_endpoints:
     index:

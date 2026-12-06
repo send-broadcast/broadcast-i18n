@@ -290,6 +290,7 @@ sv:
               must_belong_to_the_same_broadcast: "måste tillhöra samma kanal som sekvensen"
             parent_id:
               must_belong_to_a_sequence_in: "måste tillhöra en sekvens i samma kanal"
+              must_be_in_the_same_version: "måste vara ett steg i samma sekvens, i samma version (utkast eller publicerad)"
         transactional:
           attributes:
             email_server_ids:
@@ -6482,6 +6483,50 @@ sv:
       recipient: "Mottagare"
       empty: "Inga aktiviteter hittades"
 
+  sequence_drafts:
+    unknown_step: "Ett steg"
+    confirm_publish:
+      title: "Publicera ändringar"
+      body: "Prenumeranterna i den här sekvensen följer den publicerade versionen. När du publicerar ersätts den av ditt utkast."
+      changes: "Ändringar"
+      no_changes: "Utkastet har inga ändringar."
+      change:
+        added: "Nytt steg: %{step}"
+        changed: "Ändrat: %{step}"
+        moved: "Flyttat: %{step}"
+        removed: "Borttaget: %{step}"
+      moves: "Prenumeranter på borttagna steg"
+      subscriber_count:
+        one: "%{status}: %{count} prenumerant"
+        other: "%{status}: %{count} prenumeranter"
+      statuses:
+        active: "aktiv"
+        busy: "pågår"
+        paused: "pausad"
+        error: "fel"
+      moves_to: "Prenumeranterna på %{step} (%{who}) flyttas till %{target}."
+      completes: "Prenumeranterna på %{step} (%{who}) slutför sekvensen, eftersom inget steg kommer efter."
+      errors_lose_step: "Prenumeranterna på %{step} (%{who}) stannar i fel utan steg, eftersom inget steg kommer efter."
+      completes_and_errors_lose_step: "Prenumeranter på %{step} (%{who}): inget steg kommer efter, så de som pågår slutför sekvensen och de med fel stannar i fel utan steg."
+      delay_note: "Prenumeranter som väntar på en fördröjning behåller sin nuvarande väntetid. En ändrad fördröjning gäller prenumeranter som når den efter att du har publicerat."
+      cannot_publish: "Utkastet kan inte publiceras:"
+      publish: "Publicera"
+    confirm_destroy:
+      title: "Kasta utkastet?"
+      body: "Alla opublicerade ändringar i stegen går förlorade. Den publicerade versionen förblir som den är."
+      discard: "Kasta utkast"
+    publish:
+      published: "Utkastet är publicerat. Prenumeranterna följer nu den nya versionen."
+      failed: "Utkastet kunde inte publiceras: %{errors}"
+    destroy:
+      discarded: "Utkastet har kastats."
+    errors:
+      no_draft: "Det finns inget utkast att publicera."
+      entry_point_count: "Utkastet måste ha exakt en startpunkt."
+      missing_parent: "%{step} är inte kopplat till startpunkten."
+      missing_branches: "Villkoret %{step} saknar sin Ja- eller Nej-gren."
+      invalid_step: "%{step} är inte giltigt: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Startpunkt"
@@ -6543,6 +6588,9 @@ sv:
           other: "%{number} studsade"
       move_target:
         label: "Placera steget här"
+      draft_badge:
+        added: "Nytt"
+        changed: "Ändrat"
     sub_forms:
       common:
         delay: "Fördröjning"
@@ -6596,6 +6644,7 @@ sv:
           other: "%{name}: %{count} prenumeranter"
         no_segments_html: "Inga segment finns. %{link} för att använda denna funktion."
         create_segment: "Skapa ett segment"
+        applies_now: "Tagg- och segmentutlösarna gäller direkt. De ingår inte i ett utkast."
       make_http_request:
         title: "HTTP-anrop"
       move_sequence:
@@ -6676,6 +6725,8 @@ sv:
     show:
       active: "Aktiv"
       inactive: "Inaktiv"
+      unpublished_draft: "Opublicerat utkast"
+      unpublished_draft_hint: "Stegen har ändringar som inte är publicerade. Prenumeranterna följer den publicerade versionen tills du publicerar."
       reply_to: "Svarsadress"
       duplicated_from_html: "Kopierad från %{link}"
       settings: "Inställningar"
@@ -6738,6 +6789,12 @@ sv:
       page_title: "Ta bort sekvens"
     sequence:
       time_ago: "för %{time} sedan"
+    draft_status:
+      unpublished_changes: "Opublicerade ändringar. Prenumeranterna följer den publicerade versionen tills du publicerar."
+      no_changes: "Inga ändringar"
+      discard: "Kasta"
+      publish: "Publicera"
+      not_live: "Ändringar gäller direkt, eftersom inga prenumeranter finns i den här sekvensen än."
     show_editor:
       dragging: "Drar"
       desktop_only: "Sekvensredigeraren kräver en stor skärm och finns därför bara på dator."
@@ -10506,6 +10563,12 @@ sv:
       endpoint_status: "Endpointstatus"
       active: "Aktiv"
       inactive: "Inaktiv"
+    retry:
+      button: "Försök igen"
+      button_title: "Skicka den här händelsen igen nu, som en ny leverans med samma händelse-id"
+      queued: "Skickad igen som en ny leverans. Den står överst i listan."
+      endpoint_inactive: "Den här endpointen är inaktiv, så inget skickades. Aktivera den och försök sedan igen."
+      plugin_off: "Pluginen som skickar den här händelsen är avstängd, så inget skickades."
 
   webhook_endpoints:
     index:

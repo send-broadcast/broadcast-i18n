@@ -291,6 +291,7 @@ fr:
               must_belong_to_the_same_broadcast: "doit appartenir au même canal que la séquence"
             parent_id:
               must_belong_to_a_sequence_in: "doit appartenir à une séquence du même canal"
+              must_be_in_the_same_version: "doit être une étape de la même séquence, dans la même version (brouillon ou publiée)"
         transactional:
           attributes:
             email_server_ids:
@@ -6483,6 +6484,50 @@ fr:
       recipient: "Destinataire"
       empty: "Aucune activité trouvée"
 
+  sequence_drafts:
+    unknown_step: "Une étape"
+    confirm_publish:
+      title: "Publier les modifications"
+      body: "Les abonnés de cette séquence suivent la version publiée. La publication la remplace par votre brouillon."
+      changes: "Modifications"
+      no_changes: "Le brouillon ne contient aucune modification."
+      change:
+        added: "Nouvelle étape : %{step}"
+        changed: "Modifiée : %{step}"
+        moved: "Déplacée : %{step}"
+        removed: "Supprimée : %{step}"
+      moves: "Abonnés sur des étapes supprimées"
+      subscriber_count:
+        one: "%{status} : %{count} abonné"
+        other: "%{status} : %{count} abonnés"
+      statuses:
+        active: "actif"
+        busy: "en cours"
+        paused: "en pause"
+        error: "en erreur"
+      moves_to: "Les abonnés de %{step} (%{who}) passent à %{target}."
+      completes: "Les abonnés de %{step} (%{who}) terminent la séquence, car aucune étape ne suit."
+      errors_lose_step: "Les abonnés de %{step} (%{who}) restent en erreur sans étape, car aucune étape ne suit."
+      completes_and_errors_lose_step: "Abonnés de %{step} (%{who}) : aucune étape ne suit, donc ceux en cours terminent la séquence et ceux en erreur restent en erreur sans étape."
+      delay_note: "Les abonnés qui attendent la fin d'un délai gardent leur temps d'attente actuel. Un délai modifié s'applique aux abonnés qui l'atteignent après la publication."
+      cannot_publish: "Le brouillon ne peut pas être publié :"
+      publish: "Publier"
+    confirm_destroy:
+      title: "Abandonner le brouillon ?"
+      body: "Toutes les modifications non publiées des étapes seront perdues. La version publiée reste inchangée."
+      discard: "Abandonner le brouillon"
+    publish:
+      published: "Le brouillon est publié. Les abonnés suivent maintenant la nouvelle version."
+      failed: "Le brouillon n'a pas pu être publié : %{errors}"
+    destroy:
+      discarded: "Le brouillon est abandonné."
+    errors:
+      no_draft: "Il n'y a aucun brouillon à publier."
+      entry_point_count: "Le brouillon doit avoir exactement un point d'entrée."
+      missing_parent: "%{step} n'est pas relié au point d'entrée."
+      missing_branches: "Il manque à la condition %{step} sa branche Oui ou Non."
+      invalid_step: "%{step} n'est pas valide : %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Point d'entrée"
@@ -6544,6 +6589,9 @@ fr:
           other: "%{number} rebonds"
       move_target:
         label: "Placer l'étape ici"
+      draft_badge:
+        added: "Nouveau"
+        changed: "Modifié"
     sub_forms:
       common:
         delay: "Délai"
@@ -6597,6 +6645,7 @@ fr:
           other: "%{name} : %{count} abonnés"
         no_segments_html: "Aucun segment disponible. %{link} pour utiliser cette fonctionnalité."
         create_segment: "Créez un segment"
+        applies_now: "Les déclencheurs par tag et par segment s'appliquent immédiatement. Ils ne font pas partie d'un brouillon."
       make_http_request:
         title: "Requête HTTP"
       move_sequence:
@@ -6677,6 +6726,8 @@ fr:
     show:
       active: "Active"
       inactive: "Inactive"
+      unpublished_draft: "Brouillon non publié"
+      unpublished_draft_hint: "Les étapes ont des modifications non publiées. Les abonnés suivent la version publiée jusqu'à ce que vous publiiez."
       reply_to: "Répondre à"
       duplicated_from_html: "Dupliquée depuis %{link}"
       settings: "Paramètres"
@@ -6739,6 +6790,12 @@ fr:
       page_title: "Supprimer la séquence"
     sequence:
       time_ago: "il y a %{time}"
+    draft_status:
+      unpublished_changes: "Modifications non publiées. Les abonnés suivent la version publiée jusqu'à ce que vous publiiez."
+      no_changes: "Aucune modification"
+      discard: "Abandonner"
+      publish: "Publier"
+      not_live: "Les modifications s'appliquent immédiatement, car aucun abonné n'est encore dans cette séquence."
     show_editor:
       dragging: "Déplacement"
       desktop_only: "L'éditeur de séquence nécessite un grand écran : il n'est disponible que sur ordinateur."
@@ -10507,6 +10564,12 @@ fr:
       endpoint_status: "État du point de terminaison"
       active: "Actif"
       inactive: "Inactif"
+    retry:
+      button: "Relancer"
+      button_title: "Renvoyer cet événement maintenant, comme un nouvel envoi avec le même identifiant d'événement"
+      queued: "Renvoyé comme un nouvel envoi. Il figure en haut de la liste."
+      endpoint_inactive: "Ce point de terminaison est inactif, donc rien n'a été envoyé. Activez-le, puis relancez."
+      plugin_off: "Le plugin qui envoie cet événement est désactivé, donc rien n'a été envoyé."
 
   webhook_endpoints:
     index:

@@ -292,6 +292,7 @@ nl:
               must_belong_to_the_same_broadcast: "moet bij hetzelfde kanaal horen als de reeks"
             parent_id:
               must_belong_to_a_sequence_in: "moet bij een reeks in hetzelfde kanaal horen"
+              must_be_in_the_same_version: "moet een stap van dezelfde reeks zijn, in dezelfde versie (concept of gepubliceerd)"
         transactional:
           attributes:
             email_server_ids:
@@ -6484,6 +6485,50 @@ nl:
       recipient: "Ontvanger"
       empty: "Geen activiteiten gevonden"
 
+  sequence_drafts:
+    unknown_step: "Een stap"
+    confirm_publish:
+      title: "Wijzigingen publiceren"
+      body: "De abonnees in deze reeks volgen de gepubliceerde versie. Publiceren vervangt die door je concept."
+      changes: "Wijzigingen"
+      no_changes: "Het concept heeft geen wijzigingen."
+      change:
+        added: "Nieuwe stap: %{step}"
+        changed: "Gewijzigd: %{step}"
+        moved: "Verplaatst: %{step}"
+        removed: "Verwijderd: %{step}"
+      moves: "Abonnees op verwijderde stappen"
+      subscriber_count:
+        one: "%{status}: %{count} abonnee"
+        other: "%{status}: %{count} abonnees"
+      statuses:
+        active: "actief"
+        busy: "bezig"
+        paused: "gepauzeerd"
+        error: "met fout"
+      moves_to: "Abonnees op %{step} (%{who}) gaan naar %{target}."
+      completes: "Abonnees op %{step} (%{who}) ronden de reeks af, omdat er geen stap na komt."
+      errors_lose_step: "Abonnees op %{step} (%{who}) blijven in de fout zonder stap, omdat er geen stap na komt."
+      completes_and_errors_lose_step: "Abonnees op %{step} (%{who}): er komt geen stap na, dus de abonnees die bezig zijn ronden de reeks af en die met een fout blijven in de fout zonder stap."
+      delay_note: "Abonnees die op een wachttijd wachten, houden hun huidige wachttijd. Een gewijzigde wachttijd geldt voor abonnees die hem bereiken nadat je publiceert."
+      cannot_publish: "Het concept kan niet worden gepubliceerd:"
+      publish: "Publiceren"
+    confirm_destroy:
+      title: "Concept verwerpen?"
+      body: "Alle niet-gepubliceerde wijzigingen aan de stappen gaan verloren. De gepubliceerde versie blijft zoals hij is."
+      discard: "Concept verwerpen"
+    publish:
+      published: "Het concept is gepubliceerd. De abonnees volgen nu de nieuwe versie."
+      failed: "Het concept kon niet worden gepubliceerd: %{errors}"
+    destroy:
+      discarded: "Het concept is verworpen."
+    errors:
+      no_draft: "Er is geen concept om te publiceren."
+      entry_point_count: "Het concept moet precies één startpunt hebben."
+      missing_parent: "%{step} is niet verbonden met het startpunt."
+      missing_branches: "Bij de voorwaarde %{step} ontbreekt de Ja- of Nee-tak."
+      invalid_step: "%{step} is ongeldig: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Startpunt"
@@ -6545,6 +6590,9 @@ nl:
           other: "%{number} gebounced"
       move_target:
         label: "Stap hier plaatsen"
+      draft_badge:
+        added: "Nieuw"
+        changed: "Gewijzigd"
     sub_forms:
       common:
         delay: "Wachttijd"
@@ -6598,6 +6646,7 @@ nl:
           other: "%{name}: %{count} abonnees"
         no_segments_html: "Geen segmenten beschikbaar. %{link} om deze functie te gebruiken."
         create_segment: "Maak een segment"
+        applies_now: "De tag- en segmenttriggers gelden meteen. Ze maken geen deel uit van een concept."
       make_http_request:
         title: "HTTP-verzoek"
       move_sequence:
@@ -6678,6 +6727,8 @@ nl:
     show:
       active: "Actief"
       inactive: "Inactief"
+      unpublished_draft: "Niet-gepubliceerd concept"
+      unpublished_draft_hint: "De stappen hebben wijzigingen die niet zijn gepubliceerd. Abonnees volgen de gepubliceerde versie tot je publiceert."
       reply_to: "Antwoordadres"
       duplicated_from_html: "Gedupliceerd van %{link}"
       settings: "Instellingen"
@@ -6740,6 +6791,12 @@ nl:
       page_title: "Reeks verwijderen"
     sequence:
       time_ago: "%{time} geleden"
+    draft_status:
+      unpublished_changes: "Niet-gepubliceerde wijzigingen. Abonnees volgen de gepubliceerde versie tot je publiceert."
+      no_changes: "Geen wijzigingen"
+      discard: "Verwerpen"
+      publish: "Publiceren"
+      not_live: "Wijzigingen gelden meteen, omdat er nog geen abonnees in deze reeks zitten."
     show_editor:
       dragging: "Bezig met slepen"
       desktop_only: "Omdat de reekseditor een groot scherm nodig heeft, is hij alleen op desktop beschikbaar."
@@ -10508,6 +10565,12 @@ nl:
       endpoint_status: "Status van het endpoint"
       active: "Actief"
       inactive: "Inactief"
+    retry:
+      button: "Opnieuw proberen"
+      button_title: "Deze gebeurtenis nu opnieuw verzenden, als nieuwe bezorging met hetzelfde gebeurtenis-ID"
+      queued: "Opnieuw verzonden als nieuwe bezorging. Die staat bovenaan de lijst."
+      endpoint_inactive: "Dit endpoint is inactief, dus er is niets verzonden. Activeer het en probeer het daarna opnieuw."
+      plugin_off: "De plugin die deze gebeurtenis verzendt, staat uit, dus er is niets verzonden."
 
   webhook_endpoints:
     index:

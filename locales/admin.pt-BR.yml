@@ -290,6 +290,7 @@ pt-BR:
               must_belong_to_the_same_broadcast: "precisa pertencer ao mesmo canal da sequência"
             parent_id:
               must_belong_to_a_sequence_in: "precisa pertencer a uma sequência do mesmo canal"
+              must_be_in_the_same_version: "precisa ser uma etapa da mesma sequência, na mesma versão (rascunho ou publicada)"
         transactional:
           attributes:
             email_server_ids:
@@ -6482,6 +6483,50 @@ pt-BR:
       recipient: "Destinatário"
       empty: "Nenhuma atividade encontrada"
 
+  sequence_drafts:
+    unknown_step: "Uma etapa"
+    confirm_publish:
+      title: "Publicar alterações"
+      body: "Os assinantes desta sequência seguem a versão publicada. Publicar substitui essa versão pelo seu rascunho."
+      changes: "Alterações"
+      no_changes: "O rascunho não tem alterações."
+      change:
+        added: "Nova etapa: %{step}"
+        changed: "Alterada: %{step}"
+        moved: "Movida: %{step}"
+        removed: "Removida: %{step}"
+      moves: "Assinantes em etapas removidas"
+      subscriber_count:
+        one: "%{status}: %{count} assinante"
+        other: "%{status}: %{count} assinantes"
+      statuses:
+        active: "ativo"
+        busy: "em andamento"
+        paused: "pausado"
+        error: "com erro"
+      moves_to: "Os assinantes em %{step} (%{who}) passam para %{target}."
+      completes: "Os assinantes em %{step} (%{who}) concluem a sequência, porque nenhuma etapa vem depois."
+      errors_lose_step: "Os assinantes em %{step} (%{who}) continuam com erro e sem etapa, porque nenhuma etapa vem depois."
+      completes_and_errors_lose_step: "Assinantes em %{step} (%{who}): nenhuma etapa vem depois, então os em andamento concluem a sequência e os com erro continuam com erro e sem etapa."
+      delay_note: "Os assinantes que estão em uma espera mantêm o tempo de espera atual. Uma espera alterada vale para os assinantes que chegarem a ela depois que você publicar."
+      cannot_publish: "Não é possível publicar o rascunho:"
+      publish: "Publicar"
+    confirm_destroy:
+      title: "Descartar o rascunho?"
+      body: "Todas as alterações não publicadas nas etapas serão perdidas. A versão publicada continua como está."
+      discard: "Descartar rascunho"
+    publish:
+      published: "O rascunho foi publicado. Agora os assinantes seguem a nova versão."
+      failed: "Não foi possível publicar o rascunho: %{errors}"
+    destroy:
+      discarded: "O rascunho foi descartado."
+    errors:
+      no_draft: "Não há rascunho para publicar."
+      entry_point_count: "O rascunho precisa ter exatamente um ponto de entrada."
+      missing_parent: "%{step} não está conectado ao ponto de entrada."
+      missing_branches: "Falta o ramo Sim ou Não na condição %{step}."
+      invalid_step: "%{step} não é válido: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Ponto de entrada"
@@ -6543,6 +6588,9 @@ pt-BR:
           other: "%{number} rejeitados"
       move_target:
         label: "Colocar a etapa aqui"
+      draft_badge:
+        added: "Nova"
+        changed: "Alterada"
     sub_forms:
       common:
         delay: "Espera"
@@ -6596,6 +6644,7 @@ pt-BR:
           other: "%{name}: %{count} assinantes"
         no_segments_html: "Nenhum segmento disponível. %{link} para usar este recurso."
         create_segment: "Crie um segmento"
+        applies_now: "Os gatilhos por tag e por segmento valem na hora. Eles não fazem parte de um rascunho."
       make_http_request:
         title: "Requisição HTTP"
       move_sequence:
@@ -6676,6 +6725,8 @@ pt-BR:
     show:
       active: "Ativa"
       inactive: "Inativa"
+      unpublished_draft: "Rascunho não publicado"
+      unpublished_draft_hint: "As etapas têm alterações não publicadas. Os assinantes seguem a versão publicada até você publicar."
       reply_to: "Responder para"
       duplicated_from_html: "Duplicada de %{link}"
       settings: "Configurações"
@@ -6738,6 +6789,12 @@ pt-BR:
       page_title: "Excluir sequência"
     sequence:
       time_ago: "há %{time}"
+    draft_status:
+      unpublished_changes: "Alterações não publicadas. Os assinantes seguem a versão publicada até você publicar."
+      no_changes: "Nenhuma alteração"
+      discard: "Descartar"
+      publish: "Publicar"
+      not_live: "As alterações valem na hora, porque ainda não há assinantes nesta sequência."
     show_editor:
       dragging: "Arrastando"
       desktop_only: "Como o editor de sequências precisa de uma tela grande, ele só está disponível no desktop."
@@ -10506,6 +10563,12 @@ pt-BR:
       endpoint_status: "Status do endpoint"
       active: "Ativo"
       inactive: "Inativo"
+    retry:
+      button: "Tentar novamente"
+      button_title: "Enviar este evento de novo agora, como uma nova entrega com o mesmo ID de evento"
+      queued: "Enviado de novo como uma nova entrega. Ela aparece no topo da lista."
+      endpoint_inactive: "Este endpoint está inativo, então nada foi enviado. Ative-o e tente novamente."
+      plugin_off: "O plugin que envia este evento está desativado, então nada foi enviado."
 
   webhook_endpoints:
     index:

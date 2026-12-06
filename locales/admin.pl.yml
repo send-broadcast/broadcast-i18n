@@ -292,6 +292,7 @@ pl:
               must_belong_to_the_same_broadcast: "musi należeć do tego samego kanału co sekwencja"
             parent_id:
               must_belong_to_a_sequence_in: "musi należeć do sekwencji w tym samym kanale"
+              must_be_in_the_same_version: "musi być krokiem tej samej sekwencji, w tej samej wersji (roboczej lub opublikowanej)"
         transactional:
           attributes:
             email_server_ids:
@@ -6728,6 +6729,52 @@ pl:
       recipient: "Odbiorca"
       empty: "Nie znaleziono aktywności"
 
+  sequence_drafts:
+    unknown_step: "Krok"
+    confirm_publish:
+      title: "Opublikuj zmiany"
+      body: "Subskrybenci tej sekwencji przechodzą przez opublikowaną wersję. Publikacja zastępuje ją twoją wersją roboczą."
+      changes: "Zmiany"
+      no_changes: "Wersja robocza nie ma zmian."
+      change:
+        added: "Nowy krok: %{step}"
+        changed: "Zmieniony: %{step}"
+        moved: "Przeniesiony: %{step}"
+        removed: "Usunięty: %{step}"
+      moves: "Subskrybenci na usuniętych krokach"
+      subscriber_count:
+        one: "%{status}: %{count} subskrybent"
+        few: "%{status}: %{count} subskrybentów"
+        many: "%{status}: %{count} subskrybentów"
+        other: "%{status}: %{count} subskrybenta"
+      statuses:
+        active: "aktywny"
+        busy: "w toku"
+        paused: "wstrzymany"
+        error: "z błędem"
+      moves_to: "Subskrybenci na kroku %{step} (%{who}) przechodzą do %{target}."
+      completes: "Subskrybenci na kroku %{step} (%{who}) kończą sekwencję, bo po nim nie ma kolejnego kroku."
+      errors_lose_step: "Subskrybenci na kroku %{step} (%{who}) pozostają w stanie błędu bez kroku, bo po nim nie ma kolejnego kroku."
+      completes_and_errors_lose_step: "Subskrybenci na kroku %{step} (%{who}): po nim nie ma kolejnego kroku, więc ci w toku kończą sekwencję, a ci z błędem pozostają w stanie błędu bez kroku."
+      delay_note: "Subskrybenci, którzy czekają na opóźnieniu, zachowują obecny czas oczekiwania. Zmienione opóźnienie dotyczy subskrybentów, którzy dotrą do niego po publikacji."
+      cannot_publish: "Nie można opublikować wersji roboczej:"
+      publish: "Opublikuj"
+    confirm_destroy:
+      title: "Odrzucić wersję roboczą?"
+      body: "Wszystkie nieopublikowane zmiany w krokach zostaną utracone. Opublikowana wersja pozostaje bez zmian."
+      discard: "Odrzuć wersję roboczą"
+    publish:
+      published: "Wersja robocza jest opublikowana. Subskrybenci przechodzą teraz przez nową wersję."
+      failed: "Nie udało się opublikować wersji roboczej: %{errors}"
+    destroy:
+      discarded: "Wersja robocza została odrzucona."
+    errors:
+      no_draft: "Nie ma wersji roboczej do opublikowania."
+      entry_point_count: "Wersja robocza musi mieć dokładnie jeden punkt wejścia."
+      missing_parent: "Krok %{step} nie jest połączony z punktem wejścia."
+      missing_branches: "Warunkowi %{step} brakuje gałęzi Tak lub Nie."
+      invalid_step: "Krok %{step} jest nieprawidłowy: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Punkt wejścia"
@@ -6791,6 +6838,9 @@ pl:
           other: "%{number} odbicia"
       move_target:
         label: "Umieść krok tutaj"
+      draft_badge:
+        added: "Nowy"
+        changed: "Zmieniony"
     sub_forms:
       common:
         delay: "Opóźnienie"
@@ -6846,6 +6896,7 @@ pl:
           other: "%{name}: %{count} subskrybenta"
         no_segments_html: "Brak dostępnych segmentów. %{link}, aby korzystać z tej funkcji."
         create_segment: "Utwórz segment"
+        applies_now: "Wyzwalacze tagu i segmentu działają od razu. Nie są częścią wersji roboczej."
       make_http_request:
         title: "Żądanie HTTP"
       move_sequence:
@@ -6926,6 +6977,8 @@ pl:
     show:
       active: "Aktywna"
       inactive: "Nieaktywna"
+      unpublished_draft: "Nieopublikowana wersja robocza"
+      unpublished_draft_hint: "Kroki mają nieopublikowane zmiany. Subskrybenci przechodzą przez opublikowaną wersję, dopóki nie opublikujesz zmian."
       reply_to: "Odpowiedź do"
       duplicated_from_html: "Zduplikowano z %{link}"
       settings: "Ustawienia"
@@ -6988,6 +7041,12 @@ pl:
       page_title: "Usuń sekwencję"
     sequence:
       time_ago: "%{time} temu"
+    draft_status:
+      unpublished_changes: "Nieopublikowane zmiany. Subskrybenci przechodzą przez opublikowaną wersję, dopóki nie opublikujesz zmian."
+      no_changes: "Brak zmian"
+      discard: "Odrzuć"
+      publish: "Opublikuj"
+      not_live: "Zmiany działają od razu, bo w tej sekwencji nie ma jeszcze subskrybentów."
     show_editor:
       dragging: "Przeciąganie"
       desktop_only: "Edytor sekwencji wymaga dużego ekranu, dlatego jest dostępny tylko na komputerach."
@@ -10918,6 +10977,12 @@ pl:
       endpoint_status: "Stan endpointu"
       active: "Aktywny"
       inactive: "Nieaktywny"
+    retry:
+      button: "Ponów"
+      button_title: "Wyślij to zdarzenie ponownie teraz, jako nowe dostarczenie z tym samym identyfikatorem zdarzenia"
+      queued: "Wysłano ponownie jako nowe dostarczenie. Jest na górze listy."
+      endpoint_inactive: "Ten endpoint jest nieaktywny, więc nic nie zostało wysłane. Aktywuj go, a potem ponów."
+      plugin_off: "Wtyczka, która wysyła to zdarzenie, jest wyłączona, więc nic nie zostało wysłane."
 
   webhook_endpoints:
     index:

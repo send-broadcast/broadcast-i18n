@@ -288,6 +288,7 @@ it:
               must_belong_to_the_same_broadcast: "deve appartenere allo stesso canale della sequenza"
             parent_id:
               must_belong_to_a_sequence_in: "deve appartenere a una sequenza dello stesso canale"
+              must_be_in_the_same_version: "deve essere un passaggio della stessa sequenza, nella stessa versione (bozza o pubblicata)"
         transactional:
           attributes:
             email_server_ids:
@@ -6480,6 +6481,50 @@ it:
       recipient: "Destinatario"
       empty: "Nessuna attività trovata"
 
+  sequence_drafts:
+    unknown_step: "Un passaggio"
+    confirm_publish:
+      title: "Pubblica le modifiche"
+      body: "Gli iscritti a questa sequenza seguono la versione pubblicata. La pubblicazione la sostituisce con la tua bozza."
+      changes: "Modifiche"
+      no_changes: "La bozza non ha modifiche."
+      change:
+        added: "Nuovo passaggio: %{step}"
+        changed: "Modificato: %{step}"
+        moved: "Spostato: %{step}"
+        removed: "Rimosso: %{step}"
+      moves: "Iscritti su passaggi rimossi"
+      subscriber_count:
+        one: "%{status}: %{count} iscritto"
+        other: "%{status}: %{count} iscritti"
+      statuses:
+        active: "attivo"
+        busy: "in corso"
+        paused: "in pausa"
+        error: "in errore"
+      moves_to: "Gli iscritti su %{step} (%{who}) passano a %{target}."
+      completes: "Gli iscritti su %{step} (%{who}) completano la sequenza, perché nessun passaggio viene dopo."
+      errors_lose_step: "Gli iscritti su %{step} (%{who}) restano in errore senza passaggio, perché nessun passaggio viene dopo."
+      completes_and_errors_lose_step: "Iscritti su %{step} (%{who}): nessun passaggio viene dopo, quindi quelli in corso completano la sequenza e quelli in errore restano in errore senza passaggio."
+      delay_note: "Gli iscritti in attesa mantengono il tempo di attesa attuale. Un'attesa modificata vale per gli iscritti che la raggiungono dopo la pubblicazione."
+      cannot_publish: "Non è possibile pubblicare la bozza:"
+      publish: "Pubblica"
+    confirm_destroy:
+      title: "Scartare la bozza?"
+      body: "Tutte le modifiche non pubblicate ai passaggi andranno perse. La versione pubblicata resta com'è."
+      discard: "Scarta la bozza"
+    publish:
+      published: "La bozza è pubblicata. Ora gli iscritti seguono la nuova versione."
+      failed: "Non è stato possibile pubblicare la bozza: %{errors}"
+    destroy:
+      discarded: "La bozza è stata scartata."
+    errors:
+      no_draft: "Non c'è nessuna bozza da pubblicare."
+      entry_point_count: "La bozza deve avere esattamente un punto di ingresso."
+      missing_parent: "%{step} non è collegato al punto di ingresso."
+      missing_branches: "Alla condizione %{step} manca il ramo Sì o No."
+      invalid_step: "%{step} non è valido: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Punto di ingresso"
@@ -6541,6 +6586,9 @@ it:
           other: "%{number} non recapitate"
       move_target:
         label: "Metti qui il passaggio"
+      draft_badge:
+        added: "Nuovo"
+        changed: "Modificato"
     sub_forms:
       common:
         delay: "Attesa"
@@ -6594,6 +6642,7 @@ it:
           other: "%{name}: %{count} iscritti"
         no_segments_html: "Nessun segmento disponibile. %{link} per usare questa funzione."
         create_segment: "Crea un segmento"
+        applies_now: "Le attivazioni con un tag e con un segmento valgono subito. Non fanno parte di una bozza."
       make_http_request:
         title: "Richiesta HTTP"
       move_sequence:
@@ -6674,6 +6723,8 @@ it:
     show:
       active: "Attiva"
       inactive: "Inattiva"
+      unpublished_draft: "Bozza non pubblicata"
+      unpublished_draft_hint: "I passaggi hanno modifiche non pubblicate. Gli iscritti seguono la versione pubblicata finché non pubblichi."
       reply_to: "Rispondi a"
       duplicated_from_html: "Duplicata da %{link}"
       settings: "Impostazioni"
@@ -6736,6 +6787,12 @@ it:
       page_title: "Elimina la sequenza"
     sequence:
       time_ago: "%{time} fa"
+    draft_status:
+      unpublished_changes: "Modifiche non pubblicate. Gli iscritti seguono la versione pubblicata finché non pubblichi."
+      no_changes: "Nessuna modifica"
+      discard: "Scarta"
+      publish: "Pubblica"
+      not_live: "Le modifiche valgono subito, perché in questa sequenza non ci sono ancora iscritti."
     show_editor:
       dragging: "Trascinamento"
       desktop_only: "L'editor delle sequenze richiede uno schermo grande, quindi è disponibile solo da computer."
@@ -10504,6 +10561,12 @@ it:
       endpoint_status: "Stato dell'endpoint"
       active: "Attivo"
       inactive: "Inattivo"
+    retry:
+      button: "Riprova"
+      button_title: "Invia di nuovo questo evento ora, come una nuova consegna con lo stesso ID evento"
+      queued: "Inviato di nuovo come nuova consegna. È in cima all'elenco."
+      endpoint_inactive: "Questo endpoint è inattivo, quindi non è stato inviato nulla. Attivalo, poi riprova."
+      plugin_off: "Il plugin che invia questo evento è disattivato, quindi non è stato inviato nulla."
 
   webhook_endpoints:
     index:

@@ -291,6 +291,7 @@ es:
               must_belong_to_the_same_broadcast: "debe pertenecer al mismo canal que la secuencia"
             parent_id:
               must_belong_to_a_sequence_in: "debe pertenecer a una secuencia del mismo canal"
+              must_be_in_the_same_version: "debe ser un paso de la misma secuencia, en la misma versión (borrador o publicada)"
         transactional:
           attributes:
             email_server_ids:
@@ -6483,6 +6484,50 @@ es:
       recipient: "Destinatario"
       empty: "No se encontraron actividades"
 
+  sequence_drafts:
+    unknown_step: "Un paso"
+    confirm_publish:
+      title: "Publicar los cambios"
+      body: "Los suscriptores de esta secuencia siguen la versión publicada. Al publicar, se reemplaza por tu borrador."
+      changes: "Cambios"
+      no_changes: "El borrador no tiene cambios."
+      change:
+        added: "Paso nuevo: %{step}"
+        changed: "Cambiado: %{step}"
+        moved: "Movido: %{step}"
+        removed: "Eliminado: %{step}"
+      moves: "Suscriptores en pasos eliminados"
+      subscriber_count:
+        one: "%{status}: %{count} suscriptor"
+        other: "%{status}: %{count} suscriptores"
+      statuses:
+        active: "activo"
+        busy: "en curso"
+        paused: "en pausa"
+        error: "con error"
+      moves_to: "Los suscriptores de %{step} (%{who}) pasan a %{target}."
+      completes: "Los suscriptores de %{step} (%{who}) completan la secuencia, porque ningún paso viene después."
+      errors_lose_step: "Los suscriptores de %{step} (%{who}) siguen con error y sin paso, porque ningún paso viene después."
+      completes_and_errors_lose_step: "Suscriptores de %{step} (%{who}): ningún paso viene después, así que los que están en curso completan la secuencia y los que tienen error siguen con error y sin paso."
+      delay_note: "Los suscriptores que están en una espera conservan su tiempo de espera actual. Una espera cambiada se aplica a los suscriptores que llegan a ella después de publicar."
+      cannot_publish: "No se puede publicar el borrador:"
+      publish: "Publicar"
+    confirm_destroy:
+      title: "¿Descartar el borrador?"
+      body: "Se pierden todos los cambios no publicados de los pasos. La versión publicada se queda como está."
+      discard: "Descartar borrador"
+    publish:
+      published: "El borrador está publicado. Los suscriptores ahora siguen la nueva versión."
+      failed: "No se pudo publicar el borrador: %{errors}"
+    destroy:
+      discarded: "El borrador se descartó."
+    errors:
+      no_draft: "No hay ningún borrador para publicar."
+      entry_point_count: "El borrador debe tener exactamente un punto de entrada."
+      missing_parent: "%{step} no está conectado al punto de entrada."
+      missing_branches: "A la condición %{step} le falta su rama Sí o No."
+      invalid_step: "%{step} no es válido: %{messages}"
+
   sequence_steps:
     defaults:
       entry_point: "Punto de entrada"
@@ -6544,6 +6589,9 @@ es:
           other: "%{number} rebotados"
       move_target:
         label: "Colocar el paso aquí"
+      draft_badge:
+        added: "Nuevo"
+        changed: "Cambiado"
     sub_forms:
       common:
         delay: "Espera"
@@ -6597,6 +6645,7 @@ es:
           other: "%{name}: %{count} suscriptores"
         no_segments_html: "No hay segmentos disponibles. %{link} para usar esta función."
         create_segment: "Crea un segmento"
+        applies_now: "Los activadores por etiqueta y por segmento se aplican al instante. No forman parte de un borrador."
       make_http_request:
         title: "Solicitud HTTP"
       move_sequence:
@@ -6677,6 +6726,8 @@ es:
     show:
       active: "Activa"
       inactive: "Inactiva"
+      unpublished_draft: "Borrador sin publicar"
+      unpublished_draft_hint: "Los pasos tienen cambios sin publicar. Los suscriptores siguen la versión publicada hasta que publiques."
       reply_to: "Responder a"
       duplicated_from_html: "Duplicada de %{link}"
       settings: "Configuración"
@@ -6739,6 +6790,12 @@ es:
       page_title: "Eliminar secuencia"
     sequence:
       time_ago: "hace %{time}"
+    draft_status:
+      unpublished_changes: "Cambios sin publicar. Los suscriptores siguen la versión publicada hasta que publiques."
+      no_changes: "Sin cambios"
+      discard: "Descartar"
+      publish: "Publicar"
+      not_live: "Los cambios se aplican al instante, porque todavía no hay suscriptores en esta secuencia."
     show_editor:
       dragging: "Arrastrando"
       desktop_only: "Como el editor de secuencias necesita una pantalla grande, solo está disponible en escritorio."
@@ -10507,6 +10564,12 @@ es:
       endpoint_status: "Estado del endpoint"
       active: "Activo"
       inactive: "Inactivo"
+    retry:
+      button: "Reintentar"
+      button_title: "Enviar este evento de nuevo ahora, como un envío nuevo con el mismo ID de evento"
+      queued: "Enviado de nuevo como un envío nuevo. Aparece al principio de la lista."
+      endpoint_inactive: "Este endpoint está inactivo, así que no se envió nada. Actívalo y vuelve a intentarlo."
+      plugin_off: "El plugin que envía este evento está desactivado, así que no se envió nada."
 
   webhook_endpoints:
     index:
