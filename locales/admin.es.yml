@@ -6529,6 +6529,7 @@ es:
       invalid_step: "%{step} no es válido: %{messages}"
 
   sequence_steps:
+    stale: "Este paso se cambió en otro lugar (el borrador se publicó o se descartó). Recarga la página para ver los pasos actuales."
     defaults:
       entry_point: "Punto de entrada"
       email_subject: "Nuevo correo"
@@ -9871,6 +9872,7 @@ es:
         one: "Esta plantilla está vinculada a %{count} paso de secuencia. Editarla afectará a todas las secuencias vinculadas."
         other: "Esta plantilla está vinculada a %{count} pasos de secuencia. Editarla afectará a todas las secuencias vinculadas."
       email_step: "Paso de correo"
+      draft_step: "Borrador"
       and_more: "... y %{number} más"
       used_by_opt_in_forms: "Usada en formularios de suscripción"
       linked_forms:

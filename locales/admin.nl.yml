@@ -6530,6 +6530,7 @@ nl:
       invalid_step: "%{step} is ongeldig: %{messages}"
 
   sequence_steps:
+    stale: "Deze stap is elders gewijzigd (het concept is gepubliceerd of verworpen). Laad de pagina opnieuw om de huidige stappen te zien."
     defaults:
       entry_point: "Startpunt"
       email_subject: "Nieuwe e-mail"
@@ -9872,6 +9873,7 @@ nl:
         one: "Dit sjabloon is gekoppeld aan %{count} reeksstap. Als je het sjabloon bewerkt, heeft dat gevolgen voor alle gekoppelde reeksen."
         other: "Dit sjabloon is gekoppeld aan %{count} reeksstappen. Als je het sjabloon bewerkt, heeft dat gevolgen voor alle gekoppelde reeksen."
       email_step: "E-mailstap"
+      draft_step: "Concept"
       and_more: "... en nog %{number}"
       used_by_opt_in_forms: "Gebruikt door aanmeldformulieren"
       linked_forms:

@@ -6526,6 +6526,7 @@ it:
       invalid_step: "%{step} non è valido: %{messages}"
 
   sequence_steps:
+    stale: "Questo passaggio è stato modificato altrove (la bozza è stata pubblicata o scartata). Ricarica la pagina per vedere i passaggi attuali."
     defaults:
       entry_point: "Punto di ingresso"
       email_subject: "Nuova email"
@@ -9868,6 +9869,7 @@ it:
         one: "Questo modello è collegato a %{count} passaggio di sequenza. Modificarlo cambierà tutte le sequenze collegate."
         other: "Questo modello è collegato a %{count} passaggi di sequenza. Modificarlo cambierà tutte le sequenze collegate."
       email_step: "Passaggio email"
+      draft_step: "Bozza"
       and_more: "... e altri %{number}"
       used_by_opt_in_forms: "Usato da moduli di iscrizione"
       linked_forms:

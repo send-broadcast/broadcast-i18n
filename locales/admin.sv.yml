@@ -6528,6 +6528,7 @@ sv:
       invalid_step: "%{step} är inte giltigt: %{messages}"
 
   sequence_steps:
+    stale: "Det här steget ändrades på annat håll (utkastet publicerades eller förkastades). Ladda om sidan för att se de aktuella stegen."
     defaults:
       entry_point: "Startpunkt"
       email_subject: "Nytt mejl"
@@ -9870,6 +9871,7 @@ sv:
         one: "Den här mallen är kopplad till %{count} sekvenssteg. Ändringar i mallen påverkar alla kopplade sekvenser."
         other: "Den här mallen är kopplad till %{count} sekvenssteg. Ändringar i mallen påverkar alla kopplade sekvenser."
       email_step: "Mejlsteg"
+      draft_step: "Utkast"
       and_more: "... och %{number} till"
       used_by_opt_in_forms: "Används av registreringsformulär"
       linked_forms:

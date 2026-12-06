@@ -6529,6 +6529,7 @@ fi:
       invalid_step: "%{step} ei kelpaa: %{messages}"
 
   sequence_steps:
+    stale: "Tätä vaihetta muutettiin toisaalla (luonnos julkaistiin tai hylättiin). Lataa sivu uudelleen nähdäksesi nykyiset vaiheet."
     defaults:
       entry_point: "Aloituskohta"
       email_subject: "Uusi sähköposti"
@@ -9871,6 +9872,7 @@ fi:
         one: "Tämä malli on linkitetty %{count} sarjan vaiheeseen. Mallin muokkaaminen vaikuttaa kaikkiin linkitettyihin sarjoihin."
         other: "Tämä malli on linkitetty %{count} sarjan vaiheeseen. Mallin muokkaaminen vaikuttaa kaikkiin linkitettyihin sarjoihin."
       email_step: "Sähköpostivaihe"
+      draft_step: "Luonnos"
       and_more: "... ja %{number} muuta"
       used_by_opt_in_forms: "Käytössä tilauslomakkeissa"
       linked_forms:

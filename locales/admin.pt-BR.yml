@@ -6528,6 +6528,7 @@ pt-BR:
       invalid_step: "%{step} não é válido: %{messages}"
 
   sequence_steps:
+    stale: "Esta etapa foi alterada em outro lugar (o rascunho foi publicado ou descartado). Recarregue a página para ver as etapas atuais."
     defaults:
       entry_point: "Ponto de entrada"
       email_subject: "Novo e-mail"
@@ -9870,6 +9871,7 @@ pt-BR:
         one: "Este modelo está vinculado a %{count} etapa de sequência. Editar este modelo afetará todas as sequências vinculadas."
         other: "Este modelo está vinculado a %{count} etapas de sequência. Editar este modelo afetará todas as sequências vinculadas."
       email_step: "Etapa de e-mail"
+      draft_step: "Rascunho"
       and_more: "... e mais %{number}"
       used_by_opt_in_forms: "Usado por formulários de inscrição"
       linked_forms:

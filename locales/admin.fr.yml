@@ -6529,6 +6529,7 @@ fr:
       invalid_step: "%{step} n'est pas valide : %{messages}"
 
   sequence_steps:
+    stale: "Cette étape a été modifiée ailleurs (le brouillon a été publié ou supprimé). Rechargez la page pour voir les étapes actuelles."
     defaults:
       entry_point: "Point d'entrée"
       email_subject: "Nouvel e-mail"
@@ -9871,6 +9872,7 @@ fr:
         one: "Ce modèle est lié à %{count} étape de séquence. Le modifier affectera toutes les séquences liées."
         other: "Ce modèle est lié à %{count} étapes de séquence. Le modifier affectera toutes les séquences liées."
       email_step: "Étape d'e-mail"
+      draft_step: "Brouillon"
       and_more: "... et %{number} de plus"
       used_by_opt_in_forms: "Utilisé par des formulaires d'inscription"
       linked_forms:

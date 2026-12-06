@@ -6528,6 +6528,7 @@ da:
       invalid_step: "%{step} er ikke gyldigt: %{messages}"
 
   sequence_steps:
+    stale: "Dette trin blev ændret et andet sted (kladden blev udgivet eller kasseret). Genindlæs siden for at se de aktuelle trin."
     defaults:
       entry_point: "Startpunkt"
       email_subject: "Ny e-mail"
@@ -9870,6 +9871,7 @@ da:
         one: "Denne skabelon er knyttet til %{count} sekvenstrin. Ændringer i skabelonen påvirker alle tilknyttede sekvenser."
         other: "Denne skabelon er knyttet til %{count} sekvenstrin. Ændringer i skabelonen påvirker alle tilknyttede sekvenser."
       email_step: "E-mailtrin"
+      draft_step: "Kladde"
       and_more: "... og %{number} mere"
       used_by_opt_in_forms: "Bruges af tilmeldingsformularer"
       linked_forms:

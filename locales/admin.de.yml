@@ -6530,6 +6530,7 @@ de:
       invalid_step: "%{step} ist ungültig: %{messages}"
 
   sequence_steps:
+    stale: "Dieser Schritt wurde an anderer Stelle geändert (der Entwurf wurde veröffentlicht oder verworfen). Laden Sie die Seite neu, um die aktuellen Schritte zu sehen."
     defaults:
       entry_point: "Einstiegspunkt"
       email_subject: "Neue E-Mail"
@@ -9872,6 +9873,7 @@ de:
         one: "Diese Vorlage ist mit %{count} Sequenzschritt verknüpft. Änderungen an dieser Vorlage wirken sich auf alle verknüpften Sequenzen aus."
         other: "Diese Vorlage ist mit %{count} Sequenzschritten verknüpft. Änderungen an dieser Vorlage wirken sich auf alle verknüpften Sequenzen aus."
       email_step: "E-Mail-Schritt"
+      draft_step: "Entwurf"
       and_more: "… und %{number} weitere"
       used_by_opt_in_forms: "Von Anmeldeformularen verwendet"
       linked_forms:

@@ -6528,6 +6528,7 @@ nb:
       invalid_step: "%{step} er ikke gyldig: %{messages}"
 
   sequence_steps:
+    stale: "Dette trinnet ble endret et annet sted (utkastet ble publisert eller forkastet). Last inn siden på nytt for å se de gjeldende trinnene."
     defaults:
       entry_point: "Startpunkt"
       email_subject: "Ny e-post"
@@ -9870,6 +9871,7 @@ nb:
         one: "Denne malen er knyttet til %{count} sekvenstrinn. Hvis du redigerer malen, påvirkes alle tilknyttede sekvenser."
         other: "Denne malen er knyttet til %{count} sekvenstrinn. Hvis du redigerer malen, påvirkes alle tilknyttede sekvenser."
       email_step: "E-posttrinn"
+      draft_step: "Utkast"
       and_more: "... og %{number} til"
       used_by_opt_in_forms: "Brukes av påmeldingsskjemaer"
       linked_forms:

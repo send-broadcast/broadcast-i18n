@@ -6514,6 +6514,7 @@ en:
       invalid_step: "%{step} is not valid: %{messages}"
 
   sequence_steps:
+    stale: "This step was changed somewhere else (the draft was published or discarded). Reload the page to see the current steps."
     defaults:
       entry_point: "Entry Point"
       email_subject: "New Email"
@@ -9856,6 +9857,7 @@ en:
         one: "This template is linked to %{count} sequence step. Editing this template will affect all linked sequences."
         other: "This template is linked to %{count} sequence steps. Editing this template will affect all linked sequences."
       email_step: "Email step"
+      draft_step: "Draft"
       and_more: "... and %{number} more"
       used_by_opt_in_forms: "Used by Opt-In Forms"
       linked_forms:

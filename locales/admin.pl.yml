@@ -6776,6 +6776,7 @@ pl:
       invalid_step: "Krok %{step} jest nieprawidłowy: %{messages}"
 
   sequence_steps:
+    stale: "Ten krok został zmieniony gdzie indziej (wersja robocza została opublikowana lub odrzucona). Odśwież stronę, aby zobaczyć bieżące kroki."
     defaults:
       entry_point: "Punkt wejścia"
       email_subject: "Nowy e-mail"
@@ -10252,6 +10253,7 @@ pl:
         many: "Ten szablon jest powiązany z %{count} krokami sekwencji. Edycja szablonu wpłynie na wszystkie powiązane sekwencje."
         other: "Ten szablon jest powiązany z %{count} kroku sekwencji. Edycja szablonu wpłynie na wszystkie powiązane sekwencje."
       email_step: "Krok e-mail"
+      draft_step: "Wersja robocza"
       and_more: "... i jeszcze %{number}"
       used_by_opt_in_forms: "Używany w formularzach zapisu"
       linked_forms:
