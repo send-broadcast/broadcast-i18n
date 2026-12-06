@@ -3981,6 +3981,16 @@ en:
       medium: "%b %-d, %Y"
       long_day: "%B %-d, %Y"
 
+  # The Gmail clip gauge (shared/_email_size_gauge, EmailSizeEstimate) in the
+  # broadcast composer and the sequence email step editor
+  email_size_gauge:
+    label: "Email size"
+    loading: "Measuring the email size…"
+    size: "%{size} KB of %{limit} KB"
+    ok_hint: "Measured on the saved email, as it is sent. Gmail clips an email over %{limit} KB."
+    warning: "This email is close to the Gmail limit. Gmail clips an email over %{limit} KB."
+    clipped: "Gmail clips this email. The rest of it, with the unsubscribe link and the open tracking pixel, is hidden behind \"View entire message\". Make the email smaller."
+
   enums:
     broadcast:
       status:
@@ -8068,6 +8078,10 @@ en:
         reminder_email: "Email"
         edit_reminder_email: "Edit email"
         reminders_note: "Never sent after they confirm or unsubscribe, or 30 days after the last email. The email can use {{ signed_up_days_ago }}, {{ reminder_number }} and {{ reminders_left }}. An opt-in form can use its own reminder email."
+        signup_forms_title: "Sign-up forms"
+        signup_forms_intro: "Checks on the addresses people type into this channel's opt-in forms."
+        disposable_label: "Block disposable addresses"
+        disposable_help_short: "Refuse addresses of throwaway email services, such as Mailinator. Imports and the API do not change."
         suppression_title: "Suppression"
         suppression_intro: "Bounces and complaints always stop broadcasts and sequences."
         hard_bounces_label: "Hard bounces also stop transactional email"

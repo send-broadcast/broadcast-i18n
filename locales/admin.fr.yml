@@ -4001,6 +4001,14 @@ fr:
       medium: "%-d %b %Y"
       long_day: "%-d %B %Y"
 
+  email_size_gauge:
+    label: "Taille de l'e-mail"
+    loading: "Mesure de la taille de l'e-mail…"
+    size: "%{size} Ko sur %{limit} Ko"
+    ok_hint: "Mesurée sur l'e-mail enregistré, tel qu'il est envoyé. Gmail coupe un e-mail de plus de %{limit} Ko."
+    warning: "Cet e-mail est proche de la limite de Gmail. Gmail coupe un e-mail de plus de %{limit} Ko."
+    clipped: "Gmail coupe cet e-mail. La suite, avec le lien de désabonnement et le pixel de suivi des ouvertures, est cachée derrière « Afficher l'intégralité du message ». Réduisez la taille de l'e-mail."
+
   enums:
     outbound_receipt:
       activity_status:
@@ -8026,6 +8034,10 @@ fr:
         reminder_email: "E-mail"
         edit_reminder_email: "Modifier l'e-mail"
         reminders_note: "Jamais après une confirmation ou un désabonnement, ni plus de 30 jours après le dernier e-mail. L'e-mail peut utiliser {{ signed_up_days_ago }}, {{ reminder_number }} et {{ reminders_left }}. Un formulaire d'inscription peut utiliser son propre e-mail de rappel."
+        signup_forms_title: "Formulaires d'inscription"
+        signup_forms_intro: "Vérifications des adresses que les gens saisissent dans les formulaires d'inscription de ce canal."
+        disposable_label: "Bloquer les adresses jetables"
+        disposable_help_short: "Refuser les adresses des services d'e-mail jetables, comme Mailinator. Les importations et l'API ne changent pas."
         suppression_title: "Exclusions"
         suppression_intro: "Les rebonds et les plaintes arrêtent toujours les campagnes et les séquences."
         hard_bounces_label: "Les rebonds durs arrêtent aussi les e-mails transactionnels"

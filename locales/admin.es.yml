@@ -4001,6 +4001,14 @@ es:
       medium: "%-d %b %Y"
       long_day: "%-d de %B de %Y"
 
+  email_size_gauge:
+    label: "Tamaño del correo"
+    loading: "Midiendo el tamaño del correo…"
+    size: "%{size} KB de %{limit} KB"
+    ok_hint: "Medido sobre el correo guardado, tal como se envía. Gmail recorta un correo de más de %{limit} KB."
+    warning: "Este correo está cerca del límite de Gmail. Gmail recorta un correo de más de %{limit} KB."
+    clipped: "Gmail recorta este correo. El resto, con el enlace de baja y el píxel de seguimiento de aperturas, queda oculto tras \"Ver todo el mensaje\". Reduce el tamaño del correo."
+
   enums:
     broadcast:
       status:
@@ -8026,6 +8034,10 @@ es:
         reminder_email: "Correo"
         edit_reminder_email: "Editar correo"
         reminders_note: "Nunca tras confirmar o darse de baja, ni más de 30 días después del último correo. El correo puede usar {{ signed_up_days_ago }}, {{ reminder_number }} y {{ reminders_left }}. Un formulario de suscripción puede usar su propio correo de recordatorio."
+        signup_forms_title: "Formularios de suscripción"
+        signup_forms_intro: "Comprobaciones de las direcciones que las personas escriben en los formularios de suscripción de este canal."
+        disposable_label: "Bloquear direcciones desechables"
+        disposable_help_short: "Rechaza direcciones de servicios de correo desechables, como Mailinator. Las importaciones y la API no cambian."
         suppression_title: "Supresión"
         suppression_intro: "Los rebotes y las quejas siempre detienen las campañas y las secuencias."
         hard_bounces_label: "Los rebotes duros también detienen el correo transaccional"

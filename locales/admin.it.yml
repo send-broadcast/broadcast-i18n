@@ -3998,6 +3998,14 @@ it:
       medium: "%-d %b %Y"
       long_day: "%-d %B %Y"
 
+  email_size_gauge:
+    label: "Dimensione dell'email"
+    loading: "Misurazione della dimensione dell'email…"
+    size: "%{size} KB su %{limit} KB"
+    ok_hint: "Misurata sull'email salvata, così come viene inviata. Gmail taglia un'email oltre %{limit} KB."
+    warning: "Questa email è vicina al limite di Gmail. Gmail taglia un'email oltre %{limit} KB."
+    clipped: "Gmail taglia questa email. Il resto, con il link di disiscrizione e il pixel di tracciamento delle aperture, è nascosto dietro \"Visualizza intero messaggio\". Riduci la dimensione dell'email."
+
   enums:
     outbound_receipt:
       activity_status:
@@ -8023,6 +8031,10 @@ it:
         reminder_email: "Email"
         edit_reminder_email: "Modifica email"
         reminders_note: "Mai dopo una conferma o una disiscrizione, né oltre 30 giorni dall'ultima email. L'email può usare {{ signed_up_days_ago }}, {{ reminder_number }} e {{ reminders_left }}. Un modulo di iscrizione può usare la propria email di promemoria."
+        signup_forms_title: "Moduli di iscrizione"
+        signup_forms_intro: "Controlli sugli indirizzi che le persone inseriscono nei moduli di iscrizione di questo canale."
+        disposable_label: "Blocca gli indirizzi usa e getta"
+        disposable_help_short: "Rifiuta gli indirizzi dei servizi email usa e getta, come Mailinator. Importazioni e API non cambiano."
         suppression_title: "Esclusioni"
         suppression_intro: "Rimbalzi e reclami fermano sempre campagne e sequenze."
         hard_bounces_label: "I rimbalzi definitivi fermano anche le email transazionali"

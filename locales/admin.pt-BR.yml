@@ -4000,6 +4000,14 @@ pt-BR:
       medium: "%-d de %b de %Y"
       long_day: "%-d de %B de %Y"
 
+  email_size_gauge:
+    label: "Tamanho do e-mail"
+    loading: "Medindo o tamanho do e-mail…"
+    size: "%{size} KB de %{limit} KB"
+    ok_hint: "Medido no e-mail salvo, como ele é enviado. O Gmail corta um e-mail com mais de %{limit} KB."
+    warning: "Este e-mail está perto do limite do Gmail. O Gmail corta um e-mail com mais de %{limit} KB."
+    clipped: "O Gmail corta este e-mail. O resto, com o link de cancelamento e o pixel de rastreamento de aberturas, fica escondido em \"Exibir toda a mensagem\". Deixe o e-mail menor."
+
   enums:
     broadcast:
       status:
@@ -8025,6 +8033,10 @@ pt-BR:
         reminder_email: "E-mail"
         edit_reminder_email: "Editar e-mail"
         reminders_note: "Nunca depois de confirmar ou cancelar, nem mais de 30 dias após o último e-mail. O e-mail pode usar {{ signed_up_days_ago }}, {{ reminder_number }} e {{ reminders_left }}. Um formulário de inscrição pode usar o próprio e-mail de lembrete."
+        signup_forms_title: "Formulários de inscrição"
+        signup_forms_intro: "Verificações dos endereços que as pessoas digitam nos formulários de inscrição deste canal."
+        disposable_label: "Bloquear endereços descartáveis"
+        disposable_help_short: "Recusa endereços de serviços de e-mail descartáveis, como o Mailinator. Importações e a API não mudam."
         suppression_title: "Supressão"
         suppression_intro: "Devoluções e reclamações sempre interrompem campanhas e sequências."
         hard_bounces_label: "Devoluções permanentes também interrompem e-mails transacionais"

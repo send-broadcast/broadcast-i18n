@@ -4001,6 +4001,14 @@ fi:
       medium: "%-d.%-m.%Y"
       long_day: "%-d.%-m.%Y"
 
+  email_size_gauge:
+    label: "Sähköpostin koko"
+    loading: "Mitataan sähköpostin kokoa…"
+    size: "%{size} kt / %{limit} kt"
+    ok_hint: "Mitattu tallennetusta sähköpostista sellaisena kuin se lähetetään. Gmail leikkaa yli %{limit} kt:n sähköpostin."
+    warning: "Tämä sähköposti on lähellä Gmailin rajaa. Gmail leikkaa yli %{limit} kt:n sähköpostin."
+    clipped: "Gmail leikkaa tämän sähköpostin. Loppuosa, jossa on tilauksen peruutuslinkki ja avausten seurantapikseli, on piilossa kohdan \"Näytä koko viesti\" takana. Pienennä sähköpostia."
+
   enums:
     broadcast:
       status:
@@ -8026,6 +8034,10 @@ fi:
         reminder_email: "Viesti"
         edit_reminder_email: "Muokkaa viestiä"
         reminders_note: "Ei koskaan vahvistuksen tai peruutuksen jälkeen, eikä myöhemmin kuin 30 päivää viimeisen viestin jälkeen. Viesti voi käyttää muuttujia {{ signed_up_days_ago }}, {{ reminder_number }} ja {{ reminders_left }}. Tilauslomake voi käyttää omaa muistutusviestiään."
+        signup_forms_title: "Tilauslomakkeet"
+        signup_forms_intro: "Tarkistukset osoitteille, joita ihmiset kirjoittavat tämän kanavan tilauslomakkeisiin."
+        disposable_label: "Estä kertakäyttöosoitteet"
+        disposable_help_short: "Hylkää kertakäyttöisten sähköpostipalvelujen osoitteet, kuten Mailinator. Tuonnit ja API eivät muutu."
         suppression_title: "Estolista"
         suppression_intro: "Palautukset ja valitukset pysäyttävät aina kampanjat ja sarjat."
         hard_bounces_label: "Pysyvät palautukset pysäyttävät myös tapahtumaviestit"

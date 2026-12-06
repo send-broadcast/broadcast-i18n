@@ -4144,6 +4144,14 @@ pl:
       medium: "%-d %b %Y"
       long_day: "%-d %B %Y"
 
+  email_size_gauge:
+    label: "Rozmiar e-maila"
+    loading: "Mierzenie rozmiaru e-maila…"
+    size: "%{size} KB z %{limit} KB"
+    ok_hint: "Zmierzono na zapisanym e-mailu, w postaci, w jakiej jest wysyłany. Gmail przycina e-mail większy niż %{limit} KB."
+    warning: "Ten e-mail jest blisko limitu Gmaila. Gmail przycina e-mail większy niż %{limit} KB."
+    clipped: "Gmail przycina ten e-mail. Reszta, z linkiem do wypisania i pikselem śledzenia otwarć, jest ukryta pod \"Wyświetl całą wiadomość\". Zmniejsz e-mail."
+
   enums:
     broadcast:
       status:
@@ -8315,6 +8323,10 @@ pl:
         reminder_email: "E-mail"
         edit_reminder_email: "Edytuj e-mail"
         reminders_note: "Nigdy po potwierdzeniu lub wypisaniu i nie później niż 30 dni po ostatnim e-mailu. E-mail może używać {{ signed_up_days_ago }}, {{ reminder_number }} i {{ reminders_left }}. Formularz zapisu może używać własnego e-maila z przypomnieniem."
+        signup_forms_title: "Formularze zapisu"
+        signup_forms_intro: "Sprawdzanie adresów, które ludzie wpisują w formularzach zapisu tego kanału."
+        disposable_label: "Blokuj adresy jednorazowe"
+        disposable_help_short: "Odrzucaj adresy jednorazowych usług e-mail, takich jak Mailinator. Importy i API się nie zmieniają."
         suppression_title: "Wykluczenia"
         suppression_intro: "Odbicia i skargi zawsze zatrzymują kampanie i sekwencje."
         hard_bounces_label: "Twarde odbicia zatrzymują też e-maile transakcyjne"

@@ -4002,6 +4002,14 @@ nl:
       medium: "%-d %b %Y"
       long_day: "%-d %B %Y"
 
+  email_size_gauge:
+    label: "E-mailgrootte"
+    loading: "E-mailgrootte wordt gemeten…"
+    size: "%{size} KB van %{limit} KB"
+    ok_hint: "Gemeten op de opgeslagen e-mail, zoals hij wordt verzonden. Gmail knipt een e-mail van meer dan %{limit} KB af."
+    warning: "Deze e-mail zit dicht bij de limiet van Gmail. Gmail knipt een e-mail van meer dan %{limit} KB af."
+    clipped: "Gmail knipt deze e-mail af. De rest, met de afmeldlink en de trackingpixel voor openingen, zit verborgen achter \"Volledig bericht weergeven\". Maak de e-mail kleiner."
+
   enums:
     broadcast:
       status:
@@ -8027,6 +8035,10 @@ nl:
         reminder_email: "E-mail"
         edit_reminder_email: "E-mail bewerken"
         reminders_note: "Nooit na een bevestiging of afmelding, en niet later dan 30 dagen na de laatste e-mail. De e-mail kan {{ signed_up_days_ago }}, {{ reminder_number }} en {{ reminders_left }} gebruiken. Een aanmeldformulier kan een eigen herinneringsmail gebruiken."
+        signup_forms_title: "Aanmeldformulieren"
+        signup_forms_intro: "Controles op de adressen die mensen in de aanmeldformulieren van dit kanaal invullen."
+        disposable_label: "Wegwerpadressen blokkeren"
+        disposable_help_short: "Weiger adressen van wegwerp-e-maildiensten, zoals Mailinator. Imports en de API veranderen niet."
         suppression_title: "Blokkering"
         suppression_intro: "Bounces en klachten stoppen altijd campagnes en reeksen."
         hard_bounces_label: "Harde bounces stoppen ook transactionele e-mail"

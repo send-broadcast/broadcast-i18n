@@ -4000,6 +4000,14 @@ sv:
       medium: "%-d %b %Y"
       long_day: "%-d %B %Y"
 
+  email_size_gauge:
+    label: "Mejlets storlek"
+    loading: "Mäter mejlets storlek…"
+    size: "%{size} kB av %{limit} kB"
+    ok_hint: "Mätt på det sparade mejlet, så som det skickas. Gmail klipper ett mejl över %{limit} kB."
+    warning: "Det här mejlet är nära Gmails gräns. Gmail klipper ett mejl över %{limit} kB."
+    clipped: "Gmail klipper det här mejlet. Resten, med avregistreringslänken och spårningspixeln för öppningar, döljs bakom \"Visa hela meddelandet\". Gör mejlet mindre."
+
   enums:
     broadcast:
       status:
@@ -8025,6 +8033,10 @@ sv:
         reminder_email: "Mejl"
         edit_reminder_email: "Redigera mejlet"
         reminders_note: "Aldrig efter att de bekräftat eller avregistrerat sig, och inte senare än 30 dagar efter det senaste mejlet. Mejlet kan använda {{ signed_up_days_ago }}, {{ reminder_number }} och {{ reminders_left }}. Ett anmälningsformulär kan använda ett eget påminnelsemejl."
+        signup_forms_title: "Registreringsformulär"
+        signup_forms_intro: "Kontroller av adresserna som personer skriver i kanalens registreringsformulär."
+        disposable_label: "Blockera engångsadresser"
+        disposable_help_short: "Avvisa adresser från tillfälliga e-posttjänster, som Mailinator. Importer och API:et ändras inte."
         suppression_title: "Spärrlista"
         suppression_intro: "Studsar och klagomål stoppar alltid kampanjer och sekvenser."
         hard_bounces_label: "Hårda studsar stoppar även transaktionsmejl"

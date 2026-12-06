@@ -4000,6 +4000,14 @@ nb:
       medium: "%-d. %b %Y"
       long_day: "%-d. %B %Y"
 
+  email_size_gauge:
+    label: "Størrelse på e-posten"
+    loading: "Måler størrelsen på e-posten…"
+    size: "%{size} KB av %{limit} KB"
+    ok_hint: "Målt på den lagrede e-posten, slik den sendes. Gmail klipper en e-post over %{limit} KB."
+    warning: "Denne e-posten er nær grensen til Gmail. Gmail klipper en e-post over %{limit} KB."
+    clipped: "Gmail klipper denne e-posten. Resten, med avmeldingslenken og sporingspikselen for åpninger, er skjult bak \"Vis hele meldingen\". Gjør e-posten mindre."
+
   enums:
     broadcast:
       status:
@@ -8025,6 +8033,10 @@ nb:
         reminder_email: "E-post"
         edit_reminder_email: "Rediger e-posten"
         reminders_note: "Aldri etter en bekreftelse eller avmelding, og ikke senere enn 30 dager etter den siste e-posten. E-posten kan bruke {{ signed_up_days_ago }}, {{ reminder_number }} og {{ reminders_left }}. Et påmeldingsskjema kan bruke sin egen påminnelses-e-post."
+        signup_forms_title: "Påmeldingsskjemaer"
+        signup_forms_intro: "Kontroller av adressene folk skriver inn i påmeldingsskjemaene til denne kanalen."
+        disposable_label: "Blokker engangsadresser"
+        disposable_help_short: "Avvis adresser fra engangs-e-posttjenester, som Mailinator. Importer og API-et endres ikke."
         suppression_title: "Sperring"
         suppression_intro: "Returer og klager stopper alltid kampanjer og sekvenser."
         hard_bounces_label: "Harde returer stopper også transaksjons-e-post"

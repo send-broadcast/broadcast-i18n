@@ -4002,6 +4002,14 @@ de:
       medium: "%-d. %b %Y"
       long_day: "%-d. %B %Y"
 
+  email_size_gauge:
+    label: "E-Mail-Größe"
+    loading: "E-Mail-Größe wird gemessen…"
+    size: "%{size} KB von %{limit} KB"
+    ok_hint: "Gemessen an der gespeicherten E-Mail, so wie sie gesendet wird. Gmail kürzt eine E-Mail über %{limit} KB."
+    warning: "Diese E-Mail ist nah an der Grenze von Gmail. Gmail kürzt eine E-Mail über %{limit} KB."
+    clipped: "Gmail kürzt diese E-Mail. Der Rest, mit dem Abmeldelink und dem Tracking-Pixel für Öffnungen, ist hinter \"Gesamte Nachricht anzeigen\" verborgen. Machen Sie die E-Mail kleiner."
+
   enums:
     outbound_receipt:
       activity_status:
@@ -8027,6 +8035,10 @@ de:
         reminder_email: "E-Mail"
         edit_reminder_email: "E-Mail bearbeiten"
         reminders_note: "Nie nach einer Bestätigung oder Abmeldung, und nicht später als 30 Tage nach der letzten E-Mail. Die E-Mail kann {{ signed_up_days_ago }}, {{ reminder_number }} und {{ reminders_left }} verwenden. Ein Anmeldeformular kann eine eigene Erinnerungs-E-Mail verwenden."
+        signup_forms_title: "Anmeldeformulare"
+        signup_forms_intro: "Prüfungen der Adressen, die Personen in die Anmeldeformulare dieses Kanals eingeben."
+        disposable_label: "Wegwerfadressen blockieren"
+        disposable_help_short: "Adressen von Wegwerf-E-Mail-Diensten wie Mailinator ablehnen. Importe und die API ändern sich nicht."
         suppression_title: "Sperrliste"
         suppression_intro: "Bounces und Beschwerden stoppen immer Kampagnen und Sequenzen."
         hard_bounces_label: "Harte Bounces stoppen auch Transaktions-E-Mails"
