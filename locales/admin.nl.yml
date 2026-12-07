@@ -2389,6 +2389,14 @@ nl:
           label: "Miniatuur"
         alt:
           label: "Bijschrift"
+      code:
+        code:
+          label: "Code"
+          hint: "Wordt precies zo getoond als je het typt, in een lettertype met vaste breedte. Samenvoegtags en HTML in de code worden als tekst getoond."
+        language:
+          label: "Taal"
+          placeholder: "bijv. ruby"
+          hint: "Optioneel. Wordt klein boven de code getoond."
       html:
         html:
           label: "HTML"
@@ -4373,6 +4381,9 @@ nl:
       failed: "Verbinding mislukt: %{error}"
 
   js:
+    webauthn:
+      cancelled: "Het verzoek aan de sleutel is geannuleerd of verlopen. Probeer het opnieuw."
+      failed: "Je browser kon de sleutel niet gebruiken. Probeer het opnieuw of kies een andere manier."
     common:
       loading: "Laden..."
       saving: "Opslaan..."
@@ -6141,7 +6152,7 @@ nl:
       meta_description: "Je profielgegevens bekijken"
       intro: "Wijzig hier je profiel en beveiligingsinstellingen."
       two_factor_heading: "Tweestapsverificatie"
-      two_factor_intro: "Voeg met een authenticator-app een tweede stap toe aan het inloggen."
+      two_factor_intro: "Voeg met een authenticator-app, een toegangssleutel of een beveiligingssleutel een tweede stap toe aan het inloggen."
       enabled: "Ingeschakeld"
       enabled_since: "sinds %{date}."
       recovery_codes_remaining:
@@ -6214,6 +6225,7 @@ nl:
         email: "E-mail"
         first_name: "Voornaam"
         last_name: "Achternaam"
+        signup_campaign: "Aanmeldcampagne"
         tags: "Tags"
         created_at: "Aangemaakt op"
         group_activity_date: "-- E-mailactiviteit (datum) --"
@@ -6307,6 +6319,7 @@ nl:
       email: "E-mail"
       first_name: "Voornaam"
       last_name: "Achternaam"
+      signup_campaign: "Aanmeldcampagne"
       tags: "Tags"
       created_at: "Aangemaakt"
       last_email_sent_at: "Laatste e-mail verzonden"
@@ -6815,6 +6828,10 @@ nl:
 
   sessions:
     welcome_back: "Welkom terug!"
+    passkey:
+      failed: "Die toegangssleutel is niet geaccepteerd. Probeer het opnieuw of log in met je e-mailadres en wachtwoord."
+      inactive: "Account is inactief of geblokkeerd"
+      unavailable: "Inloggen met een toegangssleutel is niet beschikbaar op deze installatie."
     confirm_logout:
       title: "Uitloggen bij Broadcast?"
       body: "Weet je zeker dat je wilt uitloggen?"
@@ -8970,6 +8987,7 @@ nl:
         imageText: "Afbeelding + tekst"
         social: "Sociale links"
         video: "Video"
+        code: "Code"
         html: "HTML"
         footer: "Voettekst"
       layout_picker:
@@ -9428,6 +9446,7 @@ nl:
       reset: "Herstellen"
       search_all_channels: "Zoeken in alle kanalen"
       tagged_html: "Abonnees met de tag %{tag}"
+      signup_campaign_html: "Abonnees van de aanmeldcampagne %{campaign}"
       add: "Abonnee"
       add_noun: "toevoegen"
       open_options: "Opties openen"
@@ -9576,6 +9595,7 @@ nl:
       view_sequences: "Reeksen bekijken"
       about: "Over"
       source: "Bron"
+      signup_campaign: "Aanmeldcampagne"
       ip_address: "IP-adres"
       subscribed_at: "Aanmelddatum"
       confirmation: "Bevestigingsstatus"
@@ -10186,6 +10206,29 @@ nl:
         key_details: "Type: op tijd gebaseerd. Cijfers: 6. Account: %{email}."
         enter_code: "Voer de zescijferige code uit de app in"
         enable: "Tweestapsverificatie inschakelen"
+        enabled_with_keys_intro: "Voor het inloggen zijn je wachtwoord en een code uit je authenticator-app of een van je sleutels nodig."
+        add_app_intro: "Je sleutels beschermen je account. Je kunt ook een authenticator-app toevoegen: scan de code met een app zoals 1Password, Google Authenticator of Authy en voer de zescijferige code in die de app toont."
+        enable_app: "Authenticator-app toevoegen"
+        disable_app_title: "Authenticator-app uitschakelen"
+        disable_app_intro: "Je toegangssleutels en beveiligingssleutels blijven. Bevestig met je huidige wachtwoord en een code uit je authenticator."
+        recovery_title: "Herstelcodes"
+        regenerate_intro_password: "Een nieuwe set maakt alle bestaande codes ongeldig. Voer ter bevestiging je huidige wachtwoord in."
+        keys_title: "Toegangssleutels en beveiligingssleutels"
+        keys_intro: "Log in met een toegangssleutel op je telefoon of computer, of met een hardwaresleutel zoals een YubiKey. Een sleutel werkt alleen op dit adres."
+        keys_unsupported: "Sleutels hebben een beveiligde verbinding (HTTPS) en een recente browser nodig. Open Broadcast via HTTPS om een sleutel toe te voegen of te gebruiken."
+        no_keys: "Je hebt nog geen sleutel toegevoegd."
+        synced_passkey: "Gesynchroniseerde toegangssleutel"
+        device_bound_key: "Beveiligingssleutel (apparaatgebonden)"
+        added_on: "Toegevoegd op %{date}"
+        last_used: "Laatst gebruikt op %{date}"
+        never_used: "Nog niet gebruikt"
+        manage_key: "Naam wijzigen of verwijderen"
+        key_name: "Naam van de sleutel"
+        key_name_placeholder: "Bijvoorbeeld: YubiKey of MacBook"
+        rename_key: "Naam wijzigen"
+        remove_key: "Sleutel verwijderen"
+        remove_last_factor_hint: "Dit is je laatste tweede factor. Als je deze verwijdert, wordt je account alleen nog door je wachtwoord beschermd."
+        add_key: "Toegangssleutel of beveiligingssleutel toevoegen"
       create:
         already_enabled: "Tweestapsverificatie is al ingeschakeld."
         enabled: "Tweestapsverificatie is nu ingeschakeld. Bewaar je herstelcodes op een veilige plek; ze worden niet opnieuw getoond."
@@ -10193,9 +10236,23 @@ nl:
       recovery_codes:
         regenerated: "Nieuwe herstelcodes aangemaakt. De vorige codes werken niet meer."
         invalid_code: "Voer een geldige code uit je authenticator in om nieuwe herstelcodes aan te maken."
+        invalid_password: "Voer je huidige wachtwoord in om nieuwe herstelcodes te maken."
       destroy:
         disabled: "Tweestapsverificatie is uitgeschakeld."
+        app_disabled: "De authenticator-app is uitgeschakeld. Je toegangssleutels en beveiligingssleutels beschermen je account nog steeds."
         invalid_credentials: "Voer je huidige wachtwoord en een geldige code uit je authenticator in om tweestapsverificatie uit te schakelen."
+    webauthn_credentials:
+      default_nickname: "Beveiligingssleutel"
+      create:
+        added: "Sleutel toegevoegd."
+        added_first: "Sleutel toegevoegd. Tweestapsverificatie is nu ingeschakeld. Bewaar je herstelcodes op een veilige plek; ze worden niet opnieuw getoond."
+        failed: "De sleutel kon niet worden toegevoegd. Probeer het opnieuw."
+      update:
+        renamed: "Naam van de sleutel gewijzigd."
+        invalid_name: "Voer een naam van maximaal 100 tekens in."
+      destroy:
+        removed: "Sleutel verwijderd."
+        password_required: "Voer je huidige wachtwoord in om je laatste tweede factor te verwijderen."
     challenges:
       create:
         recovery_code_used:
@@ -10209,6 +10266,13 @@ nl:
         code: "Verificatiecode"
         submit: "Verifiëren"
         back: "Terug naar inloggen"
+        use_key: "Gebruik je toegangssleutel of beveiligingssleutel"
+        or_code: "of voer een code in"
+        recovery_only_intro: "Gebruik je toegangssleutel of beveiligingssleutel. Ben je die kwijt, voer dan een van je herstelcodes in."
+        recovery_code: "Herstelcode"
+        keys_unsupported: "Sleutels hebben een beveiligde verbinding (HTTPS) en een recente browser nodig. Voer in plaats daarvan een herstelcode in."
+      verify_key:
+        failed: "De sleutel is niet geaccepteerd. Probeer het opnieuw of voer een code in."
       expired: "Je inlogsessie is verlopen. Log opnieuw in."
       sign_in_again: "Log opnieuw in."
 

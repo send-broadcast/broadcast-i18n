@@ -2388,6 +2388,14 @@ fr:
           label: "Miniature"
         alt:
           label: "Légende"
+      code:
+        code:
+          label: "Code"
+          hint: "Affiché exactement tel que saisi, dans une police à chasse fixe. Les balises de fusion et le HTML du code s'affichent comme du texte."
+        language:
+          label: "Langage"
+          placeholder: "ex. ruby"
+          hint: "Facultatif. Affiché en petit au-dessus du code."
       html:
         html:
           label: "HTML"
@@ -4372,6 +4380,9 @@ fr:
       failed: "Échec de la connexion : %{error}"
 
   js:
+    webauthn:
+      cancelled: "La demande de clé a été annulée ou a expiré. Réessayez."
+      failed: "Votre navigateur n'a pas pu utiliser la clé. Réessayez ou utilisez une autre méthode."
     common:
       loading: "Chargement..."
       saving: "Enregistrement..."
@@ -6140,7 +6151,7 @@ fr:
       meta_description: "Voir les informations de votre profil"
       intro: "Modifiez ici votre profil et vos paramètres de sécurité."
       two_factor_heading: "Authentification à deux facteurs"
-      two_factor_intro: "Ajoutez une seconde étape à la connexion avec une application d'authentification."
+      two_factor_intro: "Ajoutez une seconde étape à la connexion avec une application d'authentification, une clé d'accès ou une clé de sécurité."
       enabled: "Activée"
       enabled_since: "depuis le %{date}."
       recovery_codes_remaining:
@@ -6213,6 +6224,7 @@ fr:
         email: "E-mail"
         first_name: "Prénom"
         last_name: "Nom"
+        signup_campaign: "Campagne d'inscription"
         tags: "Tags"
         created_at: "Date de création"
         group_activity_date: "-- Activité e-mail (date) --"
@@ -6306,6 +6318,7 @@ fr:
       email: "E-mail"
       first_name: "Prénom"
       last_name: "Nom"
+      signup_campaign: "Campagne d'inscription"
       tags: "Tags"
       created_at: "Création"
       last_email_sent_at: "Dernier e-mail envoyé"
@@ -6814,6 +6827,10 @@ fr:
 
   sessions:
     welcome_back: "Bon retour !"
+    passkey:
+      failed: "Cette clé d'accès n'a pas été acceptée. Réessayez ou connectez-vous avec votre adresse e-mail et votre mot de passe."
+      inactive: "Le compte est inactif ou verrouillé"
+      unavailable: "La connexion par clé d'accès n'est pas disponible sur cette installation."
     confirm_logout:
       title: "Se déconnecter de Broadcast ?"
       body: "Voulez-vous vraiment vous déconnecter ?"
@@ -8969,6 +8986,7 @@ fr:
         imageText: "Image + texte"
         social: "Réseaux sociaux"
         video: "Vidéo"
+        code: "Code"
         html: "HTML"
         footer: "Pied de page"
       layout_picker:
@@ -9427,6 +9445,7 @@ fr:
       reset: "Réinitialiser"
       search_all_channels: "Rechercher dans tous les canaux"
       tagged_html: "Abonnés avec le tag %{tag}"
+      signup_campaign_html: "Abonnés de la campagne d'inscription %{campaign}"
       add: "Ajouter"
       add_noun: "un abonné"
       open_options: "Ouvrir les options"
@@ -9575,6 +9594,7 @@ fr:
       view_sequences: "Voir les séquences"
       about: "À propos"
       source: "Source"
+      signup_campaign: "Campagne d'inscription"
       ip_address: "Adresse IP"
       subscribed_at: "Date d'abonnement"
       confirmation: "État de la confirmation"
@@ -10185,6 +10205,29 @@ fr:
         key_details: "Type : basé sur le temps. Chiffres : 6. Compte : %{email}."
         enter_code: "Saisissez le code à six chiffres de l'application"
         enable: "Activer l'authentification à deux facteurs"
+        enabled_with_keys_intro: "La connexion exige votre mot de passe et un code de votre application d'authentification ou l'une de vos clés."
+        add_app_intro: "Vos clés protègent votre compte. Vous pouvez aussi ajouter une application d'authentification : scannez le code avec une application comme 1Password, Google Authenticator ou Authy, puis saisissez le code à six chiffres qu'elle affiche."
+        enable_app: "Ajouter l'application d'authentification"
+        disable_app_title: "Désactiver l'application d'authentification"
+        disable_app_intro: "Vos clés d'accès et clés de sécurité sont conservées. Confirmez avec votre mot de passe actuel et un code d'authentification."
+        recovery_title: "Codes de récupération"
+        regenerate_intro_password: "Générer un nouveau jeu invalide tous les codes existants. Saisissez votre mot de passe actuel pour confirmer."
+        keys_title: "Clés d'accès et clés de sécurité"
+        keys_intro: "Connectez-vous avec une clé d'accès sur votre téléphone ou votre ordinateur, ou avec une clé matérielle comme une YubiKey. Une clé ne fonctionne qu'à cette adresse."
+        keys_unsupported: "Les clés exigent une connexion sécurisée (HTTPS) et un navigateur récent. Ouvrez Broadcast en HTTPS pour ajouter ou utiliser une clé."
+        no_keys: "Vous n'avez encore ajouté aucune clé."
+        synced_passkey: "Clé d'accès synchronisée"
+        device_bound_key: "Clé de sécurité (liée à l'appareil)"
+        added_on: "Ajoutée le %{date}"
+        last_used: "Dernière utilisation le %{date}"
+        never_used: "Pas encore utilisée"
+        manage_key: "Renommer ou supprimer"
+        key_name: "Nom de la clé"
+        key_name_placeholder: "Par exemple : YubiKey ou MacBook"
+        rename_key: "Renommer"
+        remove_key: "Supprimer la clé"
+        remove_last_factor_hint: "C'est votre dernier second facteur. Si vous le supprimez, votre compte ne sera protégé que par votre mot de passe."
+        add_key: "Ajouter une clé d'accès ou une clé de sécurité"
       create:
         already_enabled: "L'authentification à deux facteurs est déjà activée."
         enabled: "L'authentification à deux facteurs est désormais activée. Conservez vos codes de récupération en lieu sûr ; ils ne seront plus affichés."
@@ -10192,9 +10235,23 @@ fr:
       recovery_codes:
         regenerated: "Nouveaux codes de récupération générés. Les codes précédents ne fonctionnent plus."
         invalid_code: "Saisissez un code d'authentification valide pour générer de nouveaux codes de récupération."
+        invalid_password: "Saisissez votre mot de passe actuel pour générer de nouveaux codes de récupération."
       destroy:
         disabled: "L'authentification à deux facteurs a été désactivée."
+        app_disabled: "L'application d'authentification est désactivée. Vos clés d'accès et clés de sécurité protègent toujours votre compte."
         invalid_credentials: "Saisissez votre mot de passe actuel et un code d'authentification valide pour désactiver l'authentification à deux facteurs."
+    webauthn_credentials:
+      default_nickname: "Clé de sécurité"
+      create:
+        added: "Clé ajoutée."
+        added_first: "Clé ajoutée. L'authentification à deux facteurs est désormais activée. Conservez vos codes de récupération en lieu sûr ; ils ne seront plus affichés."
+        failed: "La clé n'a pas pu être ajoutée. Réessayez."
+      update:
+        renamed: "Clé renommée."
+        invalid_name: "Saisissez un nom de 100 caractères maximum."
+      destroy:
+        removed: "Clé supprimée."
+        password_required: "Saisissez votre mot de passe actuel pour supprimer votre dernier second facteur."
     challenges:
       create:
         recovery_code_used:
@@ -10208,6 +10265,13 @@ fr:
         code: "Code d'authentification"
         submit: "Vérifier"
         back: "Retour à la connexion"
+        use_key: "Utiliser votre clé d'accès ou clé de sécurité"
+        or_code: "ou saisissez un code"
+        recovery_only_intro: "Utilisez votre clé d'accès ou votre clé de sécurité. Si vous l'avez perdue, saisissez plutôt l'un de vos codes de récupération."
+        recovery_code: "Code de récupération"
+        keys_unsupported: "Les clés exigent une connexion sécurisée (HTTPS) et un navigateur récent. Saisissez plutôt un code de récupération."
+      verify_key:
+        failed: "La clé n'a pas été acceptée. Réessayez ou saisissez un code."
       expired: "Votre connexion a expiré. Veuillez vous reconnecter."
       sign_in_again: "Veuillez vous reconnecter."
 

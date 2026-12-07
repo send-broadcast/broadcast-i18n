@@ -2389,6 +2389,14 @@ de:
           label: "Vorschaubild"
         alt:
           label: "Bildunterschrift"
+      code:
+        code:
+          label: "Code"
+          hint: "Wird genau so angezeigt, wie Sie es eingeben, in einer Festbreitenschrift. Platzhalter und HTML im Code werden als Text angezeigt."
+        language:
+          label: "Sprache"
+          placeholder: "z. B. ruby"
+          hint: "Optional. Wird klein über dem Code angezeigt."
       html:
         html:
           label: "HTML"
@@ -4373,6 +4381,9 @@ de:
       failed: "Verbindung fehlgeschlagen: %{error}"
 
   js:
+    webauthn:
+      cancelled: "Die Anfrage an den Schlüssel wurde abgebrochen oder ist abgelaufen. Versuchen Sie es erneut."
+      failed: "Ihr Browser konnte den Schlüssel nicht verwenden. Versuchen Sie es erneut oder wählen Sie einen anderen Weg."
     common:
       loading: "Wird geladen …"
       saving: "Wird gespeichert …"
@@ -6141,7 +6152,7 @@ de:
       meta_description: "Ihre Profilinformationen anzeigen"
       intro: "Ändern Sie hier Ihr Profil und Ihre Sicherheitseinstellungen."
       two_factor_heading: "Zwei-Faktor-Authentifizierung"
-      two_factor_intro: "Fügen Sie der Anmeldung einen zweiten Schritt mit einer Authenticator-App hinzu."
+      two_factor_intro: "Fügen Sie der Anmeldung einen zweiten Schritt mit einer Authenticator-App, einem Passkey oder einem Sicherheitsschlüssel hinzu."
       enabled: "Aktiviert"
       enabled_since: "seit %{date}."
       recovery_codes_remaining:
@@ -6214,6 +6225,7 @@ de:
         email: "E-Mail"
         first_name: "Vorname"
         last_name: "Nachname"
+        signup_campaign: "Anmeldekampagne"
         tags: "Tags"
         created_at: "Erstellt am"
         group_activity_date: "-- E-Mail-Aktivität (Datum) --"
@@ -6307,6 +6319,7 @@ de:
       email: "E-Mail"
       first_name: "Vorname"
       last_name: "Nachname"
+      signup_campaign: "Anmeldekampagne"
       tags: "Tags"
       created_at: "Erstellt"
       last_email_sent_at: "Letzte E-Mail gesendet"
@@ -6815,6 +6828,10 @@ de:
 
   sessions:
     welcome_back: "Willkommen zurück!"
+    passkey:
+      failed: "Dieser Passkey wurde nicht akzeptiert. Versuchen Sie es erneut oder melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an."
+      inactive: "Das Konto ist inaktiv oder gesperrt"
+      unavailable: "Die Anmeldung mit einem Passkey ist in dieser Installation nicht verfügbar."
     confirm_logout:
       title: "Von Broadcast abmelden?"
       body: "Möchten Sie sich wirklich abmelden?"
@@ -8970,6 +8987,7 @@ de:
         imageText: "Bild + Text"
         social: "Social-Media-Links"
         video: "Video"
+        code: "Code"
         html: "HTML"
         footer: "Fußzeile"
       layout_picker:
@@ -9428,6 +9446,7 @@ de:
       reset: "Zurücksetzen"
       search_all_channels: "In allen Kanälen suchen"
       tagged_html: "Abonnenten mit dem Tag %{tag} werden angezeigt"
+      signup_campaign_html: "Abonnenten der Anmeldekampagne %{campaign} werden angezeigt"
       add: "Neu"
       add_noun: "anlegen"
       open_options: "Optionen öffnen"
@@ -9576,6 +9595,7 @@ de:
       view_sequences: "Sequenzen anzeigen"
       about: "Info"
       source: "Quelle"
+      signup_campaign: "Anmeldekampagne"
       ip_address: "IP-Adresse"
       subscribed_at: "Anmeldedatum"
       confirmation: "Bestätigungsstatus"
@@ -10186,6 +10206,29 @@ de:
         key_details: "Typ: zeitbasiert. Stellen: 6. Konto: %{email}."
         enter_code: "Geben Sie den sechsstelligen Code aus der App ein"
         enable: "Zwei-Faktor-Authentifizierung aktivieren"
+        enabled_with_keys_intro: "Für die Anmeldung sind Ihr Passwort und ein Code aus Ihrer Authenticator-App oder einer Ihrer Schlüssel erforderlich."
+        add_app_intro: "Ihre Schlüssel schützen Ihr Konto. Sie können zusätzlich eine Authenticator-App hinzufügen: Scannen Sie den Code mit einer App wie 1Password, Google Authenticator oder Authy und geben Sie dann den angezeigten sechsstelligen Code ein."
+        enable_app: "Authenticator-App hinzufügen"
+        disable_app_title: "Authenticator-App deaktivieren"
+        disable_app_intro: "Ihre Passkeys und Sicherheitsschlüssel bleiben erhalten. Bestätigen Sie mit Ihrem aktuellen Passwort und einem Authenticator-Code."
+        recovery_title: "Wiederherstellungscodes"
+        regenerate_intro_password: "Beim Erzeugen eines neuen Satzes werden alle bisherigen Codes ungültig. Geben Sie zur Bestätigung Ihr aktuelles Passwort ein."
+        keys_title: "Passkeys und Sicherheitsschlüssel"
+        keys_intro: "Melden Sie sich mit einem Passkey auf Ihrem Smartphone oder Computer an oder mit einem Hardware-Schlüssel wie einem YubiKey. Ein Schlüssel funktioniert nur unter dieser Adresse."
+        keys_unsupported: "Schlüssel erfordern eine sichere Verbindung (HTTPS) und einen aktuellen Browser. Öffnen Sie Broadcast über HTTPS, um einen Schlüssel hinzuzufügen oder zu verwenden."
+        no_keys: "Sie haben noch keinen Schlüssel hinzugefügt."
+        synced_passkey: "Synchronisierter Passkey"
+        device_bound_key: "Sicherheitsschlüssel (gerätegebunden)"
+        added_on: "Hinzugefügt am %{date}"
+        last_used: "Zuletzt verwendet am %{date}"
+        never_used: "Noch nicht verwendet"
+        manage_key: "Umbenennen oder entfernen"
+        key_name: "Name des Schlüssels"
+        key_name_placeholder: "Zum Beispiel: YubiKey oder MacBook"
+        rename_key: "Umbenennen"
+        remove_key: "Schlüssel entfernen"
+        remove_last_factor_hint: "Dies ist Ihr letzter zweiter Faktor. Wenn Sie ihn entfernen, ist Ihr Konto nur noch durch Ihr Passwort geschützt."
+        add_key: "Passkey oder Sicherheitsschlüssel hinzufügen"
       create:
         already_enabled: "Die Zwei-Faktor-Authentifizierung ist bereits aktiviert."
         enabled: "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Bewahren Sie Ihre Wiederherstellungscodes sicher auf; sie werden nicht erneut angezeigt."
@@ -10193,9 +10236,23 @@ de:
       recovery_codes:
         regenerated: "Neue Wiederherstellungscodes erzeugt. Die bisherigen Codes funktionieren nicht mehr."
         invalid_code: "Geben Sie einen gültigen Authenticator-Code ein, um neue Wiederherstellungscodes zu erzeugen."
+        invalid_password: "Geben Sie Ihr aktuelles Passwort ein, um neue Wiederherstellungscodes zu erzeugen."
       destroy:
         disabled: "Die Zwei-Faktor-Authentifizierung wurde deaktiviert."
+        app_disabled: "Die Authenticator-App ist deaktiviert. Ihre Passkeys und Sicherheitsschlüssel schützen Ihr Konto weiterhin."
         invalid_credentials: "Geben Sie Ihr aktuelles Passwort und einen gültigen Authenticator-Code ein, um die Zwei-Faktor-Authentifizierung zu deaktivieren."
+    webauthn_credentials:
+      default_nickname: "Sicherheitsschlüssel"
+      create:
+        added: "Schlüssel hinzugefügt."
+        added_first: "Schlüssel hinzugefügt. Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Bewahren Sie Ihre Wiederherstellungscodes sicher auf; sie werden nicht erneut angezeigt."
+        failed: "Der Schlüssel konnte nicht hinzugefügt werden. Versuchen Sie es erneut."
+      update:
+        renamed: "Schlüssel umbenannt."
+        invalid_name: "Geben Sie einen Namen mit höchstens 100 Zeichen ein."
+      destroy:
+        removed: "Schlüssel entfernt."
+        password_required: "Geben Sie Ihr aktuelles Passwort ein, um Ihren letzten zweiten Faktor zu entfernen."
     challenges:
       create:
         recovery_code_used:
@@ -10209,6 +10266,13 @@ de:
         code: "Authentifizierungscode"
         submit: "Bestätigen"
         back: "Zurück zur Anmeldung"
+        use_key: "Passkey oder Sicherheitsschlüssel verwenden"
+        or_code: "oder einen Code eingeben"
+        recovery_only_intro: "Verwenden Sie Ihren Passkey oder Sicherheitsschlüssel. Wenn Sie ihn verloren haben, geben Sie stattdessen einen Ihrer Wiederherstellungscodes ein."
+        recovery_code: "Wiederherstellungscode"
+        keys_unsupported: "Schlüssel erfordern eine sichere Verbindung (HTTPS) und einen aktuellen Browser. Geben Sie stattdessen einen Wiederherstellungscode ein."
+      verify_key:
+        failed: "Der Schlüssel wurde nicht akzeptiert. Versuchen Sie es erneut oder geben Sie einen Code ein."
       expired: "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an."
       sign_in_again: "Bitte melden Sie sich erneut an."
 

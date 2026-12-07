@@ -2368,6 +2368,14 @@ en:
           label: "Thumbnail"
         alt:
           label: "Caption"
+      code:
+        code:
+          label: "Code"
+          hint: "Shown exactly as typed, in a monospace font. Merge tags and HTML in the code are shown as text."
+        language:
+          label: "Language"
+          placeholder: "e.g. ruby"
+          hint: "Optional. Shown small above the code."
       html:
         html:
           label: "HTML"
@@ -4355,6 +4363,9 @@ en:
       failed: "Connection failed: %{error}"
 
   js:
+    webauthn:
+      cancelled: "The key request was cancelled or timed out. Try again."
+      failed: "Your browser could not use the key. Try again, or use another way."
     common:
       loading: "Loading..."
       saving: "Saving..."
@@ -6125,7 +6136,7 @@ en:
       meta_description: "View your profile information"
       intro: "Modify your profile and security settings here."
       two_factor_heading: "Two-factor authentication"
-      two_factor_intro: "Add a second step to sign-in with an authenticator app."
+      two_factor_intro: "Add a second step to sign-in with an authenticator app, a passkey or a security key."
       enabled: "Enabled"
       enabled_since: "since %{date}."
       recovery_codes_remaining:
@@ -6198,6 +6209,7 @@ en:
         email: "Email"
         first_name: "First Name"
         last_name: "Last Name"
+        signup_campaign: "Signup Campaign"
         tags: "Tags"
         created_at: "Created At"
         group_activity_date: "-- Email Activity (Date) --"
@@ -6291,6 +6303,7 @@ en:
       email: "Email"
       first_name: "First name"
       last_name: "Last name"
+      signup_campaign: "Signup campaign"
       tags: "Tags"
       created_at: "Created"
       last_email_sent_at: "Last email sent"
@@ -6799,6 +6812,10 @@ en:
 
   sessions:
     welcome_back: "Welcome back!"
+    passkey:
+      failed: "That passkey was not accepted. Try again, or sign in with your email and password."
+      inactive: "Account is inactive or locked"
+      unavailable: "Passkey sign-in is not available on this installation."
     confirm_logout:
       title: "Logout of Broadcast?"
       body: "Are you sure you want to logout?"
@@ -8954,6 +8971,7 @@ en:
         imageText: "Image + text"
         social: "Social links"
         video: "Video"
+        code: "Code"
         html: "HTML"
         footer: "Footer"
       layout_picker:
@@ -9412,6 +9430,7 @@ en:
       reset: "Reset"
       search_all_channels: "Search all channels"
       tagged_html: "Showing subscribers tagged with %{tag}"
+      signup_campaign_html: "Showing subscribers of the signup campaign %{campaign}"
       add: "Add"
       add_noun: "subscriber"
       open_options: "Open options"
@@ -9560,6 +9579,7 @@ en:
       view_sequences: "View Sequences"
       about: "About"
       source: "Source"
+      signup_campaign: "Signup campaign"
       ip_address: "IP Address"
       subscribed_at: "Subscribed Date"
       confirmation: "Confirmation Status"
@@ -10170,6 +10190,29 @@ en:
         key_details: "Type: time based. Digits: 6. Account: %{email}."
         enter_code: "Enter the six-digit code from the app"
         enable: "Enable two-factor authentication"
+        enabled_with_keys_intro: "Signing in requires your password and a code from your authenticator app or one of your keys."
+        add_app_intro: "Your keys protect your account. You can also add an authenticator app: scan the code with an app such as 1Password, Google Authenticator or Authy, then enter the six-digit code it shows."
+        enable_app: "Add the authenticator app"
+        disable_app_title: "Turn off the authenticator app"
+        disable_app_intro: "Your passkeys and security keys stay. Confirm with your current password and an authenticator code."
+        recovery_title: "Recovery codes"
+        regenerate_intro_password: "Generating a new set invalidates every existing code. Enter your current password to confirm."
+        keys_title: "Passkeys and security keys"
+        keys_intro: "Sign in with a passkey on your phone or computer, or a hardware key such as a YubiKey. A key works only at this address."
+        keys_unsupported: "Keys need a secure (HTTPS) connection and a current browser. Open Broadcast over HTTPS to add or use a key."
+        no_keys: "You have not added a key yet."
+        synced_passkey: "Synced passkey"
+        device_bound_key: "Security key (device-bound)"
+        added_on: "Added %{date}"
+        last_used: "Last used %{date}"
+        never_used: "Not used yet"
+        manage_key: "Rename or remove"
+        key_name: "Key name"
+        key_name_placeholder: "For example: YubiKey or MacBook"
+        rename_key: "Rename"
+        remove_key: "Remove key"
+        remove_last_factor_hint: "This is your last second factor. Removing it leaves your account protected by your password only."
+        add_key: "Add a passkey or security key"
       create:
         already_enabled: "Two-factor authentication is already enabled."
         enabled: "Two-factor authentication is now enabled. Save your recovery codes somewhere safe; they will not be shown again."
@@ -10177,9 +10220,23 @@ en:
       recovery_codes:
         regenerated: "New recovery codes generated. The previous codes no longer work."
         invalid_code: "Enter a valid authenticator code to generate new recovery codes."
+        invalid_password: "Enter your current password to generate new recovery codes."
       destroy:
         disabled: "Two-factor authentication has been disabled."
+        app_disabled: "The authenticator app is turned off. Your passkeys and security keys still protect your account."
         invalid_credentials: "Enter your current password and a valid authenticator code to disable two-factor authentication."
+    webauthn_credentials:
+      default_nickname: "Security key"
+      create:
+        added: "Key added."
+        added_first: "Key added. Two-factor authentication is now on. Save your recovery codes somewhere safe; they will not be shown again."
+        failed: "The key could not be added. Try again."
+      update:
+        renamed: "Key renamed."
+        invalid_name: "Enter a name of up to 100 characters."
+      destroy:
+        removed: "Key removed."
+        password_required: "Enter your current password to remove your last second factor."
     challenges:
       create:
         recovery_code_used:
@@ -10193,6 +10250,13 @@ en:
         code: "Authentication code"
         submit: "Verify"
         back: "Back to sign in"
+        use_key: "Use your passkey or security key"
+        or_code: "or enter a code"
+        recovery_only_intro: "Use your passkey or security key. If you have lost it, enter one of your recovery codes instead."
+        recovery_code: "Recovery code"
+        keys_unsupported: "Keys need a secure (HTTPS) connection and a current browser. Enter a recovery code instead."
+      verify_key:
+        failed: "The key was not accepted. Try again or enter a code."
       expired: "Your sign-in expired. Please sign in again."
       sign_in_again: "Please sign in again."
 

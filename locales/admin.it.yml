@@ -2385,6 +2385,14 @@ it:
           label: "Miniatura"
         alt:
           label: "Didascalia"
+      code:
+        code:
+          label: "Codice"
+          hint: "Mostrato esattamente come lo scrivi, con un carattere a spaziatura fissa. I tag di unione e l'HTML nel codice vengono mostrati come testo."
+        language:
+          label: "Linguaggio"
+          placeholder: "ad es. ruby"
+          hint: "Facoltativo. Mostrato in piccolo sopra il codice."
       html:
         html:
           label: "HTML"
@@ -4369,6 +4377,9 @@ it:
       failed: "Connessione non riuscita: %{error}"
 
   js:
+    webauthn:
+      cancelled: "La richiesta della chiave è stata annullata o è scaduta. Riprova."
+      failed: "Il browser non è riuscito a usare la chiave. Riprova o usa un altro metodo."
     common:
       loading: "Caricamento..."
       saving: "Salvataggio..."
@@ -6137,7 +6148,7 @@ it:
       meta_description: "Visualizza le informazioni del tuo profilo"
       intro: "Modifica qui il tuo profilo e le impostazioni di sicurezza."
       two_factor_heading: "Autenticazione a due fattori"
-      two_factor_intro: "Aggiungi un secondo passaggio all'accesso con un'app di autenticazione."
+      two_factor_intro: "Aggiungi un secondo passaggio all'accesso con un'app di autenticazione, una passkey o una chiave di sicurezza."
       enabled: "Attiva"
       enabled_since: "dal %{date}."
       recovery_codes_remaining:
@@ -6210,6 +6221,7 @@ it:
         email: "Email"
         first_name: "Nome"
         last_name: "Cognome"
+        signup_campaign: "Campagna di iscrizione"
         tags: "Tag"
         created_at: "Data di creazione"
         group_activity_date: "-- Attività email (data) --"
@@ -6303,6 +6315,7 @@ it:
       email: "Email"
       first_name: "Nome"
       last_name: "Cognome"
+      signup_campaign: "Campagna di iscrizione"
       tags: "Tag"
       created_at: "Data di creazione"
       last_email_sent_at: "Ultima email inviata"
@@ -6811,6 +6824,10 @@ it:
 
   sessions:
     welcome_back: "Bentornato!"
+    passkey:
+      failed: "Questa passkey non è stata accettata. Riprova oppure accedi con email e password."
+      inactive: "L'account è inattivo o bloccato"
+      unavailable: "L'accesso con passkey non è disponibile su questa installazione."
     confirm_logout:
       title: "Uscire da Broadcast?"
       body: "Vuoi davvero uscire?"
@@ -8966,6 +8983,7 @@ it:
         imageText: "Immagine + testo"
         social: "Link social"
         video: "Video"
+        code: "Codice"
         html: "HTML"
         footer: "Piè di pagina"
       layout_picker:
@@ -9424,6 +9442,7 @@ it:
       reset: "Azzera"
       search_all_channels: "Cerca in tutti i canali"
       tagged_html: "Iscritti con il tag %{tag}"
+      signup_campaign_html: "Iscritti della campagna di iscrizione %{campaign}"
       add: "Aggiungi"
       add_noun: "iscritto"
       open_options: "Apri le opzioni"
@@ -9572,6 +9591,7 @@ it:
       view_sequences: "Vedi le sequenze"
       about: "Informazioni"
       source: "Origine"
+      signup_campaign: "Campagna di iscrizione"
       ip_address: "Indirizzo IP"
       subscribed_at: "Data d'iscrizione"
       confirmation: "Stato della conferma"
@@ -10182,6 +10202,29 @@ it:
         key_details: "Tipo: basato sul tempo. Cifre: 6. Account: %{email}."
         enter_code: "Inserisci il codice a sei cifre dell'app"
         enable: "Attiva l'autenticazione a due fattori"
+        enabled_with_keys_intro: "Per accedere servono la password e un codice dell'app di autenticazione o una delle tue chiavi."
+        add_app_intro: "Le tue chiavi proteggono l'account. Puoi anche aggiungere un'app di autenticazione: scansiona il codice con un'app come 1Password, Google Authenticator o Authy, poi inserisci il codice a sei cifre che mostra."
+        enable_app: "Aggiungi l'app di autenticazione"
+        disable_app_title: "Disattiva l'app di autenticazione"
+        disable_app_intro: "Le tue passkey e chiavi di sicurezza restano. Conferma con la password attuale e un codice dell'app di autenticazione."
+        recovery_title: "Codici di recupero"
+        regenerate_intro_password: "Generando un nuovo set, tutti i codici esistenti non saranno più validi. Inserisci la password attuale per confermare."
+        keys_title: "Passkey e chiavi di sicurezza"
+        keys_intro: "Accedi con una passkey sul telefono o sul computer, oppure con una chiave hardware come una YubiKey. Una chiave funziona solo a questo indirizzo."
+        keys_unsupported: "Le chiavi richiedono una connessione sicura (HTTPS) e un browser aggiornato. Apri Broadcast tramite HTTPS per aggiungere o usare una chiave."
+        no_keys: "Non hai ancora aggiunto nessuna chiave."
+        synced_passkey: "Passkey sincronizzata"
+        device_bound_key: "Chiave di sicurezza (legata al dispositivo)"
+        added_on: "Aggiunta il %{date}"
+        last_used: "Ultimo utilizzo il %{date}"
+        never_used: "Non ancora usata"
+        manage_key: "Rinomina o rimuovi"
+        key_name: "Nome della chiave"
+        key_name_placeholder: "Ad esempio: YubiKey o MacBook"
+        rename_key: "Rinomina"
+        remove_key: "Rimuovi chiave"
+        remove_last_factor_hint: "Questo è il tuo ultimo secondo fattore. Se lo rimuovi, il tuo account sarà protetto solo dalla password."
+        add_key: "Aggiungi una passkey o una chiave di sicurezza"
       create:
         already_enabled: "L'autenticazione a due fattori è già attiva."
         enabled: "L'autenticazione a due fattori è attiva. Conserva i codici di recupero in un posto sicuro: non verranno mostrati di nuovo."
@@ -10189,9 +10232,23 @@ it:
       recovery_codes:
         regenerated: "Nuovi codici di recupero generati. I codici precedenti non funzionano più."
         invalid_code: "Inserisci un codice valido dell'app di autenticazione per generare nuovi codici di recupero."
+        invalid_password: "Inserisci la password attuale per generare nuovi codici di recupero."
       destroy:
         disabled: "L'autenticazione a due fattori è stata disattivata."
+        app_disabled: "L'app di autenticazione è disattivata. Le tue passkey e chiavi di sicurezza proteggono ancora l'account."
         invalid_credentials: "Inserisci la password attuale e un codice valido dell'app di autenticazione per disattivare l'autenticazione a due fattori."
+    webauthn_credentials:
+      default_nickname: "Chiave di sicurezza"
+      create:
+        added: "Chiave aggiunta."
+        added_first: "Chiave aggiunta. L'autenticazione a due fattori è attiva. Conserva i codici di recupero in un posto sicuro: non verranno mostrati di nuovo."
+        failed: "Impossibile aggiungere la chiave. Riprova."
+      update:
+        renamed: "Chiave rinominata."
+        invalid_name: "Inserisci un nome di massimo 100 caratteri."
+      destroy:
+        removed: "Chiave rimossa."
+        password_required: "Inserisci la password attuale per rimuovere il tuo ultimo secondo fattore."
     challenges:
       create:
         recovery_code_used:
@@ -10205,6 +10262,13 @@ it:
         code: "Codice di autenticazione"
         submit: "Verifica"
         back: "Torna all'accesso"
+        use_key: "Usa la tua passkey o chiave di sicurezza"
+        or_code: "oppure inserisci un codice"
+        recovery_only_intro: "Usa la tua passkey o chiave di sicurezza. Se l'hai persa, inserisci invece uno dei tuoi codici di recupero."
+        recovery_code: "Codice di recupero"
+        keys_unsupported: "Le chiavi richiedono una connessione sicura (HTTPS) e un browser aggiornato. Inserisci invece un codice di recupero."
+      verify_key:
+        failed: "La chiave non è stata accettata. Riprova o inserisci un codice."
       expired: "Il tuo accesso è scaduto. Accedi di nuovo."
       sign_in_again: "Accedi di nuovo."
 

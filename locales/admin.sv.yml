@@ -2387,6 +2387,14 @@ sv:
           label: "Miniatyrbild"
         alt:
           label: "Bildtext"
+      code:
+        code:
+          label: "Kod"
+          hint: "Visas exakt som du skriver, i ett teckensnitt med fast bredd. Kopplingsfält och HTML i koden visas som text."
+        language:
+          label: "Språk"
+          placeholder: "t.ex. ruby"
+          hint: "Valfritt. Visas i liten stil ovanför koden."
       html:
         html:
           label: "HTML"
@@ -4371,6 +4379,9 @@ sv:
       failed: "Anslutningen misslyckades: %{error}"
 
   js:
+    webauthn:
+      cancelled: "Begäran till nyckeln avbröts eller tog för lång tid. Försök igen."
+      failed: "Webbläsaren kunde inte använda nyckeln. Försök igen eller välj ett annat sätt."
     common:
       loading: "Läser in..."
       saving: "Sparar..."
@@ -6139,7 +6150,7 @@ sv:
       meta_description: "Visa din profilinformation"
       intro: "Ändra din profil och dina säkerhetsinställningar här."
       two_factor_heading: "Tvåstegsverifiering"
-      two_factor_intro: "Lägg till ett andra steg vid inloggning med en autentiseringsapp."
+      two_factor_intro: "Lägg till ett andra steg vid inloggning med en autentiseringsapp, en lösennyckel eller en säkerhetsnyckel."
       enabled: "Aktiverad"
       enabled_since: "sedan %{date}."
       recovery_codes_remaining:
@@ -6212,6 +6223,7 @@ sv:
         email: "E-post"
         first_name: "Förnamn"
         last_name: "Efternamn"
+        signup_campaign: "Anmälningskampanj"
         tags: "Taggar"
         created_at: "Skapad"
         group_activity_date: "-- E-postaktivitet (datum) --"
@@ -6305,6 +6317,7 @@ sv:
       email: "E-post"
       first_name: "Förnamn"
       last_name: "Efternamn"
+      signup_campaign: "Anmälningskampanj"
       tags: "Taggar"
       created_at: "Skapad"
       last_email_sent_at: "Senaste mejl skickat"
@@ -6813,6 +6826,10 @@ sv:
 
   sessions:
     welcome_back: "Välkommen tillbaka!"
+    passkey:
+      failed: "Lösennyckeln godkändes inte. Försök igen eller logga in med din e-postadress och ditt lösenord."
+      inactive: "Kontot är inaktivt eller låst"
+      unavailable: "Inloggning med lösennyckel är inte tillgänglig i den här installationen."
     confirm_logout:
       title: "Logga ut från Broadcast?"
       body: "Är du säker på att du vill logga ut?"
@@ -8968,6 +8985,7 @@ sv:
         imageText: "Bild + text"
         social: "Sociala länkar"
         video: "Video"
+        code: "Kod"
         html: "HTML"
         footer: "Sidfot"
       layout_picker:
@@ -9426,6 +9444,7 @@ sv:
       reset: "Återställ"
       search_all_channels: "Sök i alla kanaler"
       tagged_html: "Visar prenumeranter taggade med %{tag}"
+      signup_campaign_html: "Visar prenumeranter från anmälningskampanjen %{campaign}"
       add: "Lägg till"
       add_noun: "prenumerant"
       open_options: "Öppna alternativ"
@@ -9574,6 +9593,7 @@ sv:
       view_sequences: "Visa sekvenser"
       about: "Om"
       source: "Källa"
+      signup_campaign: "Anmälningskampanj"
       ip_address: "IP-adress"
       subscribed_at: "Prenumerationsdatum"
       confirmation: "Bekräftelsestatus"
@@ -10184,6 +10204,29 @@ sv:
         key_details: "Typ: tidsbaserad. Siffror: 6. Konto: %{email}."
         enter_code: "Ange den sexsiffriga koden från appen"
         enable: "Aktivera tvåstegsverifiering"
+        enabled_with_keys_intro: "För att logga in krävs ditt lösenord och en kod från din autentiseringsapp eller en av dina nycklar."
+        add_app_intro: "Dina nycklar skyddar ditt konto. Du kan också lägga till en autentiseringsapp: skanna koden med en app som 1Password, Google Authenticator eller Authy och ange sedan den sexsiffriga kod som visas."
+        enable_app: "Lägg till autentiseringsappen"
+        disable_app_title: "Stäng av autentiseringsappen"
+        disable_app_intro: "Dina lösennycklar och säkerhetsnycklar finns kvar. Bekräfta med ditt nuvarande lösenord och en kod från autentiseringsappen."
+        recovery_title: "Återställningskoder"
+        regenerate_intro_password: "När du skapar en ny uppsättning slutar alla befintliga koder att gälla. Ange ditt nuvarande lösenord för att bekräfta."
+        keys_title: "Lösennycklar och säkerhetsnycklar"
+        keys_intro: "Logga in med en lösennyckel på din telefon eller dator, eller med en fysisk nyckel som en YubiKey. En nyckel fungerar bara på den här adressen."
+        keys_unsupported: "Nycklar kräver en säker anslutning (HTTPS) och en aktuell webbläsare. Öppna Broadcast via HTTPS för att lägga till eller använda en nyckel."
+        no_keys: "Du har inte lagt till någon nyckel än."
+        synced_passkey: "Synkroniserad lösennyckel"
+        device_bound_key: "Säkerhetsnyckel (enhetsbunden)"
+        added_on: "Tillagd %{date}"
+        last_used: "Senast använd %{date}"
+        never_used: "Inte använd än"
+        manage_key: "Byt namn eller ta bort"
+        key_name: "Nyckelns namn"
+        key_name_placeholder: "Till exempel: YubiKey eller MacBook"
+        rename_key: "Byt namn"
+        remove_key: "Ta bort nyckel"
+        remove_last_factor_hint: "Det här är din sista andra faktor. Om du tar bort den skyddas ditt konto bara av ditt lösenord."
+        add_key: "Lägg till en lösennyckel eller säkerhetsnyckel"
       create:
         already_enabled: "Tvåstegsverifiering är redan aktiverad."
         enabled: "Tvåstegsverifiering är nu aktiverad. Spara dina återställningskoder på ett säkert ställe; de visas inte igen."
@@ -10191,9 +10234,23 @@ sv:
       recovery_codes:
         regenerated: "Nya återställningskoder har genererats. De tidigare koderna fungerar inte längre."
         invalid_code: "Ange en giltig kod från autentiseringsappen för att generera nya återställningskoder."
+        invalid_password: "Ange ditt nuvarande lösenord för att skapa nya återställningskoder."
       destroy:
         disabled: "Tvåstegsverifiering har inaktiverats."
+        app_disabled: "Autentiseringsappen är avstängd. Dina lösennycklar och säkerhetsnycklar skyddar fortfarande ditt konto."
         invalid_credentials: "Ange ditt nuvarande lösenord och en giltig kod från autentiseringsappen för att inaktivera tvåstegsverifiering."
+    webauthn_credentials:
+      default_nickname: "Säkerhetsnyckel"
+      create:
+        added: "Nyckeln har lagts till."
+        added_first: "Nyckeln har lagts till. Tvåstegsverifiering är nu aktiverad. Spara dina återställningskoder på ett säkert ställe; de visas inte igen."
+        failed: "Nyckeln kunde inte läggas till. Försök igen."
+      update:
+        renamed: "Nyckeln har bytt namn."
+        invalid_name: "Ange ett namn på högst 100 tecken."
+      destroy:
+        removed: "Nyckeln har tagits bort."
+        password_required: "Ange ditt nuvarande lösenord för att ta bort din sista andra faktor."
     challenges:
       create:
         recovery_code_used:
@@ -10207,6 +10264,13 @@ sv:
         code: "Verifieringskod"
         submit: "Verifiera"
         back: "Tillbaka till inloggningen"
+        use_key: "Använd din lösennyckel eller säkerhetsnyckel"
+        or_code: "eller ange en kod"
+        recovery_only_intro: "Använd din lösennyckel eller säkerhetsnyckel. Om du har förlorat den anger du i stället en av dina återställningskoder."
+        recovery_code: "Återställningskod"
+        keys_unsupported: "Nycklar kräver en säker anslutning (HTTPS) och en aktuell webbläsare. Ange en återställningskod i stället."
+      verify_key:
+        failed: "Nyckeln godkändes inte. Försök igen eller ange en kod."
       expired: "Din inloggning har gått ut. Logga in igen."
       sign_in_again: "Logga in igen."
 

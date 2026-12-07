@@ -2387,6 +2387,14 @@ nb:
           label: "Miniatyrbilde"
         alt:
           label: "Bildetekst"
+      code:
+        code:
+          label: "Kode"
+          hint: "Vises nøyaktig slik du skriver det, med en skrift med fast bredde. Flettefelt og HTML i koden vises som tekst."
+        language:
+          label: "Språk"
+          placeholder: "f.eks. ruby"
+          hint: "Valgfritt. Vises med liten skrift over koden."
       html:
         html:
           label: "HTML"
@@ -4371,6 +4379,9 @@ nb:
       failed: "Tilkoblingen mislyktes: %{error}"
 
   js:
+    webauthn:
+      cancelled: "Forespørselen til nøkkelen ble avbrutt eller tok for lang tid. Prøv igjen."
+      failed: "Nettleseren kunne ikke bruke nøkkelen. Prøv igjen, eller bruk en annen metode."
     common:
       loading: "Laster inn..."
       saving: "Lagrer..."
@@ -6139,7 +6150,7 @@ nb:
       meta_description: "Vis profilinformasjonen din"
       intro: "Endre profilen og sikkerhetsinnstillingene dine her."
       two_factor_heading: "Tofaktorautentisering"
-      two_factor_intro: "Legg til et ekstra trinn ved pålogging med en autentiseringsapp."
+      two_factor_intro: "Legg til et ekstra trinn ved pålogging med en autentiseringsapp, en passnøkkel eller en sikkerhetsnøkkel."
       enabled: "Aktivert"
       enabled_since: "siden %{date}."
       recovery_codes_remaining:
@@ -6212,6 +6223,7 @@ nb:
         email: "E-post"
         first_name: "Fornavn"
         last_name: "Etternavn"
+        signup_campaign: "Påmeldingskampanje"
         tags: "Tagger"
         created_at: "Opprettet"
         group_activity_date: "-- E-postaktivitet (dato) --"
@@ -6305,6 +6317,7 @@ nb:
       email: "E-post"
       first_name: "Fornavn"
       last_name: "Etternavn"
+      signup_campaign: "Påmeldingskampanje"
       tags: "Tagger"
       created_at: "Opprettet"
       last_email_sent_at: "Siste e-post sendt"
@@ -6813,6 +6826,10 @@ nb:
 
   sessions:
     welcome_back: "Velkommen tilbake!"
+    passkey:
+      failed: "Passnøkkelen ble ikke godtatt. Prøv igjen, eller logg på med e-postadressen og passordet ditt."
+      inactive: "Kontoen er inaktiv eller låst"
+      unavailable: "Pålogging med passnøkkel er ikke tilgjengelig på denne installasjonen."
     confirm_logout:
       title: "Logge ut av Broadcast?"
       body: "Er du sikker på at du vil logge ut?"
@@ -8968,6 +8985,7 @@ nb:
         imageText: "Bilde + tekst"
         social: "Sosiale lenker"
         video: "Video"
+        code: "Kode"
         html: "HTML"
         footer: "Bunntekst"
       layout_picker:
@@ -9426,6 +9444,7 @@ nb:
       reset: "Tilbakestill"
       search_all_channels: "Søk i alle kanaler"
       tagged_html: "Viser abonnenter tagget med %{tag}"
+      signup_campaign_html: "Viser abonnenter fra påmeldingskampanjen %{campaign}"
       add: "Legg til"
       add_noun: "abonnent"
       open_options: "Åpne alternativer"
@@ -9574,6 +9593,7 @@ nb:
       view_sequences: "Vis sekvenser"
       about: "Om"
       source: "Kilde"
+      signup_campaign: "Påmeldingskampanje"
       ip_address: "IP-adresse"
       subscribed_at: "Påmeldingsdato"
       confirmation: "Bekreftelsesstatus"
@@ -10184,6 +10204,29 @@ nb:
         key_details: "Type: tidsbasert. Sifre: 6. Konto: %{email}."
         enter_code: "Skriv inn den sekssifrede koden fra appen"
         enable: "Aktiver tofaktorautentisering"
+        enabled_with_keys_intro: "Pålogging krever passordet ditt og en kode fra autentiseringsappen din eller en av nøklene dine."
+        add_app_intro: "Nøklene dine beskytter kontoen. Du kan også legge til en autentiseringsapp: skann koden med en app som 1Password, Google Authenticator eller Authy, og skriv inn den sekssifrede koden den viser."
+        enable_app: "Legg til autentiseringsappen"
+        disable_app_title: "Slå av autentiseringsappen"
+        disable_app_intro: "Passnøklene og sikkerhetsnøklene dine blir værende. Bekreft med det nåværende passordet og en kode fra autentiseringsappen."
+        recovery_title: "Gjenopprettingskoder"
+        regenerate_intro_password: "Når du lager et nytt sett, slutter alle eksisterende koder å virke. Skriv inn det nåværende passordet for å bekrefte."
+        keys_title: "Passnøkler og sikkerhetsnøkler"
+        keys_intro: "Logg på med en passnøkkel på telefonen eller datamaskinen, eller med en fysisk nøkkel som en YubiKey. En nøkkel virker bare på denne adressen."
+        keys_unsupported: "Nøkler krever en sikker tilkobling (HTTPS) og en oppdatert nettleser. Åpne Broadcast via HTTPS for å legge til eller bruke en nøkkel."
+        no_keys: "Du har ikke lagt til noen nøkkel ennå."
+        synced_passkey: "Synkronisert passnøkkel"
+        device_bound_key: "Sikkerhetsnøkkel (knyttet til enheten)"
+        added_on: "Lagt til %{date}"
+        last_used: "Sist brukt %{date}"
+        never_used: "Ikke brukt ennå"
+        manage_key: "Gi nytt navn eller fjern"
+        key_name: "Navn på nøkkelen"
+        key_name_placeholder: "For eksempel: YubiKey eller MacBook"
+        rename_key: "Gi nytt navn"
+        remove_key: "Fjern nøkkel"
+        remove_last_factor_hint: "Dette er den siste andre faktoren din. Hvis du fjerner den, er kontoen bare beskyttet av passordet ditt."
+        add_key: "Legg til en passnøkkel eller sikkerhetsnøkkel"
       create:
         already_enabled: "Tofaktorautentisering er allerede aktivert."
         enabled: "Tofaktorautentisering er nå aktivert. Lagre gjenopprettingskodene et trygt sted; de vises ikke igjen."
@@ -10191,9 +10234,23 @@ nb:
       recovery_codes:
         regenerated: "Nye gjenopprettingskoder er generert. De forrige kodene virker ikke lenger."
         invalid_code: "Skriv inn en gyldig kode fra autentiseringsappen for å generere nye gjenopprettingskoder."
+        invalid_password: "Skriv inn det nåværende passordet ditt for å lage nye gjenopprettingskoder."
       destroy:
         disabled: "Tofaktorautentisering er deaktivert."
+        app_disabled: "Autentiseringsappen er slått av. Passnøklene og sikkerhetsnøklene dine beskytter fortsatt kontoen."
         invalid_credentials: "Skriv inn det nåværende passordet ditt og en gyldig kode fra autentiseringsappen for å deaktivere tofaktorautentisering."
+    webauthn_credentials:
+      default_nickname: "Sikkerhetsnøkkel"
+      create:
+        added: "Nøkkelen er lagt til."
+        added_first: "Nøkkelen er lagt til. Tofaktorautentisering er nå aktivert. Lagre gjenopprettingskodene et trygt sted; de vises ikke igjen."
+        failed: "Nøkkelen kunne ikke legges til. Prøv igjen."
+      update:
+        renamed: "Nøkkelen har fått nytt navn."
+        invalid_name: "Skriv inn et navn på høyst 100 tegn."
+      destroy:
+        removed: "Nøkkelen er fjernet."
+        password_required: "Skriv inn det nåværende passordet ditt for å fjerne den siste andre faktoren."
     challenges:
       create:
         recovery_code_used:
@@ -10207,6 +10264,13 @@ nb:
         code: "Autentiseringskode"
         submit: "Bekreft"
         back: "Tilbake til pålogging"
+        use_key: "Bruk passnøkkelen eller sikkerhetsnøkkelen din"
+        or_code: "eller skriv inn en kode"
+        recovery_only_intro: "Bruk passnøkkelen eller sikkerhetsnøkkelen din. Hvis du har mistet den, skriver du inn en av gjenopprettingskodene i stedet."
+        recovery_code: "Gjenopprettingskode"
+        keys_unsupported: "Nøkler krever en sikker tilkobling (HTTPS) og en oppdatert nettleser. Skriv inn en gjenopprettingskode i stedet."
+      verify_key:
+        failed: "Nøkkelen ble ikke godtatt. Prøv igjen, eller skriv inn en kode."
       expired: "Påloggingen din er utløpt. Logg på igjen."
       sign_in_again: "Logg på igjen."
 

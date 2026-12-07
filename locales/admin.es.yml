@@ -2388,6 +2388,14 @@ es:
           label: "Miniatura"
         alt:
           label: "Leyenda"
+      code:
+        code:
+          label: "Código"
+          hint: "Se muestra tal como lo escribes, en una fuente monoespaciada. Las etiquetas de combinación y el HTML del código se muestran como texto."
+        language:
+          label: "Lenguaje"
+          placeholder: "p. ej., ruby"
+          hint: "Opcional. Se muestra en pequeño encima del código."
       html:
         html:
           label: "HTML"
@@ -4372,6 +4380,9 @@ es:
       failed: "Error de conexión: %{error}"
 
   js:
+    webauthn:
+      cancelled: "La solicitud de la llave se canceló o caducó. Inténtalo de nuevo."
+      failed: "Tu navegador no pudo usar la llave. Inténtalo de nuevo o usa otro método."
     common:
       loading: "Cargando..."
       saving: "Guardando..."
@@ -6140,7 +6151,7 @@ es:
       meta_description: "Consulta la información de tu perfil"
       intro: "Modifica aquí tu perfil y la configuración de seguridad."
       two_factor_heading: "Autenticación en dos pasos"
-      two_factor_intro: "Añade un segundo paso al inicio de sesión con una aplicación de autenticación."
+      two_factor_intro: "Añade un segundo paso al inicio de sesión con una aplicación de autenticación, una llave de acceso o una llave de seguridad."
       enabled: "Activada"
       enabled_since: "desde el %{date}."
       recovery_codes_remaining:
@@ -6213,6 +6224,7 @@ es:
         email: "Correo electrónico"
         first_name: "Nombre"
         last_name: "Apellido"
+        signup_campaign: "Campaña de suscripción"
         tags: "Etiquetas"
         created_at: "Fecha de creación"
         group_activity_date: "-- Actividad de correo (fecha) --"
@@ -6306,6 +6318,7 @@ es:
       email: "Correo electrónico"
       first_name: "Nombre"
       last_name: "Apellido"
+      signup_campaign: "Campaña de suscripción"
       tags: "Etiquetas"
       created_at: "Fecha de creación"
       last_email_sent_at: "Último correo enviado"
@@ -6814,6 +6827,10 @@ es:
 
   sessions:
     welcome_back: "¡Hola de nuevo!"
+    passkey:
+      failed: "Esa llave de acceso no se aceptó. Inténtalo de nuevo o inicia sesión con tu correo electrónico y tu contraseña."
+      inactive: "La cuenta está inactiva o bloqueada"
+      unavailable: "El inicio de sesión con llave de acceso no está disponible en esta instalación."
     confirm_logout:
       title: "¿Cerrar sesión en Broadcast?"
       body: "¿Seguro que quieres cerrar sesión?"
@@ -8969,6 +8986,7 @@ es:
         imageText: "Imagen + texto"
         social: "Redes sociales"
         video: "Vídeo"
+        code: "Código"
         html: "HTML"
         footer: "Pie"
       layout_picker:
@@ -9427,6 +9445,7 @@ es:
       reset: "Restablecer"
       search_all_channels: "Buscar en todos los canales"
       tagged_html: "Suscriptores con la etiqueta %{tag}"
+      signup_campaign_html: "Suscriptores de la campaña de suscripción %{campaign}"
       add: "Añadir"
       add_noun: "suscriptor"
       open_options: "Abrir opciones"
@@ -9575,6 +9594,7 @@ es:
       view_sequences: "Ver secuencias"
       about: "Información"
       source: "Origen"
+      signup_campaign: "Campaña de suscripción"
       ip_address: "Dirección IP"
       subscribed_at: "Fecha de suscripción"
       confirmation: "Estado de confirmación"
@@ -10185,6 +10205,29 @@ es:
         key_details: "Tipo: basado en el tiempo. Dígitos: 6. Cuenta: %{email}."
         enter_code: "Escribe el código de seis dígitos de la aplicación"
         enable: "Activar la autenticación en dos pasos"
+        enabled_with_keys_intro: "Para iniciar sesión se necesita tu contraseña y un código de tu aplicación de autenticación o una de tus llaves."
+        add_app_intro: "Tus llaves protegen tu cuenta. También puedes añadir una aplicación de autenticación: escanea el código con una aplicación como 1Password, Google Authenticator o Authy y escribe el código de seis dígitos que muestre."
+        enable_app: "Añadir la aplicación de autenticación"
+        disable_app_title: "Desactivar la aplicación de autenticación"
+        disable_app_intro: "Tus llaves de acceso y llaves de seguridad se mantienen. Confirma con tu contraseña actual y un código de autenticación."
+        recovery_title: "Códigos de recuperación"
+        regenerate_intro_password: "Al generar un nuevo conjunto, todos los códigos existentes dejan de funcionar. Escribe tu contraseña actual para confirmar."
+        keys_title: "Llaves de acceso y llaves de seguridad"
+        keys_intro: "Inicia sesión con una llave de acceso en tu teléfono u ordenador, o con una llave física como una YubiKey. Una llave solo funciona en esta dirección."
+        keys_unsupported: "Las llaves necesitan una conexión segura (HTTPS) y un navegador actual. Abre Broadcast por HTTPS para añadir o usar una llave."
+        no_keys: "Aún no has añadido ninguna llave."
+        synced_passkey: "Llave de acceso sincronizada"
+        device_bound_key: "Llave de seguridad (vinculada al dispositivo)"
+        added_on: "Añadida el %{date}"
+        last_used: "Último uso: %{date}"
+        never_used: "Aún sin usar"
+        manage_key: "Cambiar nombre o quitar"
+        key_name: "Nombre de la llave"
+        key_name_placeholder: "Por ejemplo: YubiKey o MacBook"
+        rename_key: "Cambiar nombre"
+        remove_key: "Quitar llave"
+        remove_last_factor_hint: "Es tu último segundo factor. Si lo quitas, tu cuenta quedará protegida solo por tu contraseña."
+        add_key: "Añadir una llave de acceso o de seguridad"
       create:
         already_enabled: "La autenticación en dos pasos ya está activada."
         enabled: "La autenticación en dos pasos ya está activada. Guarda tus códigos de recuperación en un lugar seguro; no se volverán a mostrar."
@@ -10192,9 +10235,23 @@ es:
       recovery_codes:
         regenerated: "Se han generado nuevos códigos de recuperación. Los anteriores ya no funcionan."
         invalid_code: "Escribe un código de autenticación válido para generar nuevos códigos de recuperación."
+        invalid_password: "Escribe tu contraseña actual para generar nuevos códigos de recuperación."
       destroy:
         disabled: "Se ha desactivado la autenticación en dos pasos."
+        app_disabled: "La aplicación de autenticación está desactivada. Tus llaves de acceso y de seguridad siguen protegiendo tu cuenta."
         invalid_credentials: "Escribe tu contraseña actual y un código de autenticación válido para desactivar la autenticación en dos pasos."
+    webauthn_credentials:
+      default_nickname: "Llave de seguridad"
+      create:
+        added: "Llave añadida."
+        added_first: "Llave añadida. La autenticación en dos pasos ya está activada. Guarda tus códigos de recuperación en un lugar seguro; no se volverán a mostrar."
+        failed: "No se pudo añadir la llave. Inténtalo de nuevo."
+      update:
+        renamed: "Nombre de la llave cambiado."
+        invalid_name: "Escribe un nombre de hasta 100 caracteres."
+      destroy:
+        removed: "Llave quitada."
+        password_required: "Escribe tu contraseña actual para quitar tu último segundo factor."
     challenges:
       create:
         recovery_code_used:
@@ -10208,6 +10265,13 @@ es:
         code: "Código de autenticación"
         submit: "Verificar"
         back: "Volver al inicio de sesión"
+        use_key: "Usar tu llave de acceso o de seguridad"
+        or_code: "o escribe un código"
+        recovery_only_intro: "Usa tu llave de acceso o de seguridad. Si la has perdido, escribe uno de tus códigos de recuperación."
+        recovery_code: "Código de recuperación"
+        keys_unsupported: "Las llaves necesitan una conexión segura (HTTPS) y un navegador actual. Escribe un código de recuperación."
+      verify_key:
+        failed: "La llave no se aceptó. Inténtalo de nuevo o escribe un código."
       expired: "Tu inicio de sesión ha caducado. Vuelve a iniciar sesión."
       sign_in_again: "Vuelve a iniciar sesión."
 

@@ -2387,6 +2387,14 @@ da:
           label: "Miniature"
         alt:
           label: "Billedtekst"
+      code:
+        code:
+          label: "Kode"
+          hint: "Vises præcis som du skriver det, med en skrifttype med fast bredde. Flettefelter og HTML i koden vises som tekst."
+        language:
+          label: "Sprog"
+          placeholder: "f.eks. ruby"
+          hint: "Valgfrit. Vises med lille skrift over koden."
       html:
         html:
           label: "HTML"
@@ -4371,6 +4379,9 @@ da:
       failed: "Forbindelsen mislykkedes: %{error}"
 
   js:
+    webauthn:
+      cancelled: "Anmodningen til nøglen blev annulleret eller udløb. Prøv igen."
+      failed: "Din browser kunne ikke bruge nøglen. Prøv igen, eller brug en anden metode."
     common:
       loading: "Indlæser..."
       saving: "Gemmer..."
@@ -6139,7 +6150,7 @@ da:
       meta_description: "Se dine profiloplysninger"
       intro: "Her kan du ændre din profil og dine sikkerhedsindstillinger."
       two_factor_heading: "Totrinsbekræftelse"
-      two_factor_intro: "Tilføj et ekstra trin ved login med en godkendelsesapp."
+      two_factor_intro: "Tilføj et ekstra trin ved login med en godkendelsesapp, en adgangsnøgle eller en sikkerhedsnøgle."
       enabled: "Aktiveret"
       enabled_since: "siden %{date}."
       recovery_codes_remaining:
@@ -6212,6 +6223,7 @@ da:
         email: "E-mail"
         first_name: "Fornavn"
         last_name: "Efternavn"
+        signup_campaign: "Tilmeldingskampagne"
         tags: "Tags"
         created_at: "Oprettet"
         group_activity_date: "-- E-mailaktivitet (dato) --"
@@ -6305,6 +6317,7 @@ da:
       email: "E-mail"
       first_name: "Fornavn"
       last_name: "Efternavn"
+      signup_campaign: "Tilmeldingskampagne"
       tags: "Tags"
       created_at: "Oprettet"
       last_email_sent_at: "Seneste e-mail sendt"
@@ -6813,6 +6826,10 @@ da:
 
   sessions:
     welcome_back: "Velkommen tilbage!"
+    passkey:
+      failed: "Adgangsnøglen blev ikke godkendt. Prøv igen, eller log ind med din e-mailadresse og adgangskode."
+      inactive: "Kontoen er inaktiv eller låst"
+      unavailable: "Login med adgangsnøgle er ikke tilgængeligt på denne installation."
     confirm_logout:
       title: "Log ud af Broadcast?"
       body: "Er du sikker på, at du vil logge ud?"
@@ -8968,6 +8985,7 @@ da:
         imageText: "Billede + tekst"
         social: "Sociale links"
         video: "Video"
+        code: "Kode"
         html: "HTML"
         footer: "Sidefod"
       layout_picker:
@@ -9426,6 +9444,7 @@ da:
       reset: "Nulstil"
       search_all_channels: "Søg i alle kanaler"
       tagged_html: "Viser abonnenter med tagget %{tag}"
+      signup_campaign_html: "Viser abonnenter fra tilmeldingskampagnen %{campaign}"
       add: "Tilføj"
       add_noun: "abonnent"
       open_options: "Åbn indstillinger"
@@ -9574,6 +9593,7 @@ da:
       view_sequences: "Vis sekvenser"
       about: "Om"
       source: "Kilde"
+      signup_campaign: "Tilmeldingskampagne"
       ip_address: "IP-adresse"
       subscribed_at: "Tilmeldingsdato"
       confirmation: "Bekræftelsesstatus"
@@ -10184,6 +10204,29 @@ da:
         key_details: "Type: tidsbaseret. Cifre: 6. Konto: %{email}."
         enter_code: "Indtast den sekscifrede kode fra appen"
         enable: "Slå totrinsbekræftelse til"
+        enabled_with_keys_intro: "Login kræver din adgangskode og en kode fra din godkendelsesapp eller en af dine nøgler."
+        add_app_intro: "Dine nøgler beskytter din konto. Du kan også tilføje en godkendelsesapp: scan koden med en app som 1Password, Google Authenticator eller Authy, og indtast derefter den sekscifrede kode, den viser."
+        enable_app: "Tilføj godkendelsesappen"
+        disable_app_title: "Slå godkendelsesappen fra"
+        disable_app_intro: "Dine adgangsnøgler og sikkerhedsnøgler bliver. Bekræft med din nuværende adgangskode og en kode fra godkendelsesappen."
+        recovery_title: "Gendannelseskoder"
+        regenerate_intro_password: "Når du opretter et nyt sæt, holder alle eksisterende koder op med at virke. Indtast din nuværende adgangskode for at bekræfte."
+        keys_title: "Adgangsnøgler og sikkerhedsnøgler"
+        keys_intro: "Log ind med en adgangsnøgle på din telefon eller computer eller med en fysisk nøgle som en YubiKey. En nøgle virker kun på denne adresse."
+        keys_unsupported: "Nøgler kræver en sikker forbindelse (HTTPS) og en opdateret browser. Åbn Broadcast via HTTPS for at tilføje eller bruge en nøgle."
+        no_keys: "Du har ikke tilføjet en nøgle endnu."
+        synced_passkey: "Synkroniseret adgangsnøgle"
+        device_bound_key: "Sikkerhedsnøgle (bundet til enheden)"
+        added_on: "Tilføjet %{date}"
+        last_used: "Sidst brugt %{date}"
+        never_used: "Ikke brugt endnu"
+        manage_key: "Omdøb eller fjern"
+        key_name: "Nøglens navn"
+        key_name_placeholder: "For eksempel: YubiKey eller MacBook"
+        rename_key: "Omdøb"
+        remove_key: "Fjern nøgle"
+        remove_last_factor_hint: "Dette er din sidste anden faktor. Hvis du fjerner den, er din konto kun beskyttet af din adgangskode."
+        add_key: "Tilføj en adgangsnøgle eller sikkerhedsnøgle"
       create:
         already_enabled: "Totrinsbekræftelse er allerede slået til."
         enabled: "Totrinsbekræftelse er nu slået til. Gem dine gendannelseskoder et sikkert sted; de vises ikke igen."
@@ -10191,9 +10234,23 @@ da:
       recovery_codes:
         regenerated: "Der er genereret nye gendannelseskoder. De tidligere koder virker ikke længere."
         invalid_code: "Indtast en gyldig kode fra godkendelsesappen for at generere nye gendannelseskoder."
+        invalid_password: "Indtast din nuværende adgangskode for at oprette nye gendannelseskoder."
       destroy:
         disabled: "Totrinsbekræftelse er slået fra."
+        app_disabled: "Godkendelsesappen er slået fra. Dine adgangsnøgler og sikkerhedsnøgler beskytter stadig din konto."
         invalid_credentials: "Indtast din nuværende adgangskode og en gyldig kode fra godkendelsesappen for at slå totrinsbekræftelse fra."
+    webauthn_credentials:
+      default_nickname: "Sikkerhedsnøgle"
+      create:
+        added: "Nøglen er tilføjet."
+        added_first: "Nøglen er tilføjet. Totrinsbekræftelse er nu slået til. Gem dine gendannelseskoder et sikkert sted; de vises ikke igen."
+        failed: "Nøglen kunne ikke tilføjes. Prøv igen."
+      update:
+        renamed: "Nøglen er omdøbt."
+        invalid_name: "Indtast et navn på højst 100 tegn."
+      destroy:
+        removed: "Nøglen er fjernet."
+        password_required: "Indtast din nuværende adgangskode for at fjerne din sidste anden faktor."
     challenges:
       create:
         recovery_code_used:
@@ -10207,6 +10264,13 @@ da:
         code: "Godkendelseskode"
         submit: "Bekræft"
         back: "Tilbage til login"
+        use_key: "Brug din adgangsnøgle eller sikkerhedsnøgle"
+        or_code: "eller indtast en kode"
+        recovery_only_intro: "Brug din adgangsnøgle eller sikkerhedsnøgle. Hvis du har mistet den, så indtast i stedet en af dine gendannelseskoder."
+        recovery_code: "Gendannelseskode"
+        keys_unsupported: "Nøgler kræver en sikker forbindelse (HTTPS) og en opdateret browser. Indtast i stedet en gendannelseskode."
+      verify_key:
+        failed: "Nøglen blev ikke godkendt. Prøv igen, eller indtast en kode."
       expired: "Dit login er udløbet. Log ind igen."
       sign_in_again: "Log ind igen."
 

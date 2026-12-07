@@ -2388,6 +2388,14 @@ fi:
           label: "Pikkukuva"
         alt:
           label: "Kuvateksti"
+      code:
+        code:
+          label: "Koodi"
+          hint: "Näytetään täsmälleen kirjoitetussa muodossa tasalevyisellä fontilla. Koodin yhdistämistunnisteet ja HTML näytetään tekstinä."
+        language:
+          label: "Kieli"
+          placeholder: "esim. ruby"
+          hint: "Valinnainen. Näytetään pienellä koodin yläpuolella."
       html:
         html:
           label: "HTML"
@@ -4372,6 +4380,9 @@ fi:
       failed: "Yhteys epäonnistui: %{error}"
 
   js:
+    webauthn:
+      cancelled: "Avainpyyntö peruttiin tai se aikakatkaistiin. Yritä uudelleen."
+      failed: "Selaimesi ei voinut käyttää avainta. Yritä uudelleen tai käytä toista tapaa."
     common:
       loading: "Ladataan..."
       saving: "Tallennetaan..."
@@ -6140,7 +6151,7 @@ fi:
       meta_description: "Näytä profiilitietosi"
       intro: "Muokkaa profiiliasi ja tietoturva-asetuksiasi täällä."
       two_factor_heading: "Kaksivaiheinen tunnistautuminen"
-      two_factor_intro: "Lisää kirjautumiseen toinen vaihe todennussovelluksella."
+      two_factor_intro: "Lisää kirjautumiseen toinen vaihe todennussovelluksella, pääsyavaimella tai suojausavaimella."
       enabled: "Käytössä"
       enabled_since: "%{date} alkaen."
       recovery_codes_remaining:
@@ -6213,6 +6224,7 @@ fi:
         email: "Sähköposti"
         first_name: "Etunimi"
         last_name: "Sukunimi"
+        signup_campaign: "Liittymiskampanja"
         tags: "Tunnisteet"
         created_at: "Luotu"
         group_activity_date: "-- Sähköpostitoiminta (päivämäärä) --"
@@ -6306,6 +6318,7 @@ fi:
       email: "Sähköposti"
       first_name: "Etunimi"
       last_name: "Sukunimi"
+      signup_campaign: "Liittymiskampanja"
       tags: "Tunnisteet"
       created_at: "Luotu"
       last_email_sent_at: "Viimeisin sähköposti lähetetty"
@@ -6814,6 +6827,10 @@ fi:
 
   sessions:
     welcome_back: "Tervetuloa takaisin!"
+    passkey:
+      failed: "Pääsyavainta ei hyväksytty. Yritä uudelleen tai kirjaudu sähköpostiosoitteella ja salasanalla."
+      inactive: "Tili ei ole aktiivinen tai se on lukittu"
+      unavailable: "Kirjautuminen pääsyavaimella ei ole käytettävissä tässä asennuksessa."
     confirm_logout:
       title: "Kirjaudutaanko ulos Broadcastista?"
       body: "Haluatko varmasti kirjautua ulos?"
@@ -8969,6 +8986,7 @@ fi:
         imageText: "Kuva + teksti"
         social: "Sosiaalisen median linkit"
         video: "Video"
+        code: "Koodi"
         html: "HTML"
         footer: "Alatunniste"
       layout_picker:
@@ -9427,6 +9445,7 @@ fi:
       reset: "Palauta"
       search_all_channels: "Hae kaikilta kanavilta"
       tagged_html: "Näytetään tilaajat tunnisteella %{tag}"
+      signup_campaign_html: "Näytetään liittymiskampanjan %{campaign} tilaajat"
       add: "Lisää"
       add_noun: "tilaaja"
       open_options: "Avaa valinnat"
@@ -9575,6 +9594,7 @@ fi:
       view_sequences: "Näytä sarjat"
       about: "Tietoja"
       source: "Lähde"
+      signup_campaign: "Liittymiskampanja"
       ip_address: "IP-osoite"
       subscribed_at: "Tilauspäivä"
       confirmation: "Vahvistuksen tila"
@@ -10185,6 +10205,29 @@ fi:
         key_details: "Tyyppi: aikaperusteinen. Numeroita: 6. Tili: %{email}."
         enter_code: "Syötä sovelluksen kuusinumeroinen koodi"
         enable: "Ota kaksivaiheinen tunnistautuminen käyttöön"
+        enabled_with_keys_intro: "Kirjautuminen vaatii salasanasi ja todennussovelluksesi koodin tai jonkin avaimistasi."
+        add_app_intro: "Avaimesi suojaavat tiliäsi. Voit lisätä myös todennussovelluksen: skannaa koodi sovelluksella, kuten 1Password, Google Authenticator tai Authy, ja syötä sitten sen näyttämä kuusinumeroinen koodi."
+        enable_app: "Lisää todennussovellus"
+        disable_app_title: "Poista todennussovellus käytöstä"
+        disable_app_intro: "Pääsyavaimesi ja suojausavaimesi säilyvät. Vahvista nykyisellä salasanallasi ja todennussovelluksen koodilla."
+        recovery_title: "Palautuskoodit"
+        regenerate_intro_password: "Uuden sarjan luominen mitätöi kaikki nykyiset koodit. Vahvista syöttämällä nykyinen salasanasi."
+        keys_title: "Pääsyavaimet ja suojausavaimet"
+        keys_intro: "Kirjaudu pääsyavaimella puhelimellasi tai tietokoneellasi tai fyysisellä avaimella, kuten YubiKeyllä. Avain toimii vain tässä osoitteessa."
+        keys_unsupported: "Avaimet vaativat suojatun yhteyden (HTTPS) ja ajantasaisen selaimen. Avaa Broadcast HTTPS-yhteydellä, jos haluat lisätä tai käyttää avainta."
+        no_keys: "Et ole vielä lisännyt avainta."
+        synced_passkey: "Synkronoitu pääsyavain"
+        device_bound_key: "Suojausavain (laitekohtainen)"
+        added_on: "Lisätty %{date}"
+        last_used: "Käytetty viimeksi %{date}"
+        never_used: "Ei vielä käytetty"
+        manage_key: "Nimeä uudelleen tai poista"
+        key_name: "Avaimen nimi"
+        key_name_placeholder: "Esimerkiksi: YubiKey tai MacBook"
+        rename_key: "Nimeä uudelleen"
+        remove_key: "Poista avain"
+        remove_last_factor_hint: "Tämä on viimeinen toinen tekijäsi. Jos poistat sen, tiliäsi suojaa vain salasanasi."
+        add_key: "Lisää pääsyavain tai suojausavain"
       create:
         already_enabled: "Kaksivaiheinen tunnistautuminen on jo käytössä."
         enabled: "Kaksivaiheinen tunnistautuminen on nyt käytössä. Tallenna palautuskoodisi turvalliseen paikkaan; niitä ei näytetä uudelleen."
@@ -10192,9 +10235,23 @@ fi:
       recovery_codes:
         regenerated: "Uudet palautuskoodit luotu. Aiemmat koodit eivät enää toimi."
         invalid_code: "Syötä kelvollinen todennussovelluksen koodi luodaksesi uudet palautuskoodit."
+        invalid_password: "Syötä nykyinen salasanasi, jos haluat luoda uudet palautuskoodit."
       destroy:
         disabled: "Kaksivaiheinen tunnistautuminen on poistettu käytöstä."
+        app_disabled: "Todennussovellus on poistettu käytöstä. Pääsyavaimesi ja suojausavaimesi suojaavat yhä tiliäsi."
         invalid_credentials: "Syötä nykyinen salasanasi ja kelvollinen todennussovelluksen koodi poistaaksesi kaksivaiheisen tunnistautumisen käytöstä."
+    webauthn_credentials:
+      default_nickname: "Suojausavain"
+      create:
+        added: "Avain lisätty."
+        added_first: "Avain lisätty. Kaksivaiheinen tunnistautuminen on nyt käytössä. Tallenna palautuskoodisi turvalliseen paikkaan; niitä ei näytetä uudelleen."
+        failed: "Avaimen lisääminen epäonnistui. Yritä uudelleen."
+      update:
+        renamed: "Avain nimetty uudelleen."
+        invalid_name: "Anna enintään 100 merkin pituinen nimi."
+      destroy:
+        removed: "Avain poistettu."
+        password_required: "Syötä nykyinen salasanasi, jos haluat poistaa viimeisen toisen tekijäsi."
     challenges:
       create:
         recovery_code_used:
@@ -10208,6 +10265,13 @@ fi:
         code: "Todennuskoodi"
         submit: "Vahvista"
         back: "Takaisin kirjautumiseen"
+        use_key: "Käytä pääsyavainta tai suojausavainta"
+        or_code: "tai syötä koodi"
+        recovery_only_intro: "Käytä pääsyavaintasi tai suojausavaintasi. Jos olet kadottanut sen, syötä sen sijaan jokin palautuskoodeistasi."
+        recovery_code: "Palautuskoodi"
+        keys_unsupported: "Avaimet vaativat suojatun yhteyden (HTTPS) ja ajantasaisen selaimen. Syötä sen sijaan palautuskoodi."
+      verify_key:
+        failed: "Avainta ei hyväksytty. Yritä uudelleen tai syötä koodi."
       expired: "Kirjautumisesi vanheni. Kirjaudu uudelleen."
       sign_in_again: "Kirjaudu uudelleen."
 

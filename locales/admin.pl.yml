@@ -2463,6 +2463,14 @@ pl:
           label: "Miniatura"
         alt:
           label: "Podpis"
+      code:
+        code:
+          label: "Kod"
+          hint: "Wyświetlany dokładnie tak, jak go wpiszesz, czcionką o stałej szerokości. Znaczniki scalania i HTML w kodzie są wyświetlane jako tekst."
+        language:
+          label: "Język"
+          placeholder: "np. ruby"
+          hint: "Opcjonalnie. Wyświetlany małą czcionką nad kodem."
       html:
         html:
           label: "HTML"
@@ -4529,6 +4537,9 @@ pl:
       failed: "Połączenie nie powiodło się: %{error}"
 
   js:
+    webauthn:
+      cancelled: "Żądanie klucza zostało anulowane lub wygasło. Spróbuj ponownie."
+      failed: "Przeglądarka nie mogła użyć klucza. Spróbuj ponownie lub wybierz inny sposób."
     common:
       loading: "Wczytywanie..."
       saving: "Zapisywanie..."
@@ -6373,7 +6384,7 @@ pl:
       meta_description: "Zobacz informacje o swoim profilu"
       intro: "Tutaj zmienisz swój profil i ustawienia bezpieczeństwa."
       two_factor_heading: "Uwierzytelnianie dwuskładnikowe"
-      two_factor_intro: "Dodaj drugi krok logowania z użyciem aplikacji uwierzytelniającej."
+      two_factor_intro: "Dodaj drugi krok logowania z użyciem aplikacji uwierzytelniającej, klucza dostępu lub klucza bezpieczeństwa."
       enabled: "Włączone"
       enabled_since: "od %{date}."
       recovery_codes_remaining:
@@ -6448,6 +6459,7 @@ pl:
         email: "E-mail"
         first_name: "Imię"
         last_name: "Nazwisko"
+        signup_campaign: "Kampania zapisu"
         tags: "Tagi"
         created_at: "Data utworzenia"
         group_activity_date: "-- Aktywność e-mailowa (data) --"
@@ -6541,6 +6553,7 @@ pl:
       email: "E-mail"
       first_name: "Imię"
       last_name: "Nazwisko"
+      signup_campaign: "Kampania zapisu"
       tags: "Tagi"
       created_at: "Utworzenie"
       last_email_sent_at: "Ostatni wysłany e-mail"
@@ -7065,6 +7078,10 @@ pl:
 
   sessions:
     welcome_back: "Witaj ponownie!"
+    passkey:
+      failed: "Ten klucz dostępu nie został zaakceptowany. Spróbuj ponownie albo zaloguj się adresem e-mail i hasłem."
+      inactive: "Konto jest nieaktywne lub zablokowane"
+      unavailable: "Logowanie kluczem dostępu nie jest dostępne w tej instalacji."
     confirm_logout:
       title: "Wylogować się z Broadcast?"
       body: "Czy na pewno chcesz się wylogować?"
@@ -9302,6 +9319,7 @@ pl:
         imageText: "Obraz + tekst"
         social: "Linki społecznościowe"
         video: "Wideo"
+        code: "Kod"
         html: "HTML"
         footer: "Stopka"
       layout_picker:
@@ -9792,6 +9810,7 @@ pl:
       reset: "Resetuj"
       search_all_channels: "Szukaj we wszystkich kanałach"
       tagged_html: "Wyświetlono subskrybentów z tagiem %{tag}"
+      signup_campaign_html: "Wyświetlono subskrybentów z kampanii zapisu %{campaign}"
       add: "Dodaj"
       add_noun: "subskrybenta"
       open_options: "Otwórz opcje"
@@ -9940,6 +9959,7 @@ pl:
       view_sequences: "Zobacz sekwencje"
       about: "Informacje"
       source: "Źródło"
+      signup_campaign: "Kampania zapisu"
       ip_address: "Adres IP"
       subscribed_at: "Data zapisu"
       confirmation: "Stan potwierdzenia"
@@ -10574,6 +10594,29 @@ pl:
         key_details: "Typ: oparty na czasie. Cyfry: 6. Konto: %{email}."
         enter_code: "Wpisz sześciocyfrowy kod z aplikacji"
         enable: "Włącz uwierzytelnianie dwuskładnikowe"
+        enabled_with_keys_intro: "Logowanie wymaga hasła oraz kodu z aplikacji uwierzytelniającej lub jednego z kluczy."
+        add_app_intro: "Twoje konto chronią klucze. Możesz też dodać aplikację uwierzytelniającą: zeskanuj kod aplikacją taką jak 1Password, Google Authenticator lub Authy, a następnie wpisz wyświetlony sześciocyfrowy kod."
+        enable_app: "Dodaj aplikację uwierzytelniającą"
+        disable_app_title: "Wyłącz aplikację uwierzytelniającą"
+        disable_app_intro: "Klucze dostępu i klucze bezpieczeństwa pozostaną. Potwierdź bieżącym hasłem i kodem z aplikacji uwierzytelniającej."
+        recovery_title: "Kody odzyskiwania"
+        regenerate_intro_password: "Wygenerowanie nowego zestawu unieważnia wszystkie dotychczasowe kody. Aby potwierdzić, wpisz bieżące hasło."
+        keys_title: "Klucze dostępu i klucze bezpieczeństwa"
+        keys_intro: "Loguj się kluczem dostępu na telefonie lub komputerze albo kluczem sprzętowym, takim jak YubiKey. Klucz działa tylko pod tym adresem."
+        keys_unsupported: "Klucze wymagają bezpiecznego połączenia (HTTPS) i aktualnej przeglądarki. Otwórz Broadcast przez HTTPS, aby dodać lub użyć klucza."
+        no_keys: "Nie dodano jeszcze żadnego klucza."
+        synced_passkey: "Synchronizowany klucz dostępu"
+        device_bound_key: "Klucz bezpieczeństwa (powiązany z urządzeniem)"
+        added_on: "Dodano %{date}"
+        last_used: "Ostatnio użyto %{date}"
+        never_used: "Jeszcze nie użyto"
+        manage_key: "Zmień nazwę lub usuń"
+        key_name: "Nazwa klucza"
+        key_name_placeholder: "Na przykład: YubiKey lub MacBook"
+        rename_key: "Zmień nazwę"
+        remove_key: "Usuń klucz"
+        remove_last_factor_hint: "To Twój ostatni drugi składnik. Po jego usunięciu konto będzie chronione tylko hasłem."
+        add_key: "Dodaj klucz dostępu lub klucz bezpieczeństwa"
       create:
         already_enabled: "Uwierzytelnianie dwuskładnikowe jest już włączone."
         enabled: "Uwierzytelnianie dwuskładnikowe jest teraz włączone. Zapisz kody odzyskiwania w bezpiecznym miejscu; nie zostaną wyświetlone ponownie."
@@ -10581,9 +10624,23 @@ pl:
       recovery_codes:
         regenerated: "Wygenerowano nowe kody odzyskiwania. Poprzednie kody już nie działają."
         invalid_code: "Wpisz prawidłowy kod z aplikacji uwierzytelniającej, aby wygenerować nowe kody odzyskiwania."
+        invalid_password: "Wpisz bieżące hasło, aby wygenerować nowe kody odzyskiwania."
       destroy:
         disabled: "Uwierzytelnianie dwuskładnikowe zostało wyłączone."
+        app_disabled: "Aplikacja uwierzytelniająca jest wyłączona. Klucze dostępu i klucze bezpieczeństwa nadal chronią Twoje konto."
         invalid_credentials: "Aby wyłączyć uwierzytelnianie dwuskładnikowe, podaj bieżące hasło i prawidłowy kod z aplikacji uwierzytelniającej."
+    webauthn_credentials:
+      default_nickname: "Klucz bezpieczeństwa"
+      create:
+        added: "Dodano klucz."
+        added_first: "Dodano klucz. Uwierzytelnianie dwuskładnikowe jest teraz włączone. Zapisz kody odzyskiwania w bezpiecznym miejscu; nie zostaną wyświetlone ponownie."
+        failed: "Nie udało się dodać klucza. Spróbuj ponownie."
+      update:
+        renamed: "Zmieniono nazwę klucza."
+        invalid_name: "Wpisz nazwę o długości do 100 znaków."
+      destroy:
+        removed: "Usunięto klucz."
+        password_required: "Wpisz bieżące hasło, aby usunąć ostatni drugi składnik."
     challenges:
       create:
         recovery_code_used:
@@ -10599,6 +10656,13 @@ pl:
         code: "Kod uwierzytelniający"
         submit: "Zweryfikuj"
         back: "Wróć do logowania"
+        use_key: "Użyj klucza dostępu lub klucza bezpieczeństwa"
+        or_code: "lub wpisz kod"
+        recovery_only_intro: "Użyj klucza dostępu lub klucza bezpieczeństwa. Jeśli go zgubiłeś, wpisz jeden z kodów odzyskiwania."
+        recovery_code: "Kod odzyskiwania"
+        keys_unsupported: "Klucze wymagają bezpiecznego połączenia (HTTPS) i aktualnej przeglądarki. Zamiast tego wpisz kod odzyskiwania."
+      verify_key:
+        failed: "Klucz nie został zaakceptowany. Spróbuj ponownie lub wpisz kod."
       expired: "Sesja logowania wygasła. Zaloguj się ponownie."
       sign_in_again: "Zaloguj się ponownie."
 

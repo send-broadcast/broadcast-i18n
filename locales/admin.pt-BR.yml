@@ -2387,6 +2387,14 @@ pt-BR:
           label: "Miniatura"
         alt:
           label: "Legenda"
+      code:
+        code:
+          label: "Código"
+          hint: "Exibido exatamente como digitado, em fonte monoespaçada. Tags de mesclagem e HTML no código são exibidos como texto."
+        language:
+          label: "Linguagem"
+          placeholder: "ex.: ruby"
+          hint: "Opcional. Exibida em tamanho pequeno acima do código."
       html:
         html:
           label: "HTML"
@@ -4371,6 +4379,9 @@ pt-BR:
       failed: "Falha na conexão: %{error}"
 
   js:
+    webauthn:
+      cancelled: "A solicitação da chave foi cancelada ou expirou. Tente novamente."
+      failed: "Seu navegador não conseguiu usar a chave. Tente novamente ou use outra forma."
     common:
       loading: "Carregando..."
       saving: "Salvando..."
@@ -6139,7 +6150,7 @@ pt-BR:
       meta_description: "Veja as informações do seu perfil"
       intro: "Altere aqui seu perfil e suas configurações de segurança."
       two_factor_heading: "Autenticação de dois fatores"
-      two_factor_intro: "Adicione uma segunda etapa ao login com um aplicativo autenticador."
+      two_factor_intro: "Adicione uma segunda etapa ao login com um aplicativo autenticador, uma chave de acesso ou uma chave de segurança."
       enabled: "Ativada"
       enabled_since: "desde %{date}."
       recovery_codes_remaining:
@@ -6212,6 +6223,7 @@ pt-BR:
         email: "E-mail"
         first_name: "Nome"
         last_name: "Sobrenome"
+        signup_campaign: "Campanha de inscrição"
         tags: "Tags"
         created_at: "Criado em"
         group_activity_date: "-- Atividade de e-mail (data) --"
@@ -6305,6 +6317,7 @@ pt-BR:
       email: "E-mail"
       first_name: "Nome"
       last_name: "Sobrenome"
+      signup_campaign: "Campanha de inscrição"
       tags: "Tags"
       created_at: "Criação"
       last_email_sent_at: "Último e-mail enviado"
@@ -6813,6 +6826,10 @@ pt-BR:
 
   sessions:
     welcome_back: "Que bom ver você de novo!"
+    passkey:
+      failed: "Essa chave de acesso não foi aceita. Tente novamente ou entre com seu e-mail e senha."
+      inactive: "A conta está inativa ou bloqueada"
+      unavailable: "O login com chave de acesso não está disponível nesta instalação."
     confirm_logout:
       title: "Sair do Broadcast?"
       body: "Tem certeza de que deseja sair?"
@@ -8968,6 +8985,7 @@ pt-BR:
         imageText: "Imagem + texto"
         social: "Links sociais"
         video: "Vídeo"
+        code: "Código"
         html: "HTML"
         footer: "Rodapé"
       layout_picker:
@@ -9426,6 +9444,7 @@ pt-BR:
       reset: "Redefinir"
       search_all_channels: "Buscar em todos os canais"
       tagged_html: "Mostrando assinantes com a tag %{tag}"
+      signup_campaign_html: "Mostrando assinantes da campanha de inscrição %{campaign}"
       add: "Adicionar"
       add_noun: "assinante"
       open_options: "Abrir opções"
@@ -9574,6 +9593,7 @@ pt-BR:
       view_sequences: "Ver sequências"
       about: "Sobre"
       source: "Origem"
+      signup_campaign: "Campanha de inscrição"
       ip_address: "Endereço IP"
       subscribed_at: "Data de inscrição"
       confirmation: "Status da confirmação"
@@ -10184,6 +10204,29 @@ pt-BR:
         key_details: "Tipo: baseado em tempo. Dígitos: 6. Conta: %{email}."
         enter_code: "Informe o código de seis dígitos do aplicativo"
         enable: "Ativar a autenticação de dois fatores"
+        enabled_with_keys_intro: "Para entrar, é preciso informar sua senha e um código do aplicativo autenticador ou uma das suas chaves."
+        add_app_intro: "Suas chaves protegem sua conta. Você também pode adicionar um aplicativo autenticador: escaneie o código com um aplicativo como 1Password, Google Authenticator ou Authy e informe o código de seis dígitos exibido."
+        enable_app: "Adicionar o aplicativo autenticador"
+        disable_app_title: "Desativar o aplicativo autenticador"
+        disable_app_intro: "Suas chaves de acesso e chaves de segurança continuam. Confirme com sua senha atual e um código do autenticador."
+        recovery_title: "Códigos de recuperação"
+        regenerate_intro_password: "Gerar um novo conjunto invalida todos os códigos existentes. Informe sua senha atual para confirmar."
+        keys_title: "Chaves de acesso e chaves de segurança"
+        keys_intro: "Entre com uma chave de acesso no celular ou no computador, ou com uma chave física como uma YubiKey. Uma chave só funciona neste endereço."
+        keys_unsupported: "As chaves precisam de uma conexão segura (HTTPS) e de um navegador atualizado. Abra o Broadcast por HTTPS para adicionar ou usar uma chave."
+        no_keys: "Você ainda não adicionou nenhuma chave."
+        synced_passkey: "Chave de acesso sincronizada"
+        device_bound_key: "Chave de segurança (vinculada ao dispositivo)"
+        added_on: "Adicionada em %{date}"
+        last_used: "Último uso em %{date}"
+        never_used: "Ainda não usada"
+        manage_key: "Renomear ou remover"
+        key_name: "Nome da chave"
+        key_name_placeholder: "Por exemplo: YubiKey ou MacBook"
+        rename_key: "Renomear"
+        remove_key: "Remover chave"
+        remove_last_factor_hint: "Este é o seu último segundo fator. Se você removê-lo, sua conta ficará protegida apenas pela senha."
+        add_key: "Adicionar uma chave de acesso ou de segurança"
       create:
         already_enabled: "A autenticação de dois fatores já está ativada."
         enabled: "A autenticação de dois fatores agora está ativada. Guarde seus códigos de recuperação em um lugar seguro; eles não serão exibidos novamente."
@@ -10191,9 +10234,23 @@ pt-BR:
       recovery_codes:
         regenerated: "Novos códigos de recuperação gerados. Os códigos anteriores não funcionam mais."
         invalid_code: "Informe um código válido do autenticador para gerar novos códigos de recuperação."
+        invalid_password: "Informe sua senha atual para gerar novos códigos de recuperação."
       destroy:
         disabled: "A autenticação de dois fatores foi desativada."
+        app_disabled: "O aplicativo autenticador foi desativado. Suas chaves de acesso e de segurança continuam protegendo sua conta."
         invalid_credentials: "Informe sua senha atual e um código válido do autenticador para desativar a autenticação de dois fatores."
+    webauthn_credentials:
+      default_nickname: "Chave de segurança"
+      create:
+        added: "Chave adicionada."
+        added_first: "Chave adicionada. A autenticação de dois fatores agora está ativada. Guarde seus códigos de recuperação em um lugar seguro; eles não serão exibidos novamente."
+        failed: "Não foi possível adicionar a chave. Tente novamente."
+      update:
+        renamed: "Chave renomeada."
+        invalid_name: "Informe um nome com até 100 caracteres."
+      destroy:
+        removed: "Chave removida."
+        password_required: "Informe sua senha atual para remover seu último segundo fator."
     challenges:
       create:
         recovery_code_used:
@@ -10207,6 +10264,13 @@ pt-BR:
         code: "Código de autenticação"
         submit: "Verificar"
         back: "Voltar ao login"
+        use_key: "Usar sua chave de acesso ou de segurança"
+        or_code: "ou informe um código"
+        recovery_only_intro: "Use sua chave de acesso ou de segurança. Se você a perdeu, informe um dos seus códigos de recuperação."
+        recovery_code: "Código de recuperação"
+        keys_unsupported: "As chaves precisam de uma conexão segura (HTTPS) e de um navegador atualizado. Informe um código de recuperação."
+      verify_key:
+        failed: "A chave não foi aceita. Tente novamente ou informe um código."
       expired: "Seu login expirou. Entre novamente."
       sign_in_again: "Entre novamente."
 
