@@ -10228,6 +10228,7 @@ es:
         remove_key: "Quitar llave"
         remove_last_factor_hint: "Es tu último segundo factor. Si lo quitas, tu cuenta quedará protegida solo por tu contraseña."
         add_key: "Añadir una llave de acceso o de seguridad"
+        add_key_password_hint: "Una llave de acceso inicia sesión sin tu contraseña, así que para añadir una necesitas tu contraseña actual."
       create:
         already_enabled: "La autenticación en dos pasos ya está activada."
         enabled: "La autenticación en dos pasos ya está activada. Guarda tus códigos de recuperación en un lugar seguro; no se volverán a mostrar."
@@ -10242,8 +10243,11 @@ es:
         invalid_credentials: "Escribe tu contraseña actual y un código de autenticación válido para desactivar la autenticación en dos pasos."
     webauthn_credentials:
       default_nickname: "Llave de seguridad"
+      options:
+        password_required: "Escribe tu contraseña actual para añadir una llave de acceso o de seguridad."
       create:
         added: "Llave añadida."
+        password_required: "Escribe tu contraseña actual para añadir una llave de acceso o de seguridad."
         added_first: "Llave añadida. La autenticación en dos pasos ya está activada. Guarda tus códigos de recuperación en un lugar seguro; no se volverán a mostrar."
         failed: "No se pudo añadir la llave. Inténtalo de nuevo."
       update:

@@ -10229,6 +10229,7 @@ de:
         remove_key: "Schlüssel entfernen"
         remove_last_factor_hint: "Dies ist Ihr letzter zweiter Faktor. Wenn Sie ihn entfernen, ist Ihr Konto nur noch durch Ihr Passwort geschützt."
         add_key: "Passkey oder Sicherheitsschlüssel hinzufügen"
+        add_key_password_hint: "Ein Passkey meldet Sie ohne Ihr Passwort an. Zum Hinzufügen brauchen Sie daher Ihr aktuelles Passwort."
       create:
         already_enabled: "Die Zwei-Faktor-Authentifizierung ist bereits aktiviert."
         enabled: "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Bewahren Sie Ihre Wiederherstellungscodes sicher auf; sie werden nicht erneut angezeigt."
@@ -10243,8 +10244,11 @@ de:
         invalid_credentials: "Geben Sie Ihr aktuelles Passwort und einen gültigen Authenticator-Code ein, um die Zwei-Faktor-Authentifizierung zu deaktivieren."
     webauthn_credentials:
       default_nickname: "Sicherheitsschlüssel"
+      options:
+        password_required: "Geben Sie Ihr aktuelles Passwort ein, um einen Passkey oder Sicherheitsschlüssel hinzuzufügen."
       create:
         added: "Schlüssel hinzugefügt."
+        password_required: "Geben Sie Ihr aktuelles Passwort ein, um einen Passkey oder Sicherheitsschlüssel hinzuzufügen."
         added_first: "Schlüssel hinzugefügt. Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Bewahren Sie Ihre Wiederherstellungscodes sicher auf; sie werden nicht erneut angezeigt."
         failed: "Der Schlüssel konnte nicht hinzugefügt werden. Versuchen Sie es erneut."
       update:

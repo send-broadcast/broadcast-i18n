@@ -10227,6 +10227,7 @@ nb:
         remove_key: "Fjern nøkkel"
         remove_last_factor_hint: "Dette er den siste andre faktoren din. Hvis du fjerner den, er kontoen bare beskyttet av passordet ditt."
         add_key: "Legg til en passnøkkel eller sikkerhetsnøkkel"
+        add_key_password_hint: "En passnøkkel logger deg inn uten passordet ditt, så du må skrive inn det nåværende passordet for å legge til en."
       create:
         already_enabled: "Tofaktorautentisering er allerede aktivert."
         enabled: "Tofaktorautentisering er nå aktivert. Lagre gjenopprettingskodene et trygt sted; de vises ikke igjen."
@@ -10241,8 +10242,11 @@ nb:
         invalid_credentials: "Skriv inn det nåværende passordet ditt og en gyldig kode fra autentiseringsappen for å deaktivere tofaktorautentisering."
     webauthn_credentials:
       default_nickname: "Sikkerhetsnøkkel"
+      options:
+        password_required: "Skriv inn det nåværende passordet ditt for å legge til en passnøkkel eller sikkerhetsnøkkel."
       create:
         added: "Nøkkelen er lagt til."
+        password_required: "Skriv inn det nåværende passordet ditt for å legge til en passnøkkel eller sikkerhetsnøkkel."
         added_first: "Nøkkelen er lagt til. Tofaktorautentisering er nå aktivert. Lagre gjenopprettingskodene et trygt sted; de vises ikke igjen."
         failed: "Nøkkelen kunne ikke legges til. Prøv igjen."
       update:

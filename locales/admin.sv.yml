@@ -10227,6 +10227,7 @@ sv:
         remove_key: "Ta bort nyckel"
         remove_last_factor_hint: "Det här är din sista andra faktor. Om du tar bort den skyddas ditt konto bara av ditt lösenord."
         add_key: "Lägg till en lösennyckel eller säkerhetsnyckel"
+        add_key_password_hint: "En lösennyckel loggar in dig utan ditt lösenord, så du behöver ditt nuvarande lösenord för att lägga till en."
       create:
         already_enabled: "Tvåstegsverifiering är redan aktiverad."
         enabled: "Tvåstegsverifiering är nu aktiverad. Spara dina återställningskoder på ett säkert ställe; de visas inte igen."
@@ -10241,8 +10242,11 @@ sv:
         invalid_credentials: "Ange ditt nuvarande lösenord och en giltig kod från autentiseringsappen för att inaktivera tvåstegsverifiering."
     webauthn_credentials:
       default_nickname: "Säkerhetsnyckel"
+      options:
+        password_required: "Ange ditt nuvarande lösenord för att lägga till en lösennyckel eller säkerhetsnyckel."
       create:
         added: "Nyckeln har lagts till."
+        password_required: "Ange ditt nuvarande lösenord för att lägga till en lösennyckel eller säkerhetsnyckel."
         added_first: "Nyckeln har lagts till. Tvåstegsverifiering är nu aktiverad. Spara dina återställningskoder på ett säkert ställe; de visas inte igen."
         failed: "Nyckeln kunde inte läggas till. Försök igen."
       update:

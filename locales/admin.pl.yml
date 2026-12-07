@@ -10617,6 +10617,7 @@ pl:
         remove_key: "Usuń klucz"
         remove_last_factor_hint: "To Twój ostatni drugi składnik. Po jego usunięciu konto będzie chronione tylko hasłem."
         add_key: "Dodaj klucz dostępu lub klucz bezpieczeństwa"
+        add_key_password_hint: "Klucz dostępu loguje bez hasła, więc dodanie go wymaga bieżącego hasła."
       create:
         already_enabled: "Uwierzytelnianie dwuskładnikowe jest już włączone."
         enabled: "Uwierzytelnianie dwuskładnikowe jest teraz włączone. Zapisz kody odzyskiwania w bezpiecznym miejscu; nie zostaną wyświetlone ponownie."
@@ -10631,8 +10632,11 @@ pl:
         invalid_credentials: "Aby wyłączyć uwierzytelnianie dwuskładnikowe, podaj bieżące hasło i prawidłowy kod z aplikacji uwierzytelniającej."
     webauthn_credentials:
       default_nickname: "Klucz bezpieczeństwa"
+      options:
+        password_required: "Wpisz bieżące hasło, aby dodać klucz dostępu lub klucz bezpieczeństwa."
       create:
         added: "Dodano klucz."
+        password_required: "Wpisz bieżące hasło, aby dodać klucz dostępu lub klucz bezpieczeństwa."
         added_first: "Dodano klucz. Uwierzytelnianie dwuskładnikowe jest teraz włączone. Zapisz kody odzyskiwania w bezpiecznym miejscu; nie zostaną wyświetlone ponownie."
         failed: "Nie udało się dodać klucza. Spróbuj ponownie."
       update:

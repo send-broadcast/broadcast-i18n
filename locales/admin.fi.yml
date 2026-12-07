@@ -10228,6 +10228,7 @@ fi:
         remove_key: "Poista avain"
         remove_last_factor_hint: "Tämä on viimeinen toinen tekijäsi. Jos poistat sen, tiliäsi suojaa vain salasanasi."
         add_key: "Lisää pääsyavain tai suojausavain"
+        add_key_password_hint: "Pääsyavaimella kirjaudut sisään ilman salasanaa, joten sen lisääminen vaatii nykyisen salasanasi."
       create:
         already_enabled: "Kaksivaiheinen tunnistautuminen on jo käytössä."
         enabled: "Kaksivaiheinen tunnistautuminen on nyt käytössä. Tallenna palautuskoodisi turvalliseen paikkaan; niitä ei näytetä uudelleen."
@@ -10242,8 +10243,11 @@ fi:
         invalid_credentials: "Syötä nykyinen salasanasi ja kelvollinen todennussovelluksen koodi poistaaksesi kaksivaiheisen tunnistautumisen käytöstä."
     webauthn_credentials:
       default_nickname: "Suojausavain"
+      options:
+        password_required: "Syötä nykyinen salasanasi, jos haluat lisätä pääsyavaimen tai suojausavaimen."
       create:
         added: "Avain lisätty."
+        password_required: "Syötä nykyinen salasanasi, jos haluat lisätä pääsyavaimen tai suojausavaimen."
         added_first: "Avain lisätty. Kaksivaiheinen tunnistautuminen on nyt käytössä. Tallenna palautuskoodisi turvalliseen paikkaan; niitä ei näytetä uudelleen."
         failed: "Avaimen lisääminen epäonnistui. Yritä uudelleen."
       update:

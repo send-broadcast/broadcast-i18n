@@ -10225,6 +10225,7 @@ it:
         remove_key: "Rimuovi chiave"
         remove_last_factor_hint: "Questo è il tuo ultimo secondo fattore. Se lo rimuovi, il tuo account sarà protetto solo dalla password."
         add_key: "Aggiungi una passkey o una chiave di sicurezza"
+        add_key_password_hint: "Una passkey ti fa accedere senza password, quindi per aggiungerne una serve la password attuale."
       create:
         already_enabled: "L'autenticazione a due fattori è già attiva."
         enabled: "L'autenticazione a due fattori è attiva. Conserva i codici di recupero in un posto sicuro: non verranno mostrati di nuovo."
@@ -10239,8 +10240,11 @@ it:
         invalid_credentials: "Inserisci la password attuale e un codice valido dell'app di autenticazione per disattivare l'autenticazione a due fattori."
     webauthn_credentials:
       default_nickname: "Chiave di sicurezza"
+      options:
+        password_required: "Inserisci la password attuale per aggiungere una passkey o una chiave di sicurezza."
       create:
         added: "Chiave aggiunta."
+        password_required: "Inserisci la password attuale per aggiungere una passkey o una chiave di sicurezza."
         added_first: "Chiave aggiunta. L'autenticazione a due fattori è attiva. Conserva i codici di recupero in un posto sicuro: non verranno mostrati di nuovo."
         failed: "Impossibile aggiungere la chiave. Riprova."
       update:

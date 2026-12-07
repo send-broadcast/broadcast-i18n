@@ -10227,6 +10227,7 @@ da:
         remove_key: "Fjern nøgle"
         remove_last_factor_hint: "Dette er din sidste anden faktor. Hvis du fjerner den, er din konto kun beskyttet af din adgangskode."
         add_key: "Tilføj en adgangsnøgle eller sikkerhedsnøgle"
+        add_key_password_hint: "En adgangsnøgle logger dig ind uden din adgangskode, så du skal indtaste din nuværende adgangskode for at tilføje en."
       create:
         already_enabled: "Totrinsbekræftelse er allerede slået til."
         enabled: "Totrinsbekræftelse er nu slået til. Gem dine gendannelseskoder et sikkert sted; de vises ikke igen."
@@ -10241,8 +10242,11 @@ da:
         invalid_credentials: "Indtast din nuværende adgangskode og en gyldig kode fra godkendelsesappen for at slå totrinsbekræftelse fra."
     webauthn_credentials:
       default_nickname: "Sikkerhedsnøgle"
+      options:
+        password_required: "Indtast din nuværende adgangskode for at tilføje en adgangsnøgle eller sikkerhedsnøgle."
       create:
         added: "Nøglen er tilføjet."
+        password_required: "Indtast din nuværende adgangskode for at tilføje en adgangsnøgle eller sikkerhedsnøgle."
         added_first: "Nøglen er tilføjet. Totrinsbekræftelse er nu slået til. Gem dine gendannelseskoder et sikkert sted; de vises ikke igen."
         failed: "Nøglen kunne ikke tilføjes. Prøv igen."
       update:

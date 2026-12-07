@@ -10229,6 +10229,7 @@ nl:
         remove_key: "Sleutel verwijderen"
         remove_last_factor_hint: "Dit is je laatste tweede factor. Als je deze verwijdert, wordt je account alleen nog door je wachtwoord beschermd."
         add_key: "Toegangssleutel of beveiligingssleutel toevoegen"
+        add_key_password_hint: "Met een toegangssleutel log je in zonder wachtwoord, dus voor het toevoegen is je huidige wachtwoord nodig."
       create:
         already_enabled: "Tweestapsverificatie is al ingeschakeld."
         enabled: "Tweestapsverificatie is nu ingeschakeld. Bewaar je herstelcodes op een veilige plek; ze worden niet opnieuw getoond."
@@ -10243,8 +10244,11 @@ nl:
         invalid_credentials: "Voer je huidige wachtwoord en een geldige code uit je authenticator in om tweestapsverificatie uit te schakelen."
     webauthn_credentials:
       default_nickname: "Beveiligingssleutel"
+      options:
+        password_required: "Voer je huidige wachtwoord in om een toegangssleutel of beveiligingssleutel toe te voegen."
       create:
         added: "Sleutel toegevoegd."
+        password_required: "Voer je huidige wachtwoord in om een toegangssleutel of beveiligingssleutel toe te voegen."
         added_first: "Sleutel toegevoegd. Tweestapsverificatie is nu ingeschakeld. Bewaar je herstelcodes op een veilige plek; ze worden niet opnieuw getoond."
         failed: "De sleutel kon niet worden toegevoegd. Probeer het opnieuw."
       update:

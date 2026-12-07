@@ -10213,6 +10213,7 @@ en:
         remove_key: "Remove key"
         remove_last_factor_hint: "This is your last second factor. Removing it leaves your account protected by your password only."
         add_key: "Add a passkey or security key"
+        add_key_password_hint: "A passkey signs you in without your password, so adding one needs your current password."
       create:
         already_enabled: "Two-factor authentication is already enabled."
         enabled: "Two-factor authentication is now enabled. Save your recovery codes somewhere safe; they will not be shown again."
@@ -10227,8 +10228,11 @@ en:
         invalid_credentials: "Enter your current password and a valid authenticator code to disable two-factor authentication."
     webauthn_credentials:
       default_nickname: "Security key"
+      options:
+        password_required: "Enter your current password to add a passkey or security key."
       create:
         added: "Key added."
+        password_required: "Enter your current password to add a passkey or security key."
         added_first: "Key added. Two-factor authentication is now on. Save your recovery codes somewhere safe; they will not be shown again."
         failed: "The key could not be added. Try again."
       update:

@@ -10227,6 +10227,7 @@ pt-BR:
         remove_key: "Remover chave"
         remove_last_factor_hint: "Este é o seu último segundo fator. Se você removê-lo, sua conta ficará protegida apenas pela senha."
         add_key: "Adicionar uma chave de acesso ou de segurança"
+        add_key_password_hint: "Uma chave de acesso faz login sem a sua senha, então adicionar uma exige a sua senha atual."
       create:
         already_enabled: "A autenticação de dois fatores já está ativada."
         enabled: "A autenticação de dois fatores agora está ativada. Guarde seus códigos de recuperação em um lugar seguro; eles não serão exibidos novamente."
@@ -10241,8 +10242,11 @@ pt-BR:
         invalid_credentials: "Informe sua senha atual e um código válido do autenticador para desativar a autenticação de dois fatores."
     webauthn_credentials:
       default_nickname: "Chave de segurança"
+      options:
+        password_required: "Informe sua senha atual para adicionar uma chave de acesso ou de segurança."
       create:
         added: "Chave adicionada."
+        password_required: "Informe sua senha atual para adicionar uma chave de acesso ou de segurança."
         added_first: "Chave adicionada. A autenticação de dois fatores agora está ativada. Guarde seus códigos de recuperação em um lugar seguro; eles não serão exibidos novamente."
         failed: "Não foi possível adicionar a chave. Tente novamente."
       update:

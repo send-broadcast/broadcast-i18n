@@ -10228,6 +10228,7 @@ fr:
         remove_key: "Supprimer la clé"
         remove_last_factor_hint: "C'est votre dernier second facteur. Si vous le supprimez, votre compte ne sera protégé que par votre mot de passe."
         add_key: "Ajouter une clé d'accès ou une clé de sécurité"
+        add_key_password_hint: "Une clé d'accès vous connecte sans votre mot de passe : pour en ajouter une, saisissez votre mot de passe actuel."
       create:
         already_enabled: "L'authentification à deux facteurs est déjà activée."
         enabled: "L'authentification à deux facteurs est désormais activée. Conservez vos codes de récupération en lieu sûr ; ils ne seront plus affichés."
@@ -10242,8 +10243,11 @@ fr:
         invalid_credentials: "Saisissez votre mot de passe actuel et un code d'authentification valide pour désactiver l'authentification à deux facteurs."
     webauthn_credentials:
       default_nickname: "Clé de sécurité"
+      options:
+        password_required: "Saisissez votre mot de passe actuel pour ajouter une clé d'accès ou une clé de sécurité."
       create:
         added: "Clé ajoutée."
+        password_required: "Saisissez votre mot de passe actuel pour ajouter une clé d'accès ou une clé de sécurité."
         added_first: "Clé ajoutée. L'authentification à deux facteurs est désormais activée. Conservez vos codes de récupération en lieu sûr ; ils ne seront plus affichés."
         failed: "La clé n'a pas pu être ajoutée. Réessayez."
       update:
