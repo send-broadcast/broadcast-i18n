@@ -1562,6 +1562,9 @@ sv:
         auto_check_help: "Söker varje timme och visar ett meddelande när en nyare version finns. Om du stänger av detta döljs meddelandet; inget uppgraderas automatiskt i något av fallen."
         plugin_telemetry: "Dela antal plugininstallationer och pluginfel med pluginkatalogen"
         plugin_telemetry_help: "Skickar pluginens id och versioner, Broadcast-versionen och antal fel per hook och felkod. Aldrig feltext eller prenumerantdata."
+        send_incidents: "Dela anonyma rapporter om utskicksproblem"
+        send_incidents_help: "Av som standard. När det är på skickar Broadcast en liten anonym händelse till sendbroadcast.net när ett utskick misslyckas, väntar på en gräns eller startas om automatiskt. Händelsen innehåller bara siffror och koder: Broadcast-versionen, händelsekoden, gränser, antal och typ av leverantör. Ingen licensnyckel, inga adresser, ämnesrader eller domäner, och IP-adressen sparas inte."
+        send_incidents_link: "Vad som skickas"
         title: "Sök efter uppdateringar"
       developer_builds:
         title: "Utvecklarversioner"
@@ -1616,6 +1619,8 @@ sv:
         auto_check_off: "Automatisk sökning efter uppdateringar är avstängd."
         plugin_telemetry_on: "Antal plugininstallationer och pluginfel delas med pluginkatalogen."
         plugin_telemetry_off: "Antal plugininstallationer och pluginfel delas inte."
+        send_incidents_on: "Anonyma rapporter om utskicksproblem delas med sendbroadcast.net."
+        send_incidents_off: "Anonyma rapporter om utskicksproblem delas inte."
       confirm:
         installed_notes: "Nuvarande installerad version"
         upgrade:
@@ -2684,6 +2689,25 @@ sv:
       submit: "Uppdatera segment"
     create:
       updated: "Målgruppen har uppdaterats"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Diagnosrapport för utskicket"
+      intro: "Rapporten hjälper supporten att ta reda på varför ett utskick väntar eller har stoppat. Nedan visas exakt det dokument som skickas till sendbroadcast.net när du klickar på Skicka."
+      included: "Den innehåller kampanjens status, tider och antal, typ av leverantör, gränser och antal för dess e-postservrar, utskicksloggen, Broadcast-versionen och antal jobb. Den innehåller aldrig ämnesrader, innehåll, namn, e-postadresser, domäner, servernamn, värdnamn, lösenord, nycklar eller text från felmeddelanden. Installationens licensnyckel skickas med, så att supporten vet vem du är."
+      last_report: "Senaste rapport: %{id}, skickad %{time}."
+      no_license: "Den här installationen har ingen licensnyckel, så rapporten kan inte skickas."
+      no_license_link: "Så lägger du till licensnyckeln"
+      description_label: "Vad hände? (valfritt)"
+      description_hint: "Skriv inte lösenord eller nycklar. E-postadresser och nycklar tas bort innan texten skickas."
+      send: "Skicka"
+      sending: "Skickar..."
+    result:
+      sent: "Rapport %{id} skickad. Ange detta ID när du skriver till supporten."
+      copy_id: "Kopiera ID"
+      license_body: "Rapporten skickades inte eftersom licensnyckeln i den här installationen inte kändes igen."
+      no_license: "Rapporten skickades inte: den här installationen har ingen licensnyckel."
+      expired: "Rapporten är äldre än en timme och skickades inte. Öppna dialogrutan igen för att skapa en ny."
+      failed: "Rapporten kunde inte skickas. Försök igen senare."
 
   broadcasts:
     audience_extras:
@@ -3037,12 +3061,12 @@ sv:
       scheduled_for: "Schemalagd till %{time}"
       failed: "Kampanjen kunde inte skickas"
       stalled: "Utskicket verkar ha fastnat"
-      stalled_hint: "Inga mejl har skickats på över 5 minuter. Försök att pausa och återuppta kampanjen."
+      stalled_hint: "Utskicksjobbet har inte visat några livstecken på över 10 minuter, och ingen väntan är schemalagd. Pausa och återuppta kampanjen, eller avbryt den."
       waiting_for_room: "Väntar på ledig kapacitet på e-postservern"
-      waiting_for_room_hint: "Serverns timgräns för kampanjer är förbrukad. Utskicket fortsätter av sig självt (runt %{time}). Om du vill skicka tidigare kan du höja gränsen eller återställa hastighetsgränsen på serversidan."
       retrying: "Utskicket stannade en stund"
       retrying_hint: "E-postservern tog inte emot det senaste mejlet: %{reason}. Broadcast försöker igen av sig självt %{time} (försök %{attempt} av %{max})."
       paused_in_flight: "Mejl som redan var på väg när du pausade kan fortfarande komma fram. Antalet mottagare slutar öka om en liten stund."
+      diagnostic_report: "Skicka diagnosrapport"
       delivery_analytics: "Leveransstatistik"
       recent_activity: "Senaste aktivitet"
       link_performance: "Länkresultat"
@@ -3055,8 +3079,45 @@ sv:
       sent: "Skickad"
       meta_title: "#%{id} [%{status}]"
       meta_description: "Visa kampanj #%{id}"
+    send_state:
+      sending_html: "Skickar: %{sent} av %{total} skickade."
+      sending_no_total_html: "Skickar: %{sent} skickade hittills."
+      progress_html: "%{sent} av %{total} skickade."
+      progress_no_total_html: "%{sent} skickade hittills."
+      waiting_for_room: "Väntar på ledigt utrymme inom timgränsen (%{cap} per timme för kampanjer). Fortsätter %{time}. Inget går förlorat. Om du vill skicka tidigare kan du höja gränsen eller återställa hastighetsgränsen på serversidan."
+      waiting_for_room_no_time: "Väntar på ledigt utrymme inom timgränsen (%{cap} per timme för kampanjer). Utskicket fortsätter av sig självt. Inget går förlorat. Om du vill skicka tidigare kan du höja gränsen eller återställa hastighetsgränsen på serversidan."
+      waiting_for_room_no_cap: "Väntar på ledigt utrymme inom timgränsen. Fortsätter %{time}. Inget går förlorat. Om du vill skicka tidigare kan du höja gränsen eller återställa hastighetsgränsen på serversidan."
+      waiting_for_room_no_cap_no_time: "Väntar på ledigt utrymme inom timgränsen. Utskicket fortsätter av sig självt. Inget går förlorat. Om du vill skicka tidigare kan du höja gränsen eller återställa hastighetsgränsen på serversidan."
+      automated_mail_title: "Servern delas med automatiska mejl"
+      automated_mail: "Automatiska mejl använder också den här servern. Kampanjen får sin del och fortsätter %{time}."
+      daily_quota_title: "Den dagliga kvoten är förbrukad"
+      daily_quota: "Leverantörens dagliga kvot är förbrukad (%{used} av %{quota} på 24 timmar). Fortsätter %{time}."
+      daily_quota_no_numbers: "Leverantörens dagliga kvot är förbrukad. Fortsätter %{time}."
+      restarted:
+        one: "Broadcast startade om det här utskicket automatiskt (1 gång)."
+        other: "Broadcast startade om det här utskicket automatiskt (%{count} gånger)."
+      admins_emailed: "Kanalens administratörer har fått ett mejl om felet."
+      help_link: "Så fungerar utskicksgränser"
+    channel_cannot_send:
+      not_ready: "Den här kanalen kan inte skicka än: avsändaruppgifterna eller e-postservern är inte konfigurerade. Kampanjer i den här kanalen kan inte skickas eller återupptas förrän konfigurationen är klar."
+      setup_link: "Öppna checklistan"
+      deactivated: "Den här kanalen är inaktiverad, så den skickar inga mejl. Kampanjer i den här kanalen kan inte skickas eller återupptas förrän den har återaktiverats."
+      channel_list_link: "Återaktivera den i kanallistan"
+    send_estimate:
+      hours: "%{recipients} mottagare med %{per_hour} mejl per timme: cirka %{duration}."
+      hours_after_wait: "%{recipients} mottagare med %{per_hour} mejl per timme: cirka %{duration} när timgränsen har utrymme. Utrymmet för den här timmen är förbrukat eller nästan förbrukat, så utskicket börjar med en väntan."
+      hours_count:
+        one: "%{formatted} timme"
+        other: "%{formatted} timmar"
+      minutes:
+        one: "%{formatted} minut"
+        other: "%{formatted} minuter"
+      shared_with_automated: "Automatiska mejl använder också den här timgränsen. När båda skickar får kampanjen minst hälften av den."
+      daily_quota: "Leverantörens dagliga kvot tillåter cirka %{emails} mejl till under de kommande 24 timmarna; resten skickas efter det."
+      change_limit: "Ändra gränsen"
     show_actions:
       send_now: "Skicka nu"
+      diagnostic_report: "Skicka diagnosrapport"
       more_actions: "Fler åtgärder"
       send_test: "Skicka testmejl"
       duplicate: "Duplicera"
@@ -7106,6 +7167,34 @@ sv:
           test_inbox: "Testinkorg"
           test_inbox_description: "Mejl som skickas via denna server fångas upp här och levereras aldrig till någon. Uppfångade mejl sparas i 7 dagar."
           view_test_inbox: "Visa testinkorg"
+        daily_quota:
+          heading: "Daglig sändkvot"
+          aws_quota:
+            one: "AWS tillåter 1 mejl per 24 timmar."
+            other: "AWS tillåter %{quota} mejl per 24 timmar."
+          aws_unlimited: "AWS har ingen 24-timmarskvot för det här kontot."
+          aws_sent:
+            one: "1 har skickats de senaste 24 timmarna."
+            other: "%{sent} har skickats de senaste 24 timmarna."
+          aws_rate: "Sändhastigheten är %{rate} mejl per sekund."
+          aws_read_at: "Läst från AWS för %{time} sedan. Broadcast läser den igen var 15:e minut."
+          aws_read_unused: "Broadcast använder inte den senaste läsningen från AWS (för %{time} sedan): den kunde inte läsas igen under den senaste timmen, eller servern som läste den är inte aktiv. Broadcast använder den dagliga kvot du har angett i serverformuläret, om det finns en."
+          unreadable: "Broadcast kunde inte läsa kvoten från AWS (%{error}). Nyckeln kanske saknar behörigheten ses:GetAccount. Broadcast använder den dagliga kvot du har angett i serverformuläret."
+          in_force_aws:
+            one: "Gällande kvot: 1 mejl per 24 timmar, från AWS."
+            other: "Gällande kvot: %{quota} mejl per 24 timmar, från AWS."
+          in_force_manual:
+            one: "Gällande kvot: 1 mejl per 24 timmar, enligt serverformuläret."
+            other: "Gällande kvot: %{quota} mejl per 24 timmar, enligt serverformuläret."
+          day_count:
+            one: "Skickade de senaste 24 timmarna via det här AWS-kontot: 1."
+            other: "Skickade de senaste 24 timmarna via det här AWS-kontot: %{sent}."
+          bands: "Kampanjer och sekvenser stoppar vid 95 % av kvoten, så att de sista 5 % är lediga för transaktionsmejl. Utskicket fortsätter av sig självt när äldre mejl hamnar utanför 24-timmarsfönstret."
+          no_quota: "Broadcast känner inte till kontots dagliga kvot och begränsar därför inte dagen. Ange den dagliga kvoten i serverformuläret, eller använd en API-nyckel som får läsa den."
+          shared_with: "Delar sin dagliga kvot med: %{servers}."
+          suggestion:
+            one: "Föreslagen timgräns: 1 mejl per timme (sändhastigheten gånger 3 600, högst den dagliga kvoten). Den dagliga kvoten tillämpas separat."
+            other: "Föreslagen timgräns: %{rate} mejl per timme (sändhastigheten gånger 3 600, högst den dagliga kvoten). Den dagliga kvoten tillämpas separat."
         connection:
           heading: "Anslutning"
           access_key_id: "Access Key ID"
@@ -7379,6 +7468,17 @@ sv:
         connection_test_failed_html: "<strong>Anslutningstestet misslyckades</strong> %{time}"
         created_ago: "Skapad för %{time} sedan"
         updated_ago: "Uppdaterad för %{time} sedan"
+      daily_quota_fields:
+        suggestion:
+          one: "Utifrån AWS-kvoten är den föreslagna timgränsen 1 mejl per timme. Den dagliga kvoten tillämpas separat."
+          other: "Utifrån AWS-kvoten är den föreslagna timgränsen %{rate} mejl per timme. Den dagliga kvoten tillämpas separat."
+        use_suggestion: "Använd detta"
+        daily_quota: "Daglig kvot (mejl per 24 timmar)"
+        daily_quota_hint: "Antal mejl per 24 timmar som leverantören tillåter; lämna tomt om du inte vet. Broadcast läser kvoten själv när servern använder en AWS-API-nyckel som får läsa den, och det värdet gäller före."
+        quota_shared_with: "Delar sin dagliga kvot med"
+        quota_shared_with_none: "Bara den här servern (eller hittad via AWS-kontot)"
+        quota_shared_with_hint: "AWS räknar en daglig kvot per AWS-konto och region. Broadcast hittar servrarna för ett konto via deras nycklar; välj en server här när det inte fungerar, till exempel för en gammal SMTP-nyckel."
+        quota_shared_with_locked: "Den här servern delar sin dagliga kvot med en server i en annan kanal. Bara en användare som kan öppna den kanalen kan ändra kopplingen."
       form:
         edit_title: "Redigera e-postserver"
         new_title: "Ny e-postserver"
@@ -10277,6 +10377,20 @@ sv:
         failed: "Nyckeln godkändes inte. Försök igen eller ange en kod."
       expired: "Din inloggning har gått ut. Logga in igen."
       sign_in_again: "Logga in igen."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Kampanjen \"%{name}\" stoppade innan den skickats till alla"
+      greeting: "Hej %{name},"
+      greeting_no_name: "Hej,"
+      intro: "Kampanjen \"%{name}\" slutade skickas. Statusen är nu Misslyckad."
+      reason: "Orsak: %{reason}"
+      no_reason: "ingen orsak registrerades."
+      progress: "Den skickades till %{sent} av %{total} mottagare."
+      progress_no_total: "Den skickades till %{sent} mottagare innan den stoppade."
+      progress_none: "Den misslyckades innan något mejl skickades."
+      next: "Öppna kampanjen, åtgärda orsaken och klicka sedan på Återuppta. Återuppta skickar bara till de mottagare som inte har fått den än."
+      open: "Öppna kampanjen"
 
   user_mailer:
     password_reset:

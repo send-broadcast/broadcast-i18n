@@ -1543,6 +1543,9 @@ en:
         auto_check_help: "Checks hourly and shows a notice when a newer version is available. Turning this off hides the notice; it does not upgrade anything on its own either way."
         plugin_telemetry: "Share plugin install and error counts with the plugin directory"
         plugin_telemetry_help: "Sends plugin ids and versions, the Broadcast version and error counts per hook and error code. Never error text or subscriber data."
+        send_incidents: "Share anonymous send incident reports"
+        send_incidents_help: "Off by default. When on, Broadcast sends a small anonymous event to sendbroadcast.net when a send fails, waits for a limit or is restarted automatically. The event has numbers and codes only: the Broadcast version, the event code, limits, counts and the provider type. No license key, no addresses, subjects or domains, and the IP address is not stored."
+        send_incidents_link: "What is sent"
         title: "Check for updates"
       developer_builds:
         title: "Developer builds"
@@ -1604,6 +1607,8 @@ en:
         auto_check_off: "Automatic update checks are off."
         plugin_telemetry_on: "Plugin install and error counts will be shared with the plugin directory."
         plugin_telemetry_off: "Plugin install and error counts are not shared."
+        send_incidents_on: "Anonymous send incident reports will be shared with sendbroadcast.net."
+        send_incidents_off: "Anonymous send incident reports are not shared."
       confirm:
         installed_notes: "Currently installed version"
         upgrade:
@@ -2665,6 +2670,26 @@ en:
       submit: "Update Segments"
     create:
       updated: "Subscriber targeting updated"
+  # The diagnostic report of a send (Sends that always finish, T2; SendDiagnosticReport)
+  broadcast_diagnostic_reports:
+    new:
+      title: "Send diagnostic report"
+      intro: "This report helps support find out why a send waits or stopped. Below is the exact document that is sent to sendbroadcast.net when you press Send."
+      included: "It has the broadcast's status, times and counts, the provider type, limits and counts of its email servers, the send journal, the Broadcast version and job counts. It never has subjects, content, names, email addresses, domains, server labels, host names, passwords, keys or error message text. The license key of this installation is sent with it, so support knows who you are."
+      last_report: "Last report: %{id}, sent %{time}."
+      no_license: "This installation has no license key, so the report cannot be sent."
+      no_license_link: "How to add the license key"
+      description_label: "What happened? (optional)"
+      description_hint: "Do not type passwords or keys. Email addresses and keys are removed before the text is sent."
+      send: "Send"
+      sending: "Sending..."
+    result:
+      sent: "Report %{id} sent. Quote this ID when you write to support."
+      copy_id: "Copy ID"
+      license_body: "The report was not sent, because the license key on this installation was not recognised."
+      no_license: "The report was not sent: this installation has no license key."
+      expired: "This report is more than an hour old and was not sent. Open the dialog again to make a new one."
+      failed: "The report could not be sent. Try again later."
 
   broadcasts:
     audience_extras:
@@ -3018,12 +3043,12 @@ en:
       scheduled_for: "Scheduled for %{time}"
       failed: "Broadcast failed to send"
       stalled: "Sending appears stalled"
-      stalled_hint: "No emails sent for over 5 minutes. Try pausing and resuming the broadcast."
+      stalled_hint: "The send job has shown no sign of life for over 10 minutes, and no wait is scheduled. Pause and resume the broadcast, or abort it."
       waiting_for_room: "Waiting for room on the email server"
-      waiting_for_room_hint: "The server's hourly limit is used up for broadcasts. Sending continues by itself at %{time}. To send sooner, raise the limit or reset the rate limit on the server page."
       retrying: "Sending stopped for a moment"
       retrying_hint: "The email server did not accept the last email: %{reason}. Broadcast tries again by itself at %{time} (attempt %{attempt} of %{max})."
       paused_in_flight: "Emails that were already on their way when you paused may still arrive. The recipient count stops in a moment."
+      diagnostic_report: "Send diagnostic report"
       delivery_analytics: "Delivery Analytics"
       recent_activity: "Recent Activity"
       link_performance: "Link Performance"
@@ -3036,8 +3061,49 @@ en:
       sent: "Sent"
       meta_title: "#%{id} [%{status}]"
       meta_description: "View broadcast #%{id}"
+    # What the broadcast page says about a send (BroadcastSendState, Sends that always finish D2).
+    send_state:
+      sending_html: "Sending: %{sent} of %{total} sent."
+      sending_no_total_html: "Sending: %{sent} sent so far."
+      progress_html: "%{sent} of %{total} sent."
+      progress_no_total_html: "%{sent} sent so far."
+      waiting_for_room: "Waiting for room on the hourly limit (%{cap} per hour for broadcasts). Continues at %{time}. Nothing is lost. To send sooner, raise the limit or reset the rate limit on the server page."
+      waiting_for_room_no_time: "Waiting for room on the hourly limit (%{cap} per hour for broadcasts). Sending continues by itself. Nothing is lost. To send sooner, raise the limit or reset the rate limit on the server page."
+      waiting_for_room_no_cap: "Waiting for room on the hourly limit. Continues at %{time}. Nothing is lost. To send sooner, raise the limit or reset the rate limit on the server page."
+      waiting_for_room_no_cap_no_time: "Waiting for room on the hourly limit. Sending continues by itself. Nothing is lost. To send sooner, raise the limit or reset the rate limit on the server page."
+      automated_mail_title: "Sharing the server with automated emails"
+      automated_mail: "Automated emails are also using this server. The broadcast gets its share and continues at %{time}."
+      daily_quota_title: "Daily quota used up"
+      daily_quota: "The provider's daily quota is used up (%{used} of %{quota} in 24 hours). Continues at %{time}."
+      daily_quota_no_numbers: "The provider's daily quota is used up. Continues at %{time}."
+      restarted:
+        one: "Broadcast restarted this send automatically (1 time)."
+        other: "Broadcast restarted this send automatically (%{count} times)."
+      admins_emailed: "The channel's admins were emailed about this failure."
+      help_link: "How sending limits work"
+    # The broadcast page on a channel that cannot send: deactivated, or its setup is not complete. The page opens
+    # read-only there, so the reason of a send that failed for that can be read.
+    channel_cannot_send:
+      not_ready: "This channel cannot send yet: its sender details or its email server are not set up. Broadcasts of this channel cannot be sent or resumed until the setup is complete."
+      setup_link: "Open the setup checklist"
+      deactivated: "This channel is deactivated, so it sends no email. Broadcasts of this channel cannot be sent or resumed until it is reactivated."
+      channel_list_link: "Reactivate it on the channel list"
+    # How long a send will take, in the send and schedule dialogs (BroadcastSendEstimate, Sends that always finish D1).
+    send_estimate:
+      hours: "%{recipients} recipients at %{per_hour} emails per hour: about %{duration}."
+      hours_after_wait: "%{recipients} recipients at %{per_hour} emails per hour: about %{duration} once the hourly limit has room. This hour's room is used up or almost, so the send starts with a wait."
+      hours_count:
+        one: "%{formatted} hour"
+        other: "%{formatted} hours"
+      minutes:
+        one: "%{formatted} minute"
+        other: "%{formatted} minutes"
+      shared_with_automated: "Automated emails also use this hourly limit. While both send, the broadcast gets at least half of it."
+      daily_quota: "The provider's daily quota allows about %{emails} more emails in the next 24 hours; the rest is sent after that."
+      change_limit: "Change the limit"
     show_actions:
       send_now: "Send now"
+      diagnostic_report: "Send diagnostic report"
       more_actions: "More actions"
       send_test: "Send test email"
       duplicate: "Duplicate"
@@ -7151,6 +7217,34 @@ en:
           test_inbox: "Test Inbox"
           test_inbox_description: "Email sent through this server is captured here and never delivered to anyone. Captured mail is kept for 7 days."
           view_test_inbox: "View Test Inbox"
+        daily_quota:
+          heading: "Daily sending quota"
+          aws_quota:
+            one: "AWS allows 1 email per 24 hours."
+            other: "AWS allows %{quota} emails per 24 hours."
+          aws_unlimited: "AWS sets no 24-hour quota for this account."
+          aws_sent:
+            one: "1 was sent in the last 24 hours."
+            other: "%{sent} were sent in the last 24 hours."
+          aws_rate: "The send rate is %{rate} emails per second."
+          aws_read_at: "Read from AWS %{time} ago. Broadcast reads it again every 15 minutes."
+          aws_read_unused: "Broadcast does not use the last read from AWS (%{time} ago): it could not be read again in the last hour, or the server that read it is not active. Broadcast uses the daily quota you set on the server form, if there is one."
+          unreadable: "Broadcast could not read the quota from AWS (%{error}). The key may not have the ses:GetAccount permission. Broadcast uses the daily quota you set on the server form."
+          in_force_aws:
+            one: "Quota in force: 1 email per 24 hours, from AWS."
+            other: "Quota in force: %{quota} emails per 24 hours, from AWS."
+          in_force_manual:
+            one: "Quota in force: 1 email per 24 hours, as set on the server form."
+            other: "Quota in force: %{quota} emails per 24 hours, as set on the server form."
+          day_count:
+            one: "Sent in the last 24 hours through this AWS account: 1."
+            other: "Sent in the last 24 hours through this AWS account: %{sent}."
+          bands: "Broadcasts and sequences stop at 95% of the quota, so the last 5% stays free for transactional email. Sending continues by itself when older emails leave the 24-hour window."
+          no_quota: "Broadcast does not know the daily quota of this account, so it does not limit the day. Set the daily quota on the server form, or use an API key that may read it."
+          shared_with: "Shares its daily quota with: %{servers}."
+          suggestion:
+            one: "Suggested hourly limit: 1 email per hour (the send rate times 3,600, at most the daily quota). The daily quota is enforced separately."
+            other: "Suggested hourly limit: %{rate} emails per hour (the send rate times 3,600, at most the daily quota). The daily quota is enforced separately."
         connection:
           heading: "Connection"
           access_key_id: "Access Key ID"
@@ -7424,6 +7518,17 @@ en:
         connection_test_failed_html: "<strong>Connection test failed</strong> at %{time}"
         created_ago: "Created %{time} ago"
         updated_ago: "Updated %{time} ago"
+      daily_quota_fields:
+        suggestion:
+          one: "From the AWS quota, a suggested hourly limit is 1 email per hour. The daily quota is enforced separately."
+          other: "From the AWS quota, a suggested hourly limit is %{rate} emails per hour. The daily quota is enforced separately."
+        use_suggestion: "Use this"
+        daily_quota: "Daily quota (emails per 24 hours)"
+        daily_quota_hint: "Emails per 24 hours allowed by the provider; leave empty if you do not know. Broadcast reads the quota itself when the server uses an AWS API key that may read it, and that value wins."
+        quota_shared_with: "Shares its daily quota with"
+        quota_shared_with_none: "Only this server (or found by AWS account)"
+        quota_shared_with_hint: "AWS counts one daily quota per AWS account and region. Broadcast finds the servers of one account by their keys; pick a server here when that does not work, for example for an old SMTP key."
+        quota_shared_with_locked: "This server shares its daily quota with a server in another channel. Only a user who can open that channel can change this link."
       form:
         edit_title: "Edit Email Server"
         new_title: "New Email Server"
@@ -10263,6 +10368,20 @@ en:
         failed: "The key was not accepted. Try again or enter a code."
       expired: "Your sign-in expired. Please sign in again."
       sign_in_again: "Please sign in again."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Broadcast \"%{name}\" stopped before it was sent to everyone"
+      greeting: "Hi %{name},"
+      greeting_no_name: "Hi,"
+      intro: "The broadcast \"%{name}\" stopped sending. Its status is now Failed."
+      reason: "Reason: %{reason}"
+      no_reason: "no reason was recorded."
+      progress: "It was sent to %{sent} of %{total} recipients."
+      progress_no_total: "It was sent to %{sent} recipients before it stopped."
+      progress_none: "It failed before it sent any email."
+      next: "Open the broadcast, fix the cause, then click Resume. Resume sends only to the recipients who did not get it yet."
+      open: "Open the broadcast"
 
   user_mailer:
     password_reset:

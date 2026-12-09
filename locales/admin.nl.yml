@@ -1564,6 +1564,9 @@ nl:
         auto_check_help: "Controleert elk uur en toont een melding als er een nieuwere versie is. Als je dit uitschakelt, verdwijnt de melding; in geen van beide gevallen wordt er automatisch iets geüpgraded."
         plugin_telemetry: "Aantallen plugin-installaties en -fouten delen met de plugincatalogus"
         plugin_telemetry_help: "Verstuurt plugin-id's en -versies, de Broadcast-versie en het aantal fouten per hook en foutcode. Nooit fouttekst of abonneegegevens."
+        send_incidents: "Anonieme meldingen van verzendproblemen delen"
+        send_incidents_help: "Standaard uit. Als dit aan staat, stuurt Broadcast een kleine anonieme gebeurtenis naar sendbroadcast.net wanneer een verzending mislukt, op een limiet wacht of automatisch opnieuw wordt gestart. De gebeurtenis bevat alleen getallen en codes: de Broadcast-versie, de gebeurteniscode, limieten, aantallen en het type provider. Geen licentiesleutel, geen adressen, onderwerpen of domeinen, en het IP-adres wordt niet opgeslagen."
+        send_incidents_link: "Wat er wordt verzonden"
         title: "Controleren op updates"
       developer_builds:
         title: "Ontwikkelversies"
@@ -1618,6 +1621,8 @@ nl:
         auto_check_off: "Automatisch controleren op updates staat uit."
         plugin_telemetry_on: "Aantallen plugin-installaties en -fouten worden gedeeld met de plugincatalogus."
         plugin_telemetry_off: "Aantallen plugin-installaties en -fouten worden niet gedeeld."
+        send_incidents_on: "Anonieme meldingen van verzendproblemen worden gedeeld met sendbroadcast.net."
+        send_incidents_off: "Anonieme meldingen van verzendproblemen worden niet gedeeld."
       confirm:
         installed_notes: "Momenteel geïnstalleerde versie"
         upgrade:
@@ -2686,6 +2691,25 @@ nl:
       submit: "Segmenten bijwerken"
     create:
       updated: "Doelgroep van abonnees bijgewerkt"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Diagnoserapport van de verzending"
+      intro: "Dit rapport helpt support te achterhalen waarom een verzending wacht of is gestopt. Hieronder staat precies het document dat naar sendbroadcast.net wordt verzonden als je op Verzenden klikt."
+      included: "Het bevat de status, tijden en aantallen van de campagne, het type provider, de limieten en aantallen van de e-mailservers, het verzendlogboek, de Broadcast-versie en het aantal jobs. Het bevat nooit onderwerpen, inhoud, namen, e-mailadressen, domeinen, servernamen, hostnamen, wachtwoorden, sleutels of de tekst van foutmeldingen. De licentiesleutel van deze installatie wordt meegestuurd, zodat support weet wie je bent."
+      last_report: "Laatste rapport: %{id}, verzonden %{time}."
+      no_license: "Deze installatie heeft geen licentiesleutel, dus het rapport kan niet worden verzonden."
+      no_license_link: "Zo voeg je de licentiesleutel toe"
+      description_label: "Wat is er gebeurd? (optioneel)"
+      description_hint: "Typ geen wachtwoorden of sleutels. E-mailadressen en sleutels worden verwijderd voordat de tekst wordt verzonden."
+      send: "Verzenden"
+      sending: "Verzenden..."
+    result:
+      sent: "Rapport %{id} verzonden. Noem deze ID als je support mailt."
+      copy_id: "ID kopiëren"
+      license_body: "Het rapport is niet verzonden, omdat de licentiesleutel van deze installatie niet werd herkend."
+      no_license: "Het rapport is niet verzonden: deze installatie heeft geen licentiesleutel."
+      expired: "Dit rapport is ouder dan een uur en is niet verzonden. Open het venster opnieuw om een nieuw rapport te maken."
+      failed: "Het rapport kon niet worden verzonden. Probeer het later opnieuw."
 
   broadcasts:
     audience_extras:
@@ -3039,12 +3063,12 @@ nl:
       scheduled_for: "Ingepland voor %{time}"
       failed: "Verzenden van campagne mislukt"
       stalled: "Verzenden lijkt vast te zitten"
-      stalled_hint: "Al meer dan 5 minuten geen e-mails verzonden. Probeer de campagne te pauzeren en te hervatten."
+      stalled_hint: "De verzendjob heeft al meer dan 10 minuten geen teken van leven gegeven en er is geen wachttijd gepland. Pauzeer en hervat de campagne, of breek hem af."
       waiting_for_room: "Wacht op capaciteit op de e-mailserver"
-      waiting_for_room_hint: "De uurlimiet van de server is voor campagnes opgebruikt. Het verzenden gaat vanzelf verder (rond %{time}). Wil je eerder verzenden, verhoog dan de limiet of reset de snelheidslimiet op de serverpagina."
       retrying: "Verzenden even gestopt"
       retrying_hint: "De e-mailserver heeft de laatste e-mail niet geaccepteerd: %{reason}. Broadcast probeert het vanzelf opnieuw om %{time} (poging %{attempt} van %{max})."
       paused_in_flight: "E-mails die al onderweg waren toen je pauzeerde, kunnen nog aankomen. Het aantal ontvangers stopt zo meteen."
+      diagnostic_report: "Diagnoserapport verzenden"
       delivery_analytics: "Afleverstatistieken"
       recent_activity: "Recente activiteit"
       link_performance: "Prestaties van links"
@@ -3057,8 +3081,45 @@ nl:
       sent: "Verzonden"
       meta_title: "#%{id} [%{status}]"
       meta_description: "Campagne #%{id} bekijken"
+    send_state:
+      sending_html: "Bezig met verzenden: %{sent} van %{total} verzonden."
+      sending_no_total_html: "Bezig met verzenden: tot nu toe %{sent} verzonden."
+      progress_html: "%{sent} van %{total} verzonden."
+      progress_no_total_html: "Tot nu toe %{sent} verzonden."
+      waiting_for_room: "Wacht op ruimte binnen de uurlimiet (%{cap} per uur voor campagnes). Gaat om %{time} verder. Er gaat niets verloren. Wil je eerder verzenden, verhoog dan de limiet of reset de snelheidslimiet op de serverpagina."
+      waiting_for_room_no_time: "Wacht op ruimte binnen de uurlimiet (%{cap} per uur voor campagnes). Het verzenden gaat vanzelf verder. Er gaat niets verloren. Wil je eerder verzenden, verhoog dan de limiet of reset de snelheidslimiet op de serverpagina."
+      waiting_for_room_no_cap: "Wacht op ruimte binnen de uurlimiet. Gaat om %{time} verder. Er gaat niets verloren. Wil je eerder verzenden, verhoog dan de limiet of reset de snelheidslimiet op de serverpagina."
+      waiting_for_room_no_cap_no_time: "Wacht op ruimte binnen de uurlimiet. Het verzenden gaat vanzelf verder. Er gaat niets verloren. Wil je eerder verzenden, verhoog dan de limiet of reset de snelheidslimiet op de serverpagina."
+      automated_mail_title: "Server gedeeld met geautomatiseerde e-mails"
+      automated_mail: "Geautomatiseerde e-mails gebruiken deze server ook. De campagne krijgt zijn deel en gaat om %{time} verder."
+      daily_quota_title: "Dagquotum opgebruikt"
+      daily_quota: "Het dagquotum van de provider is opgebruikt (%{used} van %{quota} in 24 uur). Gaat om %{time} verder."
+      daily_quota_no_numbers: "Het dagquotum van de provider is opgebruikt. Gaat om %{time} verder."
+      restarted:
+        one: "Broadcast heeft deze verzending automatisch opnieuw gestart (1 keer)."
+        other: "Broadcast heeft deze verzending automatisch opnieuw gestart (%{count} keer)."
+      admins_emailed: "De beheerders van het kanaal hebben een e-mail over deze fout gekregen."
+      help_link: "Hoe verzendlimieten werken"
+    channel_cannot_send:
+      not_ready: "Dit kanaal kan nog niet verzenden: de afzendergegevens of de e-mailserver zijn niet ingesteld. Campagnes van dit kanaal kunnen pas worden verzonden of hervat als de installatie klaar is."
+      setup_link: "Open de checklist"
+      deactivated: "Dit kanaal is gedeactiveerd, dus het verzendt geen e-mails. Campagnes van dit kanaal kunnen pas worden verzonden of hervat als het opnieuw is geactiveerd."
+      channel_list_link: "Activeer het opnieuw in de kanalenlijst"
+    send_estimate:
+      hours: "%{recipients} ontvangers bij %{per_hour} e-mails per uur: ongeveer %{duration}."
+      hours_after_wait: "%{recipients} ontvangers bij %{per_hour} e-mails per uur: ongeveer %{duration} zodra de uurlimiet ruimte heeft. De ruimte van dit uur is (bijna) op, dus de verzending begint met een wachttijd."
+      hours_count:
+        one: "%{formatted} uur"
+        other: "%{formatted} uur"
+      minutes:
+        one: "%{formatted} minuut"
+        other: "%{formatted} minuten"
+      shared_with_automated: "Geautomatiseerde e-mails gebruiken deze uurlimiet ook. Zolang beide verzenden, krijgt de campagne minstens de helft."
+      daily_quota: "Het dagquotum van de provider staat in de komende 24 uur nog ongeveer %{emails} e-mails toe; de rest wordt daarna verzonden."
+      change_limit: "Limiet wijzigen"
     show_actions:
       send_now: "Nu verzenden"
+      diagnostic_report: "Diagnoserapport verzenden"
       more_actions: "Meer acties"
       send_test: "Testmail verzenden"
       duplicate: "Dupliceren"
@@ -7108,6 +7169,34 @@ nl:
           test_inbox: "Testinbox"
           test_inbox_description: "E-mail die via deze server wordt verzonden, wordt hier opgevangen en nooit bij iemand afgeleverd. Opgevangen mail wordt 7 dagen bewaard."
           view_test_inbox: "Testinbox bekijken"
+        daily_quota:
+          heading: "Dagelijks verzendquotum"
+          aws_quota:
+            one: "AWS staat 1 e-mail per 24 uur toe."
+            other: "AWS staat %{quota} e-mails per 24 uur toe."
+          aws_unlimited: "AWS stelt voor dit account geen quotum per 24 uur in."
+          aws_sent:
+            one: "In de afgelopen 24 uur is er 1 verzonden."
+            other: "In de afgelopen 24 uur zijn er %{sent} verzonden."
+          aws_rate: "De verzendsnelheid is %{rate} e-mails per seconde."
+          aws_read_at: "%{time} geleden uit AWS gelezen. Broadcast leest het elke 15 minuten opnieuw."
+          aws_read_unused: "Broadcast gebruikt de laatste waarde uit AWS (%{time} geleden) niet: die kon het afgelopen uur niet opnieuw worden gelezen, of de server die hem las is niet actief. Broadcast gebruikt het dagquotum dat je in het serverformulier hebt ingesteld, als dat er is."
+          unreadable: "Broadcast kon het quotum niet uit AWS lezen (%{error}). Misschien heeft de sleutel de rechten ses:GetAccount niet. Broadcast gebruikt het dagquotum dat je in het serverformulier hebt ingesteld."
+          in_force_aws:
+            one: "Geldend quotum: 1 e-mail per 24 uur, uit AWS."
+            other: "Geldend quotum: %{quota} e-mails per 24 uur, uit AWS."
+          in_force_manual:
+            one: "Geldend quotum: 1 e-mail per 24 uur, zoals ingesteld in het serverformulier."
+            other: "Geldend quotum: %{quota} e-mails per 24 uur, zoals ingesteld in het serverformulier."
+          day_count:
+            one: "In de afgelopen 24 uur verzonden via dit AWS-account: 1."
+            other: "In de afgelopen 24 uur verzonden via dit AWS-account: %{sent}."
+          bands: "Campagnes en reeksen stoppen bij 95% van het quotum, zodat de laatste 5% vrij blijft voor transactionele e-mail. Het verzenden gaat vanzelf verder wanneer oudere e-mails buiten het venster van 24 uur vallen."
+          no_quota: "Broadcast kent het dagquotum van dit account niet en beperkt de dag dus niet. Stel het dagquotum in het serverformulier in, of gebruik een API-sleutel die het mag lezen."
+          shared_with: "Deelt zijn dagquotum met: %{servers}."
+          suggestion:
+            one: "Voorgestelde uurlimiet: 1 e-mail per uur (de verzendsnelheid maal 3.600, hoogstens het dagquotum). Het dagquotum wordt apart gehandhaafd."
+            other: "Voorgestelde uurlimiet: %{rate} e-mails per uur (de verzendsnelheid maal 3.600, hoogstens het dagquotum). Het dagquotum wordt apart gehandhaafd."
         connection:
           heading: "Verbinding"
           access_key_id: "Access Key ID"
@@ -7381,6 +7470,17 @@ nl:
         connection_test_failed_html: "<strong>Verbindingstest mislukt</strong> om %{time}"
         created_ago: "%{time} geleden aangemaakt"
         updated_ago: "%{time} geleden bijgewerkt"
+      daily_quota_fields:
+        suggestion:
+          one: "Op basis van het AWS-quotum is de voorgestelde uurlimiet 1 e-mail per uur. Het dagquotum wordt apart gehandhaafd."
+          other: "Op basis van het AWS-quotum is de voorgestelde uurlimiet %{rate} e-mails per uur. Het dagquotum wordt apart gehandhaafd."
+        use_suggestion: "Gebruik deze waarde"
+        daily_quota: "Dagquotum (e-mails per 24 uur)"
+        daily_quota_hint: "Aantal e-mails per 24 uur dat de provider toestaat; laat leeg als je het niet weet. Broadcast leest het quotum zelf als de server een AWS-API-sleutel gebruikt die het mag lezen, en die waarde gaat voor."
+        quota_shared_with: "Deelt zijn dagquotum met"
+        quota_shared_with_none: "Alleen deze server (of gevonden via het AWS-account)"
+        quota_shared_with_hint: "AWS telt één dagquotum per AWS-account en regio. Broadcast vindt de servers van één account aan hun sleutels; kies hier een server als dat niet werkt, bijvoorbeeld voor een oude SMTP-sleutel."
+        quota_shared_with_locked: "Deze server deelt zijn dagquotum met een server in een ander kanaal. Alleen een gebruiker die dat kanaal kan openen, kan deze koppeling wijzigen."
       form:
         edit_title: "E-mailserver bewerken"
         new_title: "Nieuwe e-mailserver"
@@ -10279,6 +10379,20 @@ nl:
         failed: "De sleutel is niet geaccepteerd. Probeer het opnieuw of voer een code in."
       expired: "Je inlogsessie is verlopen. Log opnieuw in."
       sign_in_again: "Log opnieuw in."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Campagne \"%{name}\" is gestopt voordat hij naar iedereen was verzonden"
+      greeting: "Hallo %{name},"
+      greeting_no_name: "Hallo,"
+      intro: "De campagne \"%{name}\" is gestopt met verzenden. De status is nu Mislukt."
+      reason: "Reden: %{reason}"
+      no_reason: "er is geen reden vastgelegd."
+      progress: "Hij is naar %{sent} van de %{total} ontvangers verzonden."
+      progress_no_total: "Hij is naar %{sent} ontvangers verzonden voordat hij stopte."
+      progress_none: "Hij is mislukt voordat er een e-mail werd verzonden."
+      next: "Open de campagne, los de oorzaak op en klik dan op Hervatten. Hervatten verzendt alleen naar de ontvangers die hem nog niet hebben gekregen."
+      open: "Campagne openen"
 
   user_mailer:
     password_reset:

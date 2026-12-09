@@ -1563,6 +1563,9 @@ fi:
         auto_check_help: "Tarkistaa tunnin välein ja näyttää ilmoituksen, kun uudempi versio on saatavilla. Jos tämä on pois päältä, ilmoitusta ei näytetä. Kumpikaan asetus ei päivitä mitään itsestään."
         plugin_telemetry: "Jaa pluginien asennus- ja virhemäärät pluginhakemiston kanssa"
         plugin_telemetry_help: "Lähettää pluginien tunnisteet ja versiot, Broadcastin version sekä virheiden määrän hookia ja virhekoodia kohden. Ei koskaan virhetekstejä eikä tilaajatietoja."
+        send_incidents: "Jaa nimettömiä raportteja lähetysongelmista"
+        send_incidents_help: "Oletuksena pois päältä. Kun asetus on päällä, Broadcast lähettää pienen nimettömän tapahtuman osoitteeseen sendbroadcast.net, kun lähetys epäonnistuu, odottaa rajaa tai käynnistetään automaattisesti uudelleen. Tapahtumassa on vain lukuja ja koodeja: Broadcastin versio, tapahtumakoodi, rajat, määrät ja palveluntarjoajan tyyppi. Ei lisenssiavainta, ei osoitteita, aiheita eikä verkkotunnuksia, eikä IP-osoitetta tallenneta."
+        send_incidents_link: "Mitä lähetetään"
         title: "Tarkista päivitykset"
       developer_builds:
         title: "Kehittäjäversiot"
@@ -1617,6 +1620,8 @@ fi:
         auto_check_off: "Automaattinen päivitysten tarkistus on pois päältä."
         plugin_telemetry_on: "Pluginien asennus- ja virhemäärät jaetaan pluginhakemiston kanssa."
         plugin_telemetry_off: "Pluginien asennus- ja virhemääriä ei jaeta."
+        send_incidents_on: "Nimettömät raportit lähetysongelmista jaetaan osoitteeseen sendbroadcast.net."
+        send_incidents_off: "Nimettömiä raportteja lähetysongelmista ei jaeta."
       confirm:
         installed_notes: "Nykyinen asennettu versio"
         upgrade:
@@ -2685,6 +2690,25 @@ fi:
       submit: "Päivitä segmentit"
     create:
       updated: "Tilaajien kohdistus päivitetty"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Lähetyksen diagnostiikkaraportti"
+      intro: "Tämä raportti auttaa tukea selvittämään, miksi lähetys odottaa tai pysähtyi. Alla on täsmälleen se asiakirja, joka lähetetään osoitteeseen sendbroadcast.net, kun painat Lähetä."
+      included: "Siinä on kampanjan tila, ajat ja määrät, palveluntarjoajan tyyppi, sen sähköpostipalvelimien rajat ja määrät, lähetysloki, Broadcastin versio ja töiden määrät. Siinä ei ole koskaan aiheita, sisältöä, nimiä, sähköpostiosoitteita, verkkotunnuksia, palvelimien nimiä, isäntänimiä, salasanoja, avaimia eikä virheilmoitusten tekstiä. Tämän asennuksen lisenssiavain lähetetään mukana, jotta tuki tietää, kuka olet."
+      last_report: "Viimeisin raportti: %{id}, lähetetty %{time}."
+      no_license: "Tällä asennuksella ei ole lisenssiavainta, joten raporttia ei voi lähettää."
+      no_license_link: "Näin lisäät lisenssiavaimen"
+      description_label: "Mitä tapahtui? (valinnainen)"
+      description_hint: "Älä kirjoita salasanoja tai avaimia. Sähköpostiosoitteet ja avaimet poistetaan ennen kuin teksti lähetetään."
+      send: "Lähetä"
+      sending: "Lähetetään..."
+    result:
+      sent: "Raportti %{id} lähetetty. Mainitse tämä tunnus, kun kirjoitat tuelle."
+      copy_id: "Kopioi tunnus"
+      license_body: "Raporttia ei lähetetty, koska tämän asennuksen lisenssiavainta ei tunnistettu."
+      no_license: "Raporttia ei lähetetty: tällä asennuksella ei ole lisenssiavainta."
+      expired: "Tämä raportti on yli tunnin vanha, eikä sitä lähetetty. Avaa ikkuna uudelleen tehdäksesi uuden."
+      failed: "Raporttia ei voitu lähettää. Yritä myöhemmin uudelleen."
 
   broadcasts:
     audience_extras:
@@ -3038,12 +3062,12 @@ fi:
       scheduled_for: "Ajastettu ajankohtaan %{time}"
       failed: "Kampanjan lähetys epäonnistui"
       stalled: "Lähetys näyttää jumittuneen"
-      stalled_hint: "Sähköposteja ei ole lähetetty yli 5 minuuttiin. Kokeile keskeyttää kampanja ja jatkaa sitä."
+      stalled_hint: "Lähetystyö ei ole antanut elonmerkkejä yli 10 minuuttiin, eikä odotusta ole ajastettu. Keskeytä kampanja ja jatka sitä, tai keskeytä se pysyvästi."
       waiting_for_room: "Odottaa vapaata kapasiteettia sähköpostipalvelimella"
-      waiting_for_room_hint: "Palvelimen tuntiraja on käytetty kampanjoilta loppuun. Lähetys jatkuu itsestään (noin %{time}). Jos haluat lähettää aiemmin, nosta rajaa tai nollaa nopeusrajoitus palvelimen sivulla."
       retrying: "Lähetys pysähtyi hetkeksi"
       retrying_hint: "Sähköpostipalvelin ei hyväksynyt viimeisintä sähköpostia: %{reason}. Broadcast yrittää itsestään uudelleen %{time} (yritys %{attempt}/%{max})."
       paused_in_flight: "Sähköpostit, jotka olivat jo matkalla keskeyttäessäsi, voivat vielä saapua. Vastaanottajien määrä pysähtyy hetken kuluttua."
+      diagnostic_report: "Lähetä diagnostiikkaraportti"
       delivery_analytics: "Toimitustilastot"
       recent_activity: "Viimeaikainen toiminta"
       link_performance: "Linkkien suoriutuminen"
@@ -3056,8 +3080,45 @@ fi:
       sent: "Lähetetty"
       meta_title: "#%{id} [%{status}]"
       meta_description: "Näytä kampanja #%{id}"
+    send_state:
+      sending_html: "Lähetetään: %{sent}/%{total} lähetetty."
+      sending_no_total_html: "Lähetetään: %{sent} lähetetty tähän mennessä."
+      progress_html: "%{sent}/%{total} lähetetty."
+      progress_no_total_html: "%{sent} lähetetty tähän mennessä."
+      waiting_for_room: "Odottaa tilaa tuntirajassa (%{cap} tunnissa kampanjoille). Jatkuu %{time}. Mitään ei menetetä. Jos haluat lähettää aiemmin, nosta rajaa tai nollaa nopeusrajoitus palvelimen sivulla."
+      waiting_for_room_no_time: "Odottaa tilaa tuntirajassa (%{cap} tunnissa kampanjoille). Lähetys jatkuu itsestään. Mitään ei menetetä. Jos haluat lähettää aiemmin, nosta rajaa tai nollaa nopeusrajoitus palvelimen sivulla."
+      waiting_for_room_no_cap: "Odottaa tilaa tuntirajassa. Jatkuu %{time}. Mitään ei menetetä. Jos haluat lähettää aiemmin, nosta rajaa tai nollaa nopeusrajoitus palvelimen sivulla."
+      waiting_for_room_no_cap_no_time: "Odottaa tilaa tuntirajassa. Lähetys jatkuu itsestään. Mitään ei menetetä. Jos haluat lähettää aiemmin, nosta rajaa tai nollaa nopeusrajoitus palvelimen sivulla."
+      automated_mail_title: "Palvelin on jaettu automatisoitujen sähköpostien kanssa"
+      automated_mail: "Myös automatisoidut sähköpostit käyttävät tätä palvelinta. Kampanja saa osuutensa ja jatkuu %{time}."
+      daily_quota_title: "Päiväkiintiö on käytetty"
+      daily_quota: "Palveluntarjoajan päiväkiintiö on käytetty (%{used}/%{quota} 24 tunnissa). Jatkuu %{time}."
+      daily_quota_no_numbers: "Palveluntarjoajan päiväkiintiö on käytetty. Jatkuu %{time}."
+      restarted:
+        one: "Broadcast käynnisti tämän lähetyksen automaattisesti uudelleen (1 kerran)."
+        other: "Broadcast käynnisti tämän lähetyksen automaattisesti uudelleen (%{count} kertaa)."
+      admins_emailed: "Kanavan ylläpitäjille lähetettiin sähköposti tästä virheestä."
+      help_link: "Näin lähetysrajat toimivat"
+    channel_cannot_send:
+      not_ready: "Tämä kanava ei voi vielä lähettää: sen lähettäjätietoja tai sähköpostipalvelinta ei ole määritetty. Tämän kanavan kampanjoita ei voi lähettää eikä jatkaa ennen kuin määritys on valmis."
+      setup_link: "Avaa määrityksen tarkistuslista"
+      deactivated: "Tämä kanava on poistettu käytöstä, joten se ei lähetä sähköposteja. Tämän kanavan kampanjoita ei voi lähettää eikä jatkaa ennen kuin kanava otetaan uudelleen käyttöön."
+      channel_list_link: "Ota se uudelleen käyttöön kanavaluettelossa"
+    send_estimate:
+      hours: "%{recipients} vastaanottajaa, %{per_hour} sähköpostia tunnissa: noin %{duration}."
+      hours_after_wait: "%{recipients} vastaanottajaa, %{per_hour} sähköpostia tunnissa: noin %{duration}, kun tuntirajassa on tilaa. Tämän tunnin tila on käytetty tai lähes käytetty, joten lähetys alkaa odotuksella."
+      hours_count:
+        one: "%{formatted} tunti"
+        other: "%{formatted} tuntia"
+      minutes:
+        one: "%{formatted} minuutti"
+        other: "%{formatted} minuuttia"
+      shared_with_automated: "Myös automatisoidut sähköpostit käyttävät tätä tuntirajaa. Kun molemmat lähettävät, kampanja saa siitä vähintään puolet."
+      daily_quota: "Palveluntarjoajan päiväkiintiö sallii noin %{emails} sähköpostia lisää seuraavan 24 tunnin aikana; loput lähetetään sen jälkeen."
+      change_limit: "Muuta rajaa"
     show_actions:
       send_now: "Lähetä nyt"
+      diagnostic_report: "Lähetä diagnostiikkaraportti"
       more_actions: "Lisää toimintoja"
       send_test: "Lähetä testisähköposti"
       duplicate: "Monista"
@@ -7107,6 +7168,34 @@ fi:
           test_inbox: "Testisaapuneet"
           test_inbox_description: "Tämän palvelimen kautta lähetetyt sähköpostit kaapataan tänne, eikä niitä koskaan toimiteta kenellekään. Kaapattuja viestejä säilytetään 7 päivää."
           view_test_inbox: "Näytä Testisaapuneet"
+        daily_quota:
+          heading: "Päivittäinen lähetyskiintiö"
+          aws_quota:
+            one: "AWS sallii 1 sähköpostin 24 tunnissa."
+            other: "AWS sallii %{quota} sähköpostia 24 tunnissa."
+          aws_unlimited: "AWS ei aseta tälle tilille 24 tunnin kiintiötä."
+          aws_sent:
+            one: "Viimeisten 24 tunnin aikana on lähetetty 1."
+            other: "Viimeisten 24 tunnin aikana on lähetetty %{sent}."
+          aws_rate: "Lähetysnopeus on %{rate} sähköpostia sekunnissa."
+          aws_read_at: "Luettu AWS:stä %{time} sitten. Broadcast lukee sen uudelleen 15 minuutin välein."
+          aws_read_unused: "Broadcast ei käytä viimeisintä AWS:stä luettua arvoa (%{time} sitten): sitä ei voitu lukea uudelleen viimeisen tunnin aikana, tai sen lukenut palvelin ei ole aktiivinen. Broadcast käyttää palvelimen lomakkeessa asetettua päiväkiintiötä, jos sellainen on."
+          unreadable: "Broadcast ei voinut lukea kiintiötä AWS:stä (%{error}). Avaimella ei ehkä ole ses:GetAccount-oikeutta. Broadcast käyttää palvelimen lomakkeessa asetettua päiväkiintiötä."
+          in_force_aws:
+            one: "Voimassa oleva kiintiö: 1 sähköposti 24 tunnissa, AWS:stä."
+            other: "Voimassa oleva kiintiö: %{quota} sähköpostia 24 tunnissa, AWS:stä."
+          in_force_manual:
+            one: "Voimassa oleva kiintiö: 1 sähköposti 24 tunnissa, palvelimen lomakkeessa asetettu."
+            other: "Voimassa oleva kiintiö: %{quota} sähköpostia 24 tunnissa, palvelimen lomakkeessa asetettu."
+          day_count:
+            one: "Lähetetty viimeisten 24 tunnin aikana tämän AWS-tilin kautta: 1."
+            other: "Lähetetty viimeisten 24 tunnin aikana tämän AWS-tilin kautta: %{sent}."
+          bands: "Kampanjat ja sarjat pysähtyvät 95 %:iin kiintiöstä, joten viimeiset 5 % jäävät vapaiksi transaktiosähköposteille. Lähetys jatkuu itsestään, kun vanhemmat sähköpostit poistuvat 24 tunnin ikkunasta."
+          no_quota: "Broadcast ei tiedä tämän tilin päiväkiintiötä, joten se ei rajoita päivää. Aseta päiväkiintiö palvelimen lomakkeessa tai käytä API-avainta, jolla on oikeus lukea se."
+          shared_with: "Jakaa päiväkiintiönsä näiden kanssa: %{servers}."
+          suggestion:
+            one: "Ehdotettu tuntiraja: 1 sähköposti tunnissa (lähetysnopeus kertaa 3 600, enintään päiväkiintiö). Päiväkiintiötä valvotaan erikseen."
+            other: "Ehdotettu tuntiraja: %{rate} sähköpostia tunnissa (lähetysnopeus kertaa 3 600, enintään päiväkiintiö). Päiväkiintiötä valvotaan erikseen."
         connection:
           heading: "Yhteys"
           access_key_id: "Access Key ID"
@@ -7380,6 +7469,17 @@ fi:
         connection_test_failed_html: "<strong>Yhteystesti epäonnistui</strong> %{time}"
         created_ago: "Luotu %{time} sitten"
         updated_ago: "Päivitetty %{time} sitten"
+      daily_quota_fields:
+        suggestion:
+          one: "AWS-kiintiön perusteella ehdotettu tuntiraja on 1 sähköposti tunnissa. Päiväkiintiötä valvotaan erikseen."
+          other: "AWS-kiintiön perusteella ehdotettu tuntiraja on %{rate} sähköpostia tunnissa. Päiväkiintiötä valvotaan erikseen."
+        use_suggestion: "Käytä tätä"
+        daily_quota: "Päiväkiintiö (sähköpostia 24 tunnissa)"
+        daily_quota_hint: "Palveluntarjoajan sallima sähköpostien määrä 24 tunnissa; jätä tyhjäksi, jos et tiedä. Broadcast lukee kiintiön itse, kun palvelin käyttää AWS-API-avainta, jolla on oikeus lukea se, ja se arvo on etusijalla."
+        quota_shared_with: "Jakaa päiväkiintiönsä palvelimen kanssa"
+        quota_shared_with_none: "Vain tämä palvelin (tai AWS-tilin perusteella löydetyt)"
+        quota_shared_with_hint: "AWS laskee yhden päiväkiintiön AWS-tiliä ja aluetta kohden. Broadcast löytää saman tilin palvelimet niiden avaimista; valitse palvelin tästä, kun se ei toimi, esimerkiksi vanhalle SMTP-avaimelle."
+        quota_shared_with_locked: "Tämä palvelin jakaa päiväkiintiönsä toisen kanavan palvelimen kanssa. Vain käyttäjä, joka voi avata sen kanavan, voi muuttaa tätä linkkiä."
       form:
         edit_title: "Muokkaa sähköpostipalvelinta"
         new_title: "Uusi sähköpostipalvelin"
@@ -10278,6 +10378,20 @@ fi:
         failed: "Avainta ei hyväksytty. Yritä uudelleen tai syötä koodi."
       expired: "Kirjautumisesi vanheni. Kirjaudu uudelleen."
       sign_in_again: "Kirjaudu uudelleen."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Kampanja \"%{name}\" pysähtyi ennen kuin se lähetettiin kaikille"
+      greeting: "Hei %{name},"
+      greeting_no_name: "Hei,"
+      intro: "Kampanjan \"%{name}\" lähetys pysähtyi. Sen tila on nyt Epäonnistunut."
+      reason: "Syy: %{reason}"
+      no_reason: "syytä ei tallennettu."
+      progress: "Se lähetettiin %{sent} vastaanottajalle %{total} vastaanottajasta."
+      progress_no_total: "Se lähetettiin %{sent} vastaanottajalle ennen kuin se pysähtyi."
+      progress_none: "Se epäonnistui ennen kuin yhtään sähköpostia lähetettiin."
+      next: "Avaa kampanja, korjaa syy ja napsauta sitten Jatka. Jatka lähettää vain vastaanottajille, jotka eivät ole vielä saaneet sitä."
+      open: "Avaa kampanja"
 
   user_mailer:
     password_reset:

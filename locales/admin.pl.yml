@@ -1624,6 +1624,9 @@ pl:
         auto_check_help: "Sprawdza co godzinę i pokazuje powiadomienie, gdy dostępna jest nowsza wersja. Wyłączenie ukrywa powiadomienie; w żadnym przypadku nic nie jest aktualizowane samoczynnie."
         plugin_telemetry: "Udostępniaj katalogowi pluginów liczby instalacji i błędów pluginów"
         plugin_telemetry_help: "Wysyła identyfikatory i wersje pluginów, wersję Broadcast oraz liczbę błędów dla każdego hooka i kodu błędu. Nigdy treści błędów ani danych subskrybentów."
+        send_incidents: "Udostępniaj anonimowe raporty o problemach z wysyłką"
+        send_incidents_help: "Domyślnie wyłączone. Po włączeniu Broadcast wysyła małe anonimowe zdarzenie do sendbroadcast.net, gdy wysyłka się nie uda, czeka na limit lub zostanie automatycznie uruchomiona ponownie. Zdarzenie zawiera tylko liczby i kody: wersję Broadcast, kod zdarzenia, limity, liczniki i typ dostawcy. Bez klucza licencyjnego, bez adresów, tematów i domen, a adres IP nie jest zapisywany."
+        send_incidents_link: "Co jest wysyłane"
         title: "Sprawdź aktualizacje"
       developer_builds:
         title: "Wersje deweloperskie"
@@ -1678,6 +1681,8 @@ pl:
         auto_check_off: "Automatyczne sprawdzanie aktualizacji jest wyłączone."
         plugin_telemetry_on: "Liczby instalacji i błędów pluginów będą udostępniane katalogowi pluginów."
         plugin_telemetry_off: "Liczby instalacji i błędów pluginów nie są udostępniane."
+        send_incidents_on: "Anonimowe raporty o problemach z wysyłką będą udostępniane sendbroadcast.net."
+        send_incidents_off: "Anonimowe raporty o problemach z wysyłką nie są udostępniane."
       confirm:
         installed_notes: "Obecnie zainstalowana wersja"
         upgrade:
@@ -2764,6 +2769,25 @@ pl:
       submit: "Zaktualizuj segmenty"
     create:
       updated: "Zaktualizowano grupę docelową subskrybentów"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Raport diagnostyczny wysyłki"
+      intro: "Ten raport pomaga zespołowi wsparcia ustalić, dlaczego wysyłka czeka lub się zatrzymała. Poniżej jest dokładnie ten dokument, który zostanie wysłany do sendbroadcast.net po kliknięciu Wyślij."
+      included: "Zawiera status, czasy i liczniki kampanii, typ dostawcy, limity i liczniki jej serwerów poczty, dziennik wysyłki, wersję Broadcast i liczby zadań. Nigdy nie zawiera tematów, treści, imion i nazwisk, adresów e-mail, domen, nazw serwerów, nazw hostów, haseł, kluczy ani treści komunikatów o błędach. Razem z nim wysyłany jest klucz licencyjny tej instalacji, aby zespół wsparcia wiedział, kim jesteś."
+      last_report: "Ostatni raport: %{id}, wysłany %{time}."
+      no_license: "Ta instalacja nie ma klucza licencyjnego, więc raportu nie można wysłać."
+      no_license_link: "Jak dodać klucz licencyjny"
+      description_label: "Co się stało? (opcjonalnie)"
+      description_hint: "Nie wpisuj haseł ani kluczy. Adresy e-mail i klucze są usuwane przed wysłaniem tekstu."
+      send: "Wyślij"
+      sending: "Wysyłanie..."
+    result:
+      sent: "Raport %{id} wysłany. Podaj ten identyfikator, gdy napiszesz do zespołu wsparcia."
+      copy_id: "Kopiuj identyfikator"
+      license_body: "Raport nie został wysłany, ponieważ klucz licencyjny tej instalacji nie został rozpoznany."
+      no_license: "Raport nie został wysłany: ta instalacja nie ma klucza licencyjnego."
+      expired: "Ten raport ma ponad godzinę i nie został wysłany. Otwórz okno ponownie, aby utworzyć nowy."
+      failed: "Nie udało się wysłać raportu. Spróbuj ponownie później."
 
   broadcasts:
     audience_extras:
@@ -3135,12 +3159,12 @@ pl:
       scheduled_for: "Zaplanowano na %{time}"
       failed: "Nie udało się wysłać kampanii"
       stalled: "Wysyłka wydaje się zatrzymana"
-      stalled_hint: "Od ponad 5 minut nie wysłano żadnego e-maila. Spróbuj wstrzymać i wznowić kampanię."
+      stalled_hint: "Zadanie wysyłki nie daje znaku życia od ponad 10 minut i nie zaplanowano żadnego oczekiwania. Wstrzymaj i wznów kampanię albo ją przerwij."
       waiting_for_room: "Oczekiwanie na wolne miejsce na serwerze poczty"
-      waiting_for_room_hint: "Godzinowy limit serwera dla kampanii został wyczerpany. Wysyłka wznowi się samoczynnie (około %{time}). Aby wysłać wcześniej, zwiększ limit lub zresetuj limit szybkości na stronie serwera."
       retrying: "Wysyłka na chwilę się zatrzymała"
       retrying_hint: "Serwer poczty nie przyjął ostatniego e-maila: %{reason}. Broadcast spróbuje ponownie samoczynnie o %{time} (próba %{attempt} z %{max})."
       paused_in_flight: "E-maile, które były już w drodze w chwili wstrzymania, mogą jeszcze dotrzeć. Liczba odbiorców za chwilę przestanie rosnąć."
+      diagnostic_report: "Wyślij raport diagnostyczny"
       delivery_analytics: "Analityka dostarczania"
       recent_activity: "Ostatnia aktywność"
       link_performance: "Skuteczność linków"
@@ -3153,8 +3177,51 @@ pl:
       sent: "Wysłano"
       meta_title: "Nr %{id} [%{status}]"
       meta_description: "Zobacz kampanię nr %{id}"
+    send_state:
+      sending_html: "Wysyłanie: wysłano %{sent} z %{total}."
+      sending_no_total_html: "Wysyłanie: dotąd wysłano %{sent}."
+      progress_html: "Wysłano %{sent} z %{total}."
+      progress_no_total_html: "Dotąd wysłano %{sent}."
+      waiting_for_room: "Oczekiwanie na wolne miejsce w limicie godzinowym (%{cap} na godzinę dla kampanii). Wysyłka wznowi się o %{time}. Nic nie przepadnie. Aby wysłać wcześniej, zwiększ limit lub zresetuj limit szybkości na stronie serwera."
+      waiting_for_room_no_time: "Oczekiwanie na wolne miejsce w limicie godzinowym (%{cap} na godzinę dla kampanii). Wysyłka wznowi się samoczynnie. Nic nie przepadnie. Aby wysłać wcześniej, zwiększ limit lub zresetuj limit szybkości na stronie serwera."
+      waiting_for_room_no_cap: "Oczekiwanie na wolne miejsce w limicie godzinowym. Wysyłka wznowi się o %{time}. Nic nie przepadnie. Aby wysłać wcześniej, zwiększ limit lub zresetuj limit szybkości na stronie serwera."
+      waiting_for_room_no_cap_no_time: "Oczekiwanie na wolne miejsce w limicie godzinowym. Wysyłka wznowi się samoczynnie. Nic nie przepadnie. Aby wysłać wcześniej, zwiększ limit lub zresetuj limit szybkości na stronie serwera."
+      automated_mail_title: "Serwer współdzielony z zautomatyzowanymi e-mailami"
+      automated_mail: "Z tego serwera korzystają też zautomatyzowane e-maile. Kampania dostaje swoją część i wznowi się o %{time}."
+      daily_quota_title: "Dzienny limit wyczerpany"
+      daily_quota: "Dzienny limit dostawcy został wyczerpany (%{used} z %{quota} w ciągu 24 godzin). Wysyłka wznowi się o %{time}."
+      daily_quota_no_numbers: "Dzienny limit dostawcy został wyczerpany. Wysyłka wznowi się o %{time}."
+      restarted:
+        one: "Broadcast automatycznie uruchomił tę wysyłkę ponownie (1 raz)."
+        few: "Broadcast automatycznie uruchomił tę wysyłkę ponownie (%{count} razy)."
+        many: "Broadcast automatycznie uruchomił tę wysyłkę ponownie (%{count} razy)."
+        other: "Broadcast automatycznie uruchomił tę wysyłkę ponownie (%{count} razy)."
+      admins_emailed: "Administratorzy kanału otrzymali e-mail o tym błędzie."
+      help_link: "Jak działają limity wysyłki"
+    channel_cannot_send:
+      not_ready: "Ten kanał nie może jeszcze wysyłać: dane nadawcy lub serwer poczty nie są skonfigurowane. Kampanii tego kanału nie można wysłać ani wznowić, dopóki konfiguracja nie zostanie ukończona."
+      setup_link: "Otwórz listę kontrolną konfiguracji"
+      deactivated: "Ten kanał jest dezaktywowany, więc nie wysyła e-maili. Kampanii tego kanału nie można wysłać ani wznowić, dopóki nie zostanie aktywowany ponownie."
+      channel_list_link: "Aktywuj go ponownie na liście kanałów"
+    send_estimate:
+      hours: "Odbiorcy: %{recipients}, %{per_hour} e-maili na godzinę. Szacowany czas: %{duration}."
+      hours_after_wait: "Odbiorcy: %{recipients}, %{per_hour} e-maili na godzinę. Szacowany czas: %{duration}, gdy w limicie godzinowym będzie miejsce. Miejsce w tej godzinie jest wyczerpane lub prawie wyczerpane, więc wysyłka zacznie się od oczekiwania."
+      hours_count:
+        one: "%{formatted} godzina"
+        few: "%{formatted} godziny"
+        many: "%{formatted} godzin"
+        other: "%{formatted} godziny"
+      minutes:
+        one: "%{formatted} minuta"
+        few: "%{formatted} minuty"
+        many: "%{formatted} minut"
+        other: "%{formatted} minuty"
+      shared_with_automated: "Z tego limitu godzinowego korzystają też zautomatyzowane e-maile. Gdy wysyłają oba rodzaje, kampania dostaje co najmniej połowę limitu."
+      daily_quota: "Dzienny limit dostawcy pozwala na około %{emails} e-maili więcej w ciągu następnych 24 godzin; reszta zostanie wysłana później."
+      change_limit: "Zmień limit"
     show_actions:
       send_now: "Wyślij teraz"
+      diagnostic_report: "Wyślij raport diagnostyczny"
       more_actions: "Więcej akcji"
       send_test: "Wyślij testowy e-mail"
       duplicate: "Duplikuj"
@@ -7360,6 +7427,46 @@ pl:
           test_inbox: "Skrzynka testowa"
           test_inbox_description: "E-maile wysłane przez ten serwer są tutaj przechwytywane i nigdy nie trafiają do nikogo. Przechwycone wiadomości są przechowywane przez 7 dni."
           view_test_inbox: "Zobacz skrzynkę testową"
+        daily_quota:
+          heading: "Dzienny limit wysyłki"
+          aws_quota:
+            one: "AWS pozwala na 1 e-mail w ciągu 24 godzin."
+            few: "AWS pozwala na %{quota} e-maile w ciągu 24 godzin."
+            many: "AWS pozwala na %{quota} e-maili w ciągu 24 godzin."
+            other: "AWS pozwala na %{quota} e-maila w ciągu 24 godzin."
+          aws_unlimited: "AWS nie ustala dla tego konta limitu na 24 godziny."
+          aws_sent:
+            one: "W ciągu ostatnich 24 godzin wysłano 1."
+            few: "W ciągu ostatnich 24 godzin wysłano %{sent}."
+            many: "W ciągu ostatnich 24 godzin wysłano %{sent}."
+            other: "W ciągu ostatnich 24 godzin wysłano %{sent}."
+          aws_rate: "Szybkość wysyłki wynosi %{rate} e-maili na sekundę."
+          aws_read_at: "Odczytano z AWS %{time} temu. Broadcast odczytuje go ponownie co 15 minut."
+          aws_read_unused: "Broadcast nie używa ostatniego odczytu z AWS (%{time} temu): nie udało się go powtórzyć w ciągu ostatniej godziny albo serwer, który go odczytał, nie jest aktywny. Broadcast używa dziennego limitu ustawionego w formularzu serwera, jeśli jest ustawiony."
+          unreadable: "Broadcast nie mógł odczytać limitu z AWS (%{error}). Klucz może nie mieć uprawnienia ses:GetAccount. Broadcast używa dziennego limitu ustawionego w formularzu serwera."
+          in_force_aws:
+            one: "Obowiązujący limit: 1 e-mail w ciągu 24 godzin, z AWS."
+            few: "Obowiązujący limit: %{quota} e-maile w ciągu 24 godzin, z AWS."
+            many: "Obowiązujący limit: %{quota} e-maili w ciągu 24 godzin, z AWS."
+            other: "Obowiązujący limit: %{quota} e-maila w ciągu 24 godzin, z AWS."
+          in_force_manual:
+            one: "Obowiązujący limit: 1 e-mail w ciągu 24 godzin, jak ustawiono w formularzu serwera."
+            few: "Obowiązujący limit: %{quota} e-maile w ciągu 24 godzin, jak ustawiono w formularzu serwera."
+            many: "Obowiązujący limit: %{quota} e-maili w ciągu 24 godzin, jak ustawiono w formularzu serwera."
+            other: "Obowiązujący limit: %{quota} e-maila w ciągu 24 godzin, jak ustawiono w formularzu serwera."
+          day_count:
+            one: "Wysłane w ciągu ostatnich 24 godzin przez to konto AWS: 1."
+            few: "Wysłane w ciągu ostatnich 24 godzin przez to konto AWS: %{sent}."
+            many: "Wysłane w ciągu ostatnich 24 godzin przez to konto AWS: %{sent}."
+            other: "Wysłane w ciągu ostatnich 24 godzin przez to konto AWS: %{sent}."
+          bands: "Kampanie i sekwencje zatrzymują się na 95% limitu, więc ostatnie 5% zostaje wolne dla e-maili transakcyjnych. Wysyłka wznawia się samoczynnie, gdy starsze e-maile wypadną z okna 24 godzin."
+          no_quota: "Broadcast nie zna dziennego limitu tego konta, więc nie ogranicza wysyłki w ciągu dnia. Ustaw dzienny limit w formularzu serwera albo użyj klucza API, który może go odczytać."
+          shared_with: "Dzieli dzienny limit z: %{servers}."
+          suggestion:
+            one: "Sugerowany limit godzinowy: 1 e-mail na godzinę (szybkość wysyłki razy 3600, najwyżej dzienny limit). Dzienny limit jest egzekwowany osobno."
+            few: "Sugerowany limit godzinowy: %{rate} e-maile na godzinę (szybkość wysyłki razy 3600, najwyżej dzienny limit). Dzienny limit jest egzekwowany osobno."
+            many: "Sugerowany limit godzinowy: %{rate} e-maili na godzinę (szybkość wysyłki razy 3600, najwyżej dzienny limit). Dzienny limit jest egzekwowany osobno."
+            other: "Sugerowany limit godzinowy: %{rate} e-maila na godzinę (szybkość wysyłki razy 3600, najwyżej dzienny limit). Dzienny limit jest egzekwowany osobno."
         connection:
           heading: "Połączenie"
           access_key_id: "Access Key ID"
@@ -7635,6 +7742,19 @@ pl:
         connection_test_failed_html: "<strong>Test połączenia nie powiódł się</strong> o %{time}"
         created_ago: "Utworzono %{time} temu"
         updated_ago: "Zaktualizowano %{time} temu"
+      daily_quota_fields:
+        suggestion:
+          one: "Na podstawie limitu AWS sugerowany limit godzinowy to 1 e-mail na godzinę. Dzienny limit jest egzekwowany osobno."
+          few: "Na podstawie limitu AWS sugerowany limit godzinowy to %{rate} e-maile na godzinę. Dzienny limit jest egzekwowany osobno."
+          many: "Na podstawie limitu AWS sugerowany limit godzinowy to %{rate} e-maili na godzinę. Dzienny limit jest egzekwowany osobno."
+          other: "Na podstawie limitu AWS sugerowany limit godzinowy to %{rate} e-maila na godzinę. Dzienny limit jest egzekwowany osobno."
+        use_suggestion: "Użyj tej wartości"
+        daily_quota: "Dzienny limit (e-maile na 24 godziny)"
+        daily_quota_hint: "Liczba e-maili na 24 godziny dozwolona przez dostawcę; zostaw puste, jeśli jej nie znasz. Broadcast sam odczytuje limit, gdy serwer używa klucza API AWS, który może go odczytać, i ta wartość ma pierwszeństwo."
+        quota_shared_with: "Dzieli dzienny limit z"
+        quota_shared_with_none: "Tylko ten serwer (lub wykryte po koncie AWS)"
+        quota_shared_with_hint: "AWS liczy jeden dzienny limit na konto AWS i region. Broadcast rozpoznaje serwery jednego konta po ich kluczach; wybierz tu serwer, gdy to nie działa, na przykład dla starego klucza SMTP."
+        quota_shared_with_locked: "Ten serwer dzieli dzienny limit z serwerem w innym kanale. Tylko użytkownik, który może otworzyć tamten kanał, może zmienić to powiązanie."
       form:
         edit_title: "Edytuj serwer poczty"
         new_title: "Nowy serwer poczty"
@@ -10669,6 +10789,20 @@ pl:
         failed: "Klucz nie został zaakceptowany. Spróbuj ponownie lub wpisz kod."
       expired: "Sesja logowania wygasła. Zaloguj się ponownie."
       sign_in_again: "Zaloguj się ponownie."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Kampania „%{name}” zatrzymała się, zanim została wysłana do wszystkich"
+      greeting: "Cześć %{name},"
+      greeting_no_name: "Cześć,"
+      intro: "Wysyłka kampanii „%{name}” została zatrzymana. Jej status to teraz Nieudana."
+      reason: "Powód: %{reason}"
+      no_reason: "nie zapisano powodu."
+      progress: "Została wysłana do %{sent} z %{total} odbiorców."
+      progress_no_total: "Przed zatrzymaniem została wysłana do %{sent} odbiorców."
+      progress_none: "Nie powiodła się, zanim wysłano jakikolwiek e-mail."
+      next: "Otwórz kampanię, usuń przyczynę i kliknij Wznów. Wznów wysyła tylko do odbiorców, którzy jeszcze jej nie otrzymali."
+      open: "Otwórz kampanię"
 
   user_mailer:
     password_reset:

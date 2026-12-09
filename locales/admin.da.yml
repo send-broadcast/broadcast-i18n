@@ -1562,6 +1562,9 @@ da:
         auto_check_help: "Søger hver time og viser en meddelelse, når en nyere version er tilgængelig. Slås det fra, skjules meddelelsen; det opgraderer under ingen omstændigheder noget af sig selv."
         plugin_telemetry: "Del antal plugin-installationer og plugin-fejl med plugin-kataloget"
         plugin_telemetry_help: "Sender plugin-id'er og -versioner, Broadcast-versionen og antal fejl pr. hook og fejlkode. Aldrig fejltekst eller abonnentdata."
+        send_incidents: "Del anonyme rapporter om afsendelsesproblemer"
+        send_incidents_help: "Slået fra som standard. Når det er slået til, sender Broadcast en lille anonym hændelse til sendbroadcast.net, når en afsendelse mislykkes, venter på en grænse eller bliver genstartet automatisk. Hændelsen indeholder kun tal og koder: Broadcast-versionen, hændelseskoden, grænser, antal og udbydertypen. Ingen licensnøgle, ingen adresser, emnelinjer eller domæner, og IP-adressen bliver ikke gemt."
+        send_incidents_link: "Hvad der sendes"
         title: "Søg efter opdateringer"
       developer_builds:
         title: "Udviklerbuilds"
@@ -1616,6 +1619,8 @@ da:
         auto_check_off: "Automatisk søgning efter opdateringer er slået fra."
         plugin_telemetry_on: "Antal plugin-installationer og plugin-fejl deles med plugin-kataloget."
         plugin_telemetry_off: "Antal plugin-installationer og plugin-fejl deles ikke."
+        send_incidents_on: "Anonyme rapporter om afsendelsesproblemer bliver delt med sendbroadcast.net."
+        send_incidents_off: "Anonyme rapporter om afsendelsesproblemer bliver ikke delt."
       confirm:
         installed_notes: "Aktuelt installeret version"
         upgrade:
@@ -2684,6 +2689,25 @@ da:
       submit: "Opdater segmenter"
     create:
       updated: "Målgruppen blev opdateret"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Diagnoserapport for afsendelsen"
+      intro: "Rapporten hjælper supporten med at finde ud af, hvorfor en afsendelse venter eller er stoppet. Herunder ser du præcis det dokument, der sendes til sendbroadcast.net, når du klikker på Send."
+      included: "Den indeholder kampagnens status, tidspunkter og antal, udbydertypen, grænser og antal for dens mailservere, afsendelsesloggen, Broadcast-versionen og antal jobs. Den indeholder aldrig emnelinjer, indhold, navne, e-mailadresser, domæner, servernavne, værtsnavne, adgangskoder, nøgler eller tekst fra fejlmeddelelser. Installationens licensnøgle sendes med, så supporten ved, hvem du er."
+      last_report: "Seneste rapport: %{id}, sendt %{time}."
+      no_license: "Denne installation har ingen licensnøgle, så rapporten kan ikke sendes."
+      no_license_link: "Sådan tilføjer du licensnøglen"
+      description_label: "Hvad skete der? (valgfrit)"
+      description_hint: "Skriv ikke adgangskoder eller nøgler. E-mailadresser og nøgler fjernes, før teksten sendes."
+      send: "Send"
+      sending: "Sender..."
+    result:
+      sent: "Rapport %{id} er sendt. Oplys dette ID, når du skriver til supporten."
+      copy_id: "Kopiér ID"
+      license_body: "Rapporten blev ikke sendt, fordi licensnøglen på denne installation ikke blev genkendt."
+      no_license: "Rapporten blev ikke sendt: denne installation har ingen licensnøgle."
+      expired: "Rapporten er over en time gammel og blev ikke sendt. Åbn dialogen igen for at lave en ny."
+      failed: "Rapporten kunne ikke sendes. Prøv igen senere."
 
   broadcasts:
     audience_extras:
@@ -3037,12 +3061,12 @@ da:
       scheduled_for: "Planlagt til %{time}"
       failed: "Kampagnen kunne ikke sendes"
       stalled: "Afsendelsen ser ud til at være gået i stå"
-      stalled_hint: "Der er ikke sendt e-mails i over 5 minutter. Prøv at sætte kampagnen på pause og genoptage den."
+      stalled_hint: "Afsendelsesjobbet har ikke givet livstegn i over 10 minutter, og der er ingen planlagt ventetid. Sæt kampagnen på pause og genoptag den, eller afbryd den."
       waiting_for_room: "Venter på ledig kapacitet på mailserveren"
-      waiting_for_room_hint: "Serverens timegrænse for kampagner er brugt op. Afsendelsen fortsætter af sig selv (omkring %{time}). Vil du sende før, kan du hæve grænsen eller nulstille hastighedsgrænsen på serversiden."
       retrying: "Afsendelsen stoppede et øjeblik"
       retrying_hint: "Mailserveren tog ikke imod den seneste mail: %{reason}. Broadcast prøver igen af sig selv %{time} (forsøg %{attempt} af %{max})."
       paused_in_flight: "Mails, der allerede var på vej, da du satte på pause, kan stadig nå frem. Antallet af modtagere holder op med at stige om et øjeblik."
+      diagnostic_report: "Send diagnoserapport"
       delivery_analytics: "Leveringsstatistik"
       recent_activity: "Seneste aktivitet"
       link_performance: "Linkresultater"
@@ -3055,8 +3079,45 @@ da:
       sent: "Sendt"
       meta_title: "#%{id} [%{status}]"
       meta_description: "Se kampagne nr. %{id}"
+    send_state:
+      sending_html: "Sender: %{sent} af %{total} sendt."
+      sending_no_total_html: "Sender: %{sent} sendt indtil nu."
+      progress_html: "%{sent} af %{total} sendt."
+      progress_no_total_html: "%{sent} sendt indtil nu."
+      waiting_for_room: "Venter på ledig plads i timegrænsen (%{cap} i timen for kampagner). Fortsætter %{time}. Intet går tabt. Vil du sende før, kan du hæve grænsen eller nulstille hastighedsgrænsen på serversiden."
+      waiting_for_room_no_time: "Venter på ledig plads i timegrænsen (%{cap} i timen for kampagner). Afsendelsen fortsætter af sig selv. Intet går tabt. Vil du sende før, kan du hæve grænsen eller nulstille hastighedsgrænsen på serversiden."
+      waiting_for_room_no_cap: "Venter på ledig plads i timegrænsen. Fortsætter %{time}. Intet går tabt. Vil du sende før, kan du hæve grænsen eller nulstille hastighedsgrænsen på serversiden."
+      waiting_for_room_no_cap_no_time: "Venter på ledig plads i timegrænsen. Afsendelsen fortsætter af sig selv. Intet går tabt. Vil du sende før, kan du hæve grænsen eller nulstille hastighedsgrænsen på serversiden."
+      automated_mail_title: "Serveren deles med automatiserede mails"
+      automated_mail: "Automatiserede mails bruger også denne server. Kampagnen får sin andel og fortsætter %{time}."
+      daily_quota_title: "Den daglige kvote er brugt op"
+      daily_quota: "Udbyderens daglige kvote er brugt op (%{used} af %{quota} på 24 timer). Fortsætter %{time}."
+      daily_quota_no_numbers: "Udbyderens daglige kvote er brugt op. Fortsætter %{time}."
+      restarted:
+        one: "Broadcast genstartede denne afsendelse automatisk (1 gang)."
+        other: "Broadcast genstartede denne afsendelse automatisk (%{count} gange)."
+      admins_emailed: "Kanalens administratorer har fået en mail om fejlen."
+      help_link: "Sådan fungerer afsendelsesgrænser"
+    channel_cannot_send:
+      not_ready: "Denne kanal kan ikke sende endnu: dens afsenderoplysninger eller dens mailserver er ikke sat op. Kampagner i denne kanal kan ikke sendes eller genoptages, før opsætningen er færdig."
+      setup_link: "Åbn tjeklisten for opsætning"
+      deactivated: "Denne kanal er deaktiveret, så den sender ingen e-mails. Kampagner i denne kanal kan ikke sendes eller genoptages, før den er genaktiveret."
+      channel_list_link: "Genaktiver den på kanallisten"
+    send_estimate:
+      hours: "%{recipients} modtagere med %{per_hour} mails i timen: cirka %{duration}."
+      hours_after_wait: "%{recipients} modtagere med %{per_hour} mails i timen: cirka %{duration}, når timegrænsen har plads. Pladsen i denne time er brugt op eller næsten, så afsendelsen starter med en ventetid."
+      hours_count:
+        one: "%{formatted} time"
+        other: "%{formatted} timer"
+      minutes:
+        one: "%{formatted} minut"
+        other: "%{formatted} minutter"
+      shared_with_automated: "Automatiserede mails bruger også denne timegrænse. Mens begge sender, får kampagnen mindst halvdelen af den."
+      daily_quota: "Udbyderens daglige kvote tillader cirka %{emails} mails mere de næste 24 timer; resten sendes derefter."
+      change_limit: "Skift grænsen"
     show_actions:
       send_now: "Send nu"
+      diagnostic_report: "Send diagnoserapport"
       more_actions: "Flere handlinger"
       send_test: "Send testmail"
       duplicate: "Dupliker"
@@ -7106,6 +7167,34 @@ da:
           test_inbox: "Testindbakke"
           test_inbox_description: "E-mails, der sendes via denne server, opfanges her og leveres aldrig til nogen. Opfangede mails gemmes i 7 dage."
           view_test_inbox: "Se testindbakke"
+        daily_quota:
+          heading: "Daglig afsendelseskvote"
+          aws_quota:
+            one: "AWS tillader 1 mail pr. 24 timer."
+            other: "AWS tillader %{quota} mails pr. 24 timer."
+          aws_unlimited: "AWS har ingen 24-timers kvote for denne konto."
+          aws_sent:
+            one: "1 er sendt de seneste 24 timer."
+            other: "%{sent} er sendt de seneste 24 timer."
+          aws_rate: "Afsendelseshastigheden er %{rate} mails pr. sekund."
+          aws_read_at: "Læst fra AWS for %{time} siden. Broadcast læser den igen hvert 15. minut."
+          aws_read_unused: "Broadcast bruger ikke den seneste læsning fra AWS (for %{time} siden): den kunne ikke læses igen inden for den seneste time, eller serveren, der læste den, er ikke aktiv. Broadcast bruger den daglige kvote, du har angivet i serverformularen, hvis der er en."
+          unreadable: "Broadcast kunne ikke læse kvoten fra AWS (%{error}). Nøglen har måske ikke tilladelsen ses:GetAccount. Broadcast bruger den daglige kvote, du har angivet i serverformularen."
+          in_force_aws:
+            one: "Gældende kvote: 1 mail pr. 24 timer, fra AWS."
+            other: "Gældende kvote: %{quota} mails pr. 24 timer, fra AWS."
+          in_force_manual:
+            one: "Gældende kvote: 1 mail pr. 24 timer, som angivet i serverformularen."
+            other: "Gældende kvote: %{quota} mails pr. 24 timer, som angivet i serverformularen."
+          day_count:
+            one: "Sendt de seneste 24 timer via denne AWS-konto: 1."
+            other: "Sendt de seneste 24 timer via denne AWS-konto: %{sent}."
+          bands: "Kampagner og sekvenser stopper ved 95 % af kvoten, så de sidste 5 % er ledige til transaktionsmails. Afsendelsen fortsætter af sig selv, når ældre mails falder ud af 24-timersvinduet."
+          no_quota: "Broadcast kender ikke kontoens daglige kvote og begrænser derfor ikke dagen. Angiv den daglige kvote i serverformularen, eller brug en API-nøgle, der må læse den."
+          shared_with: "Deler sin daglige kvote med: %{servers}."
+          suggestion:
+            one: "Foreslået timegrænse: 1 mail i timen (afsendelseshastigheden gange 3.600, højst den daglige kvote). Den daglige kvote håndhæves for sig."
+            other: "Foreslået timegrænse: %{rate} mails i timen (afsendelseshastigheden gange 3.600, højst den daglige kvote). Den daglige kvote håndhæves for sig."
         connection:
           heading: "Forbindelse"
           access_key_id: "Access Key ID"
@@ -7379,6 +7468,17 @@ da:
         connection_test_failed_html: "<strong>Forbindelsestesten mislykkedes</strong> %{time}"
         created_ago: "Oprettet for %{time} siden"
         updated_ago: "Opdateret for %{time} siden"
+      daily_quota_fields:
+        suggestion:
+          one: "Ud fra AWS-kvoten er den foreslåede timegrænse 1 mail i timen. Den daglige kvote håndhæves for sig."
+          other: "Ud fra AWS-kvoten er den foreslåede timegrænse %{rate} mails i timen. Den daglige kvote håndhæves for sig."
+        use_suggestion: "Brug denne"
+        daily_quota: "Daglig kvote (mails pr. 24 timer)"
+        daily_quota_hint: "Antal mails pr. 24 timer, som udbyderen tillader; lad feltet være tomt, hvis du ikke ved det. Broadcast læser selv kvoten, når serveren bruger en AWS API-nøgle, der må læse den, og den værdi vinder."
+        quota_shared_with: "Deler sin daglige kvote med"
+        quota_shared_with_none: "Kun denne server (eller fundet via AWS-kontoen)"
+        quota_shared_with_hint: "AWS tæller én daglig kvote pr. AWS-konto og region. Broadcast finder serverne for en konto ud fra deres nøgler; vælg en server her, når det ikke virker, for eksempel for en gammel SMTP-nøgle."
+        quota_shared_with_locked: "Denne server deler sin daglige kvote med en server i en anden kanal. Kun en bruger, der kan åbne den kanal, kan ændre koblingen."
       form:
         edit_title: "Rediger mailserver"
         new_title: "Ny mailserver"
@@ -10277,6 +10377,20 @@ da:
         failed: "Nøglen blev ikke godkendt. Prøv igen, eller indtast en kode."
       expired: "Dit login er udløbet. Log ind igen."
       sign_in_again: "Log ind igen."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Kampagnen \"%{name}\" stoppede, før den blev sendt til alle"
+      greeting: "Hej %{name}"
+      greeting_no_name: "Hej"
+      intro: "Kampagnen \"%{name}\" stoppede afsendelsen. Dens status er nu Mislykkedes."
+      reason: "Årsag: %{reason}"
+      no_reason: "der blev ikke registreret nogen årsag."
+      progress: "Den blev sendt til %{sent} af %{total} modtagere."
+      progress_no_total: "Den blev sendt til %{sent} modtagere, før den stoppede."
+      progress_none: "Den mislykkedes, før den sendte nogen mail."
+      next: "Åbn kampagnen, ret årsagen, og klik derefter på Genoptag. Genoptag sender kun til de modtagere, der ikke har fået den endnu."
+      open: "Åbn kampagnen"
 
   user_mailer:
     password_reset:

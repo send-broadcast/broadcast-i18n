@@ -1562,6 +1562,9 @@ pt-BR:
         auto_check_help: "Verifica a cada hora e mostra um aviso quando houver uma versão mais nova. Desativar isto oculta o aviso; em nenhum dos casos algo é atualizado sozinho."
         plugin_telemetry: "Compartilhar com o diretório de plugins o número de instalações e erros dos plugins"
         plugin_telemetry_help: "Envia os ids e as versões dos plugins, a versão do Broadcast e o número de erros por hook e código de erro. Nunca o texto dos erros nem dados de assinantes."
+        send_incidents: "Compartilhar relatórios anônimos de incidentes de envio"
+        send_incidents_help: "Desativado por padrão. Quando ativado, o Broadcast envia um pequeno evento anônimo para sendbroadcast.net quando um envio falha, espera por um limite ou é reiniciado automaticamente. O evento tem apenas números e códigos: a versão do Broadcast, o código do evento, limites, contagens e o tipo de provedor. Nenhuma chave de licença, nenhum endereço, assunto ou domínio, e o endereço IP não é armazenado."
+        send_incidents_link: "O que é enviado"
         title: "Verificar atualizações"
       developer_builds:
         title: "Builds de desenvolvimento"
@@ -1616,6 +1619,8 @@ pt-BR:
         auto_check_off: "As verificações automáticas de atualização estão desativadas."
         plugin_telemetry_on: "O número de instalações e erros dos plugins será compartilhado com o diretório de plugins."
         plugin_telemetry_off: "O número de instalações e erros dos plugins não é compartilhado."
+        send_incidents_on: "Os relatórios anônimos de incidentes de envio serão compartilhados com sendbroadcast.net."
+        send_incidents_off: "Os relatórios anônimos de incidentes de envio não são compartilhados."
       confirm:
         installed_notes: "Versão instalada atualmente"
         upgrade:
@@ -2684,6 +2689,25 @@ pt-BR:
       submit: "Atualizar segmentos"
     create:
       updated: "Direcionamento de assinantes atualizado"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Relatório de diagnóstico do envio"
+      intro: "Este relatório ajuda o suporte a descobrir por que um envio está esperando ou parou. Abaixo está o documento exato que é enviado para sendbroadcast.net quando você clica em Enviar."
+      included: "Ele contém o status, os horários e as contagens da campanha, o tipo de provedor, os limites e as contagens dos seus servidores de e-mail, o registro do envio, a versão do Broadcast e o número de jobs. Ele nunca contém assuntos, conteúdo, nomes, endereços de e-mail, domínios, nomes de servidores, nomes de host, senhas, chaves ou o texto de mensagens de erro. A chave de licença desta instalação é enviada junto, para que o suporte saiba quem você é."
+      last_report: "Último relatório: %{id}, enviado %{time}."
+      no_license: "Esta instalação não tem chave de licença, então o relatório não pode ser enviado."
+      no_license_link: "Como adicionar a chave de licença"
+      description_label: "O que aconteceu? (opcional)"
+      description_hint: "Não digite senhas nem chaves. Endereços de e-mail e chaves são removidos antes de o texto ser enviado."
+      send: "Enviar"
+      sending: "Enviando..."
+    result:
+      sent: "Relatório %{id} enviado. Informe este ID quando escrever para o suporte."
+      copy_id: "Copiar ID"
+      license_body: "O relatório não foi enviado porque a chave de licença desta instalação não foi reconhecida."
+      no_license: "O relatório não foi enviado: esta instalação não tem chave de licença."
+      expired: "Este relatório tem mais de uma hora e não foi enviado. Abra a janela de novo para criar um novo."
+      failed: "Não foi possível enviar o relatório. Tente de novo mais tarde."
 
   broadcasts:
     audience_extras:
@@ -3037,12 +3061,12 @@ pt-BR:
       scheduled_for: "Agendada para %{time}"
       failed: "Falha no envio da campanha"
       stalled: "O envio parece travado"
-      stalled_hint: "Nenhum e-mail enviado há mais de 5 minutos. Tente pausar e retomar a campanha."
+      stalled_hint: "A tarefa de envio não dá sinal de vida há mais de 10 minutos, e nenhuma espera está agendada. Pause e retome a campanha, ou interrompa-a."
       waiting_for_room: "Aguardando capacidade no servidor de e-mail"
-      waiting_for_room_hint: "O limite por hora do servidor para campanhas foi atingido. O envio continua sozinho (por volta de %{time}). Para enviar antes, aumente o limite ou redefina o limite de taxa na página do servidor."
       retrying: "O envio parou por um momento"
       retrying_hint: "O servidor de e-mail não aceitou o último e-mail: %{reason}. O Broadcast tenta de novo sozinho às %{time} (tentativa %{attempt} de %{max})."
       paused_in_flight: "E-mails que já estavam a caminho quando você pausou ainda podem chegar. A contagem de destinatários para em instantes."
+      diagnostic_report: "Enviar relatório de diagnóstico"
       delivery_analytics: "Análise de entrega"
       recent_activity: "Atividade recente"
       link_performance: "Desempenho dos links"
@@ -3055,8 +3079,45 @@ pt-BR:
       sent: "Enviada"
       meta_title: "Nº %{id} [%{status}]"
       meta_description: "Ver a campanha nº %{id}"
+    send_state:
+      sending_html: "Enviando: %{sent} de %{total} enviados."
+      sending_no_total_html: "Enviando: %{sent} enviados até agora."
+      progress_html: "%{sent} de %{total} enviados."
+      progress_no_total_html: "%{sent} enviados até agora."
+      waiting_for_room: "Aguardando capacidade no limite por hora (%{cap} por hora para campanhas). Continua às %{time}. Nada é perdido. Para enviar antes, aumente o limite ou redefina o limite de taxa na página do servidor."
+      waiting_for_room_no_time: "Aguardando capacidade no limite por hora (%{cap} por hora para campanhas). O envio continua sozinho. Nada é perdido. Para enviar antes, aumente o limite ou redefina o limite de taxa na página do servidor."
+      waiting_for_room_no_cap: "Aguardando capacidade no limite por hora. Continua às %{time}. Nada é perdido. Para enviar antes, aumente o limite ou redefina o limite de taxa na página do servidor."
+      waiting_for_room_no_cap_no_time: "Aguardando capacidade no limite por hora. O envio continua sozinho. Nada é perdido. Para enviar antes, aumente o limite ou redefina o limite de taxa na página do servidor."
+      automated_mail_title: "Servidor compartilhado com e-mails automatizados"
+      automated_mail: "E-mails automatizados também estão usando este servidor. A campanha recebe a sua parte e continua às %{time}."
+      daily_quota_title: "Cota diária esgotada"
+      daily_quota: "A cota diária do provedor está esgotada (%{used} de %{quota} em 24 horas). Continua às %{time}."
+      daily_quota_no_numbers: "A cota diária do provedor está esgotada. Continua às %{time}."
+      restarted:
+        one: "O Broadcast reiniciou este envio automaticamente (1 vez)."
+        other: "O Broadcast reiniciou este envio automaticamente (%{count} vezes)."
+      admins_emailed: "Os administradores do canal receberam um e-mail sobre esta falha."
+      help_link: "Como funcionam os limites de envio"
+    channel_cannot_send:
+      not_ready: "Este canal ainda não pode enviar: os dados do remetente ou o servidor de e-mail não estão configurados. As campanhas deste canal não podem ser enviadas nem retomadas até que a configuração esteja concluída."
+      setup_link: "Abrir o checklist de configuração"
+      deactivated: "Este canal está desativado, então não envia e-mails. As campanhas deste canal não podem ser enviadas nem retomadas até que ele seja reativado."
+      channel_list_link: "Reative-o na lista de canais"
+    send_estimate:
+      hours: "%{recipients} destinatários a %{per_hour} e-mails por hora: cerca de %{duration}."
+      hours_after_wait: "%{recipients} destinatários a %{per_hour} e-mails por hora: cerca de %{duration} quando o limite por hora tiver capacidade. A capacidade desta hora está esgotada ou quase, então o envio começa com uma espera."
+      hours_count:
+        one: "%{formatted} hora"
+        other: "%{formatted} horas"
+      minutes:
+        one: "%{formatted} minuto"
+        other: "%{formatted} minutos"
+      shared_with_automated: "E-mails automatizados também usam este limite por hora. Enquanto os dois enviam, a campanha recebe pelo menos metade dele."
+      daily_quota: "A cota diária do provedor permite cerca de mais %{emails} e-mails nas próximas 24 horas; o restante é enviado depois disso."
+      change_limit: "Alterar o limite"
     show_actions:
       send_now: "Enviar agora"
+      diagnostic_report: "Enviar relatório de diagnóstico"
       more_actions: "Mais ações"
       send_test: "Enviar e-mail de teste"
       duplicate: "Duplicar"
@@ -7106,6 +7167,34 @@ pt-BR:
           test_inbox: "Caixa de teste"
           test_inbox_description: "Os e-mails enviados por este servidor são capturados aqui e nunca entregues a ninguém. Os e-mails capturados ficam guardados por 7 dias."
           view_test_inbox: "Ver caixa de teste"
+        daily_quota:
+          heading: "Cota diária de envio"
+          aws_quota:
+            one: "A AWS permite 1 e-mail a cada 24 horas."
+            other: "A AWS permite %{quota} e-mails a cada 24 horas."
+          aws_unlimited: "A AWS não define uma cota de 24 horas para esta conta."
+          aws_sent:
+            one: "1 foi enviado nas últimas 24 horas."
+            other: "%{sent} foram enviados nas últimas 24 horas."
+          aws_rate: "A taxa de envio é de %{rate} e-mails por segundo."
+          aws_read_at: "Lido da AWS há %{time}. O Broadcast lê de novo a cada 15 minutos."
+          aws_read_unused: "O Broadcast não usa a última leitura da AWS (há %{time}): não foi possível ler de novo na última hora, ou o servidor que fez a leitura não está ativo. O Broadcast usa a cota diária definida no formulário do servidor, se houver."
+          unreadable: "O Broadcast não conseguiu ler a cota da AWS (%{error}). A chave pode não ter a permissão ses:GetAccount. O Broadcast usa a cota diária definida no formulário do servidor."
+          in_force_aws:
+            one: "Cota em vigor: 1 e-mail a cada 24 horas, da AWS."
+            other: "Cota em vigor: %{quota} e-mails a cada 24 horas, da AWS."
+          in_force_manual:
+            one: "Cota em vigor: 1 e-mail a cada 24 horas, definida no formulário do servidor."
+            other: "Cota em vigor: %{quota} e-mails a cada 24 horas, definida no formulário do servidor."
+          day_count:
+            one: "Enviados nas últimas 24 horas por esta conta da AWS: 1."
+            other: "Enviados nas últimas 24 horas por esta conta da AWS: %{sent}."
+          bands: "Campanhas e sequências param em 95% da cota, para que os últimos 5% fiquem livres para e-mails transacionais. O envio continua sozinho quando e-mails mais antigos saem da janela de 24 horas."
+          no_quota: "O Broadcast não conhece a cota diária desta conta, então não limita o dia. Defina a cota diária no formulário do servidor, ou use uma chave de API que possa lê-la."
+          shared_with: "Compartilha a cota diária com: %{servers}."
+          suggestion:
+            one: "Limite por hora sugerido: 1 e-mail por hora (a taxa de envio vezes 3.600, no máximo a cota diária). A cota diária é aplicada separadamente."
+            other: "Limite por hora sugerido: %{rate} e-mails por hora (a taxa de envio vezes 3.600, no máximo a cota diária). A cota diária é aplicada separadamente."
         connection:
           heading: "Conexão"
           access_key_id: "Access Key ID"
@@ -7379,6 +7468,17 @@ pt-BR:
         connection_test_failed_html: "<strong>O teste de conexão falhou</strong> às %{time}"
         created_ago: "Criado há %{time}"
         updated_ago: "Atualizado há %{time}"
+      daily_quota_fields:
+        suggestion:
+          one: "Com base na cota da AWS, o limite por hora sugerido é de 1 e-mail por hora. A cota diária é aplicada separadamente."
+          other: "Com base na cota da AWS, o limite por hora sugerido é de %{rate} e-mails por hora. A cota diária é aplicada separadamente."
+        use_suggestion: "Usar este valor"
+        daily_quota: "Cota diária (e-mails a cada 24 horas)"
+        daily_quota_hint: "E-mails a cada 24 horas permitidos pelo provedor; deixe em branco se não souber. O Broadcast lê a cota sozinho quando o servidor usa uma chave de API da AWS que pode lê-la, e esse valor prevalece."
+        quota_shared_with: "Compartilha a cota diária com"
+        quota_shared_with_none: "Apenas este servidor (ou encontrado pela conta da AWS)"
+        quota_shared_with_hint: "A AWS conta uma cota diária por conta da AWS e região. O Broadcast encontra os servidores de uma mesma conta pelas chaves; escolha um servidor aqui quando isso não funcionar, por exemplo para uma chave SMTP antiga."
+        quota_shared_with_locked: "Este servidor compartilha a cota diária com um servidor de outro canal. Somente um usuário que pode abrir esse canal pode alterar este vínculo."
       form:
         edit_title: "Editar servidor de e-mail"
         new_title: "Novo servidor de e-mail"
@@ -10277,6 +10377,20 @@ pt-BR:
         failed: "A chave não foi aceita. Tente novamente ou informe um código."
       expired: "Seu login expirou. Entre novamente."
       sign_in_again: "Entre novamente."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "A campanha \"%{name}\" parou antes de ser enviada para todos"
+      greeting: "Olá, %{name},"
+      greeting_no_name: "Olá,"
+      intro: "A campanha \"%{name}\" parou de ser enviada. O status dela agora é Com falha."
+      reason: "Motivo: %{reason}"
+      no_reason: "nenhum motivo foi registrado."
+      progress: "Ela foi enviada para %{sent} de %{total} destinatários."
+      progress_no_total: "Ela foi enviada para %{sent} destinatários antes de parar."
+      progress_none: "Ela falhou antes de enviar qualquer e-mail."
+      next: "Abra a campanha, corrija a causa e clique em Retomar. Retomar envia apenas para os destinatários que ainda não a receberam."
+      open: "Abrir a campanha"
 
   user_mailer:
     password_reset:

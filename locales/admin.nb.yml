@@ -1562,6 +1562,9 @@ nb:
         auto_check_help: "Sjekker hver time og viser et varsel når en nyere versjon er tilgjengelig. Hvis du slår dette av, skjules varselet; uansett oppgraderes ingenting av seg selv."
         plugin_telemetry: "Del antall plugininstallasjoner og pluginfeil med pluginkatalogen"
         plugin_telemetry_help: "Sender plugin-ID-er og -versjoner, Broadcast-versjonen og antall feil per hook og feilkode. Aldri feiltekst eller abonnentdata."
+        send_incidents: "Del anonyme rapporter om utsendingsproblemer"
+        send_incidents_help: "Av som standard. Når dette er på, sender Broadcast en liten anonym hendelse til sendbroadcast.net når en utsending mislykkes, venter på en grense eller blir startet på nytt automatisk. Hendelsen inneholder bare tall og koder: Broadcast-versjonen, hendelseskoden, grenser, antall og leverandørtypen. Ingen lisensnøkkel, ingen adresser, emner eller domener, og IP-adressen lagres ikke."
+        send_incidents_link: "Hva som sendes"
         title: "Se etter oppdateringer"
       developer_builds:
         title: "Utviklerbygg"
@@ -1616,6 +1619,8 @@ nb:
         auto_check_off: "Automatiske oppdateringssjekker er slått av."
         plugin_telemetry_on: "Antall plugininstallasjoner og pluginfeil deles med pluginkatalogen."
         plugin_telemetry_off: "Antall plugininstallasjoner og pluginfeil deles ikke."
+        send_incidents_on: "Anonyme rapporter om utsendingsproblemer deles med sendbroadcast.net."
+        send_incidents_off: "Anonyme rapporter om utsendingsproblemer deles ikke."
       confirm:
         installed_notes: "Installert versjon"
         upgrade:
@@ -2684,6 +2689,25 @@ nb:
       submit: "Oppdater segmenter"
     create:
       updated: "Målrettingen av abonnenter er oppdatert"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Diagnoserapport for utsendingen"
+      intro: "Rapporten hjelper kundestøtte med å finne ut hvorfor en utsending venter eller har stoppet. Nedenfor ser du nøyaktig dokumentet som sendes til sendbroadcast.net når du klikker på Send."
+      included: "Den inneholder kampanjens status, tidspunkter og antall, leverandørtypen, grenser og antall for e-postserverne, utsendingsloggen, Broadcast-versjonen og antall jobber. Den inneholder aldri emner, innhold, navn, e-postadresser, domener, servernavn, vertsnavn, passord, nøkler eller tekst fra feilmeldinger. Lisensnøkkelen for denne installasjonen sendes med, slik at kundestøtte vet hvem du er."
+      last_report: "Siste rapport: %{id}, sendt %{time}."
+      no_license: "Denne installasjonen har ingen lisensnøkkel, så rapporten kan ikke sendes."
+      no_license_link: "Slik legger du til lisensnøkkelen"
+      description_label: "Hva skjedde? (valgfritt)"
+      description_hint: "Ikke skriv inn passord eller nøkler. E-postadresser og nøkler fjernes før teksten sendes."
+      send: "Send"
+      sending: "Sender..."
+    result:
+      sent: "Rapport %{id} er sendt. Oppgi denne ID-en når du skriver til kundestøtte."
+      copy_id: "Kopier ID"
+      license_body: "Rapporten ble ikke sendt fordi lisensnøkkelen på denne installasjonen ikke ble gjenkjent."
+      no_license: "Rapporten ble ikke sendt: denne installasjonen har ingen lisensnøkkel."
+      expired: "Rapporten er over en time gammel og ble ikke sendt. Åpne dialogen igjen for å lage en ny."
+      failed: "Rapporten kunne ikke sendes. Prøv igjen senere."
 
   broadcasts:
     audience_extras:
@@ -3037,12 +3061,12 @@ nb:
       scheduled_for: "Planlagt til %{time}"
       failed: "Kampanjen kunne ikke sendes"
       stalled: "Utsendingen ser ut til å ha stoppet opp"
-      stalled_hint: "Ingen e-poster er sendt på over 5 minutter. Prøv å sette kampanjen på pause og gjenoppta den."
+      stalled_hint: "Utsendingsjobben har ikke vist livstegn på over 10 minutter, og ingen venting er planlagt. Sett kampanjen på pause og gjenoppta den, eller avbryt den."
       waiting_for_room: "Venter på ledig kapasitet på e-postserveren"
-      waiting_for_room_hint: "Serverens timegrense for kampanjer er brukt opp. Utsendingen fortsetter av seg selv (rundt %{time}). Vil du sende tidligere, kan du øke grensen eller tilbakestille hastighetsgrensen på serversiden."
       retrying: "Utsendingen stoppet et øyeblikk"
       retrying_hint: "E-postserveren tok ikke imot den siste e-posten: %{reason}. Broadcast prøver igjen av seg selv %{time} (forsøk %{attempt} av %{max})."
       paused_in_flight: "E-poster som allerede var på vei da du satte på pause, kan fortsatt komme frem. Antall mottakere slutter å øke om et øyeblikk."
+      diagnostic_report: "Send diagnoserapport"
       delivery_analytics: "Leveringsanalyse"
       recent_activity: "Nylig aktivitet"
       link_performance: "Lenkeresultater"
@@ -3055,8 +3079,45 @@ nb:
       sent: "Sendt"
       meta_title: "nr. %{id} [%{status}]"
       meta_description: "Vis kampanje nr. %{id}"
+    send_state:
+      sending_html: "Sender: %{sent} av %{total} sendt."
+      sending_no_total_html: "Sender: %{sent} sendt så langt."
+      progress_html: "%{sent} av %{total} sendt."
+      progress_no_total_html: "%{sent} sendt så langt."
+      waiting_for_room: "Venter på ledig plass i timegrensen (%{cap} per time for kampanjer). Fortsetter %{time}. Ingenting går tapt. Vil du sende tidligere, kan du øke grensen eller tilbakestille hastighetsgrensen på serversiden."
+      waiting_for_room_no_time: "Venter på ledig plass i timegrensen (%{cap} per time for kampanjer). Utsendingen fortsetter av seg selv. Ingenting går tapt. Vil du sende tidligere, kan du øke grensen eller tilbakestille hastighetsgrensen på serversiden."
+      waiting_for_room_no_cap: "Venter på ledig plass i timegrensen. Fortsetter %{time}. Ingenting går tapt. Vil du sende tidligere, kan du øke grensen eller tilbakestille hastighetsgrensen på serversiden."
+      waiting_for_room_no_cap_no_time: "Venter på ledig plass i timegrensen. Utsendingen fortsetter av seg selv. Ingenting går tapt. Vil du sende tidligere, kan du øke grensen eller tilbakestille hastighetsgrensen på serversiden."
+      automated_mail_title: "Serveren deles med automatiserte e-poster"
+      automated_mail: "Automatiserte e-poster bruker også denne serveren. Kampanjen får sin andel og fortsetter %{time}."
+      daily_quota_title: "Den daglige kvoten er brukt opp"
+      daily_quota: "Leverandørens daglige kvote er brukt opp (%{used} av %{quota} på 24 timer). Fortsetter %{time}."
+      daily_quota_no_numbers: "Leverandørens daglige kvote er brukt opp. Fortsetter %{time}."
+      restarted:
+        one: "Broadcast startet denne utsendingen på nytt automatisk (1 gang)."
+        other: "Broadcast startet denne utsendingen på nytt automatisk (%{count} ganger)."
+      admins_emailed: "Kanalens administratorer har fått en e-post om feilen."
+      help_link: "Slik fungerer utsendingsgrenser"
+    channel_cannot_send:
+      not_ready: "Denne kanalen kan ikke sende ennå: avsenderopplysningene eller e-postserveren er ikke satt opp. Kampanjer i denne kanalen kan ikke sendes eller gjenopptas før oppsettet er fullført."
+      setup_link: "Åpne sjekklisten for oppsett"
+      deactivated: "Denne kanalen er deaktivert, så den sender ingen e-post. Kampanjer i denne kanalen kan ikke sendes eller gjenopptas før den er aktivert på nytt."
+      channel_list_link: "Aktiver den på nytt i kanallisten"
+    send_estimate:
+      hours: "%{recipients} mottakere med %{per_hour} e-poster i timen: omtrent %{duration}."
+      hours_after_wait: "%{recipients} mottakere med %{per_hour} e-poster i timen: omtrent %{duration} når timegrensen har plass. Plassen i denne timen er brukt opp eller nesten, så utsendingen starter med en venting."
+      hours_count:
+        one: "%{formatted} time"
+        other: "%{formatted} timer"
+      minutes:
+        one: "%{formatted} minutt"
+        other: "%{formatted} minutter"
+      shared_with_automated: "Automatiserte e-poster bruker også denne timegrensen. Mens begge sender, får kampanjen minst halvparten av den."
+      daily_quota: "Leverandørens daglige kvote tillater omtrent %{emails} e-poster til de neste 24 timene; resten sendes etter det."
+      change_limit: "Endre grensen"
     show_actions:
       send_now: "Send nå"
+      diagnostic_report: "Send diagnoserapport"
       more_actions: "Flere handlinger"
       send_test: "Send test-e-post"
       duplicate: "Dupliser"
@@ -7106,6 +7167,34 @@ nb:
           test_inbox: "Testinnboks"
           test_inbox_description: "E-post som sendes via denne serveren, fanges opp her og leveres aldri til noen. Oppfanget e-post beholdes i 7 dager."
           view_test_inbox: "Vis testinnboks"
+        daily_quota:
+          heading: "Daglig sendekvote"
+          aws_quota:
+            one: "AWS tillater 1 e-post per 24 timer."
+            other: "AWS tillater %{quota} e-poster per 24 timer."
+          aws_unlimited: "AWS har ingen 24-timerskvote for denne kontoen."
+          aws_sent:
+            one: "1 er sendt de siste 24 timene."
+            other: "%{sent} er sendt de siste 24 timene."
+          aws_rate: "Sendehastigheten er %{rate} e-poster per sekund."
+          aws_read_at: "Lest fra AWS for %{time} siden. Broadcast leser den på nytt hvert 15. minutt."
+          aws_read_unused: "Broadcast bruker ikke den siste lesingen fra AWS (for %{time} siden): den kunne ikke leses på nytt den siste timen, eller serveren som leste den, er ikke aktiv. Broadcast bruker den daglige kvoten du har angitt i serverskjemaet, hvis det finnes en."
+          unreadable: "Broadcast kunne ikke lese kvoten fra AWS (%{error}). Nøkkelen mangler kanskje tillatelsen ses:GetAccount. Broadcast bruker den daglige kvoten du har angitt i serverskjemaet."
+          in_force_aws:
+            one: "Gjeldende kvote: 1 e-post per 24 timer, fra AWS."
+            other: "Gjeldende kvote: %{quota} e-poster per 24 timer, fra AWS."
+          in_force_manual:
+            one: "Gjeldende kvote: 1 e-post per 24 timer, som angitt i serverskjemaet."
+            other: "Gjeldende kvote: %{quota} e-poster per 24 timer, som angitt i serverskjemaet."
+          day_count:
+            one: "Sendt de siste 24 timene via denne AWS-kontoen: 1."
+            other: "Sendt de siste 24 timene via denne AWS-kontoen: %{sent}."
+          bands: "Kampanjer og sekvenser stopper ved 95 % av kvoten, slik at de siste 5 % er ledige for transaksjonell e-post. Utsendingen fortsetter av seg selv når eldre e-poster faller ut av 24-timersvinduet."
+          no_quota: "Broadcast kjenner ikke den daglige kvoten for denne kontoen og begrenser derfor ikke dagen. Angi den daglige kvoten i serverskjemaet, eller bruk en API-nøkkel som har lov til å lese den."
+          shared_with: "Deler den daglige kvoten med: %{servers}."
+          suggestion:
+            one: "Foreslått timegrense: 1 e-post i timen (sendehastigheten ganger 3 600, høyst den daglige kvoten). Den daglige kvoten håndheves separat."
+            other: "Foreslått timegrense: %{rate} e-poster i timen (sendehastigheten ganger 3 600, høyst den daglige kvoten). Den daglige kvoten håndheves separat."
         connection:
           heading: "Tilkobling"
           access_key_id: "Tilgangsnøkkel-ID"
@@ -7379,6 +7468,17 @@ nb:
         connection_test_failed_html: "<strong>Tilkoblingstesten mislyktes</strong> %{time}"
         created_ago: "Opprettet for %{time} siden"
         updated_ago: "Oppdatert for %{time} siden"
+      daily_quota_fields:
+        suggestion:
+          one: "Ut fra AWS-kvoten er den foreslåtte timegrensen 1 e-post i timen. Den daglige kvoten håndheves separat."
+          other: "Ut fra AWS-kvoten er den foreslåtte timegrensen %{rate} e-poster i timen. Den daglige kvoten håndheves separat."
+        use_suggestion: "Bruk denne"
+        daily_quota: "Daglig kvote (e-poster per 24 timer)"
+        daily_quota_hint: "Antall e-poster per 24 timer som leverandøren tillater; la feltet stå tomt hvis du ikke vet. Broadcast leser kvoten selv når serveren bruker en AWS API-nøkkel som har lov til å lese den, og den verdien gjelder."
+        quota_shared_with: "Deler den daglige kvoten med"
+        quota_shared_with_none: "Bare denne serveren (eller funnet via AWS-kontoen)"
+        quota_shared_with_hint: "AWS teller én daglig kvote per AWS-konto og region. Broadcast finner serverne til en konto ut fra nøklene deres; velg en server her når det ikke fungerer, for eksempel for en gammel SMTP-nøkkel."
+        quota_shared_with_locked: "Denne serveren deler den daglige kvoten med en server i en annen kanal. Bare en bruker som kan åpne den kanalen, kan endre koblingen."
       form:
         edit_title: "Rediger e-postserver"
         new_title: "Ny e-postserver"
@@ -10277,6 +10377,20 @@ nb:
         failed: "Nøkkelen ble ikke godtatt. Prøv igjen, eller skriv inn en kode."
       expired: "Påloggingen din er utløpt. Logg på igjen."
       sign_in_again: "Logg på igjen."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Kampanjen «%{name}» stoppet før den ble sendt til alle"
+      greeting: "Hei, %{name}!"
+      greeting_no_name: "Hei!"
+      intro: "Kampanjen «%{name}» sluttet å sendes. Statusen er nå Mislyktes."
+      reason: "Årsak: %{reason}"
+      no_reason: "ingen årsak ble registrert."
+      progress: "Den ble sendt til %{sent} av %{total} mottakere."
+      progress_no_total: "Den ble sendt til %{sent} mottakere før den stoppet."
+      progress_none: "Den mislyktes før den sendte noen e-post."
+      next: "Åpne kampanjen, rett årsaken, og klikk deretter på Gjenoppta. Gjenoppta sender bare til mottakerne som ikke har fått den ennå."
+      open: "Åpne kampanjen"
 
   user_mailer:
     password_reset:

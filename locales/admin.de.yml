@@ -1564,6 +1564,9 @@ de:
         auto_check_help: "Prüft stündlich und zeigt einen Hinweis an, wenn eine neuere Version verfügbar ist. Wenn Sie dies deaktivieren, wird der Hinweis ausgeblendet; in keinem Fall wird automatisch etwas aktualisiert."
         plugin_telemetry: "Anzahl der Plugin-Installationen und -Fehler mit dem Plugin-Verzeichnis teilen"
         plugin_telemetry_help: "Sendet Plugin-IDs und -Versionen, die Broadcast-Version und die Anzahl der Fehler je Hook und Fehlercode. Nie Fehlertexte oder Abonnentendaten."
+        send_incidents: "Anonyme Berichte über Versandstörungen teilen"
+        send_incidents_help: "Standardmäßig aus. Wenn aktiviert, sendet Broadcast ein kleines anonymes Ereignis an sendbroadcast.net, wenn ein Versand fehlschlägt, auf ein Limit wartet oder automatisch neu gestartet wird. Das Ereignis enthält nur Zahlen und Codes: die Broadcast-Version, den Ereigniscode, Limits, Zähler und den Anbietertyp. Kein Lizenzschlüssel, keine Adressen, Betreffzeilen oder Domains, und die IP-Adresse wird nicht gespeichert."
+        send_incidents_link: "Was gesendet wird"
         title: "Nach Updates suchen"
       developer_builds:
         title: "Entwickler-Builds"
@@ -1618,6 +1621,8 @@ de:
         auto_check_off: "Die automatische Suche nach Updates ist deaktiviert."
         plugin_telemetry_on: "Die Anzahl der Plugin-Installationen und -Fehler wird mit dem Plugin-Verzeichnis geteilt."
         plugin_telemetry_off: "Die Anzahl der Plugin-Installationen und -Fehler wird nicht geteilt."
+        send_incidents_on: "Anonyme Berichte über Versandstörungen werden mit sendbroadcast.net geteilt."
+        send_incidents_off: "Anonyme Berichte über Versandstörungen werden nicht geteilt."
       confirm:
         installed_notes: "Aktuell installierte Version"
         upgrade:
@@ -2686,6 +2691,25 @@ de:
       submit: "Segmente aktualisieren"
     create:
       updated: "Zielgruppe aktualisiert"
+  broadcast_diagnostic_reports:
+    new:
+      title: "Diagnosebericht zum Versand"
+      intro: "Dieser Bericht hilft dem Support herauszufinden, warum ein Versand wartet oder gestoppt hat. Unten steht genau das Dokument, das an sendbroadcast.net gesendet wird, wenn Sie auf Senden klicken."
+      included: "Er enthält Status, Zeiten und Zähler der Kampagne, den Anbietertyp, die Limits und Zähler ihrer E-Mail-Server, das Versandprotokoll, die Broadcast-Version und die Anzahl der Jobs. Er enthält nie Betreffzeilen, Inhalte, Namen, E-Mail-Adressen, Domains, Serverbezeichnungen, Hostnamen, Passwörter, Schlüssel oder Texte von Fehlermeldungen. Der Lizenzschlüssel dieser Installation wird mitgesendet, damit der Support weiß, wer Sie sind."
+      last_report: "Letzter Bericht: %{id}, gesendet %{time}."
+      no_license: "Diese Installation hat keinen Lizenzschlüssel, daher kann der Bericht nicht gesendet werden."
+      no_license_link: "So fügen Sie den Lizenzschlüssel hinzu"
+      description_label: "Was ist passiert? (optional)"
+      description_hint: "Geben Sie keine Passwörter oder Schlüssel ein. E-Mail-Adressen und Schlüssel werden entfernt, bevor der Text gesendet wird."
+      send: "Senden"
+      sending: "Wird gesendet …"
+    result:
+      sent: "Bericht %{id} gesendet. Nennen Sie diese ID, wenn Sie dem Support schreiben."
+      copy_id: "ID kopieren"
+      license_body: "Der Bericht wurde nicht gesendet, da der Lizenzschlüssel dieser Installation nicht erkannt wurde."
+      no_license: "Der Bericht wurde nicht gesendet: Diese Installation hat keinen Lizenzschlüssel."
+      expired: "Dieser Bericht ist älter als eine Stunde und wurde nicht gesendet. Öffnen Sie den Dialog erneut, um einen neuen zu erstellen."
+      failed: "Der Bericht konnte nicht gesendet werden. Versuchen Sie es später erneut."
 
   broadcasts:
     audience_extras:
@@ -3039,12 +3063,12 @@ de:
       scheduled_for: "Geplant für %{time}"
       failed: "Die Kampagne konnte nicht gesendet werden"
       stalled: "Der Versand scheint ins Stocken geraten zu sein"
-      stalled_hint: "Seit über 5 Minuten wurden keine E-Mails gesendet. Versuchen Sie, die Kampagne zu pausieren und fortzusetzen."
+      stalled_hint: "Der Versandjob hat seit über 10 Minuten kein Lebenszeichen gegeben, und es ist keine Wartezeit geplant. Pausieren Sie die Kampagne und setzen Sie sie fort, oder brechen Sie sie ab."
       waiting_for_room: "Wartet auf freie Kapazität des E-Mail-Servers"
-      waiting_for_room_hint: "Das Stundenlimit des Servers ist für Kampagnen ausgeschöpft. Der Versand wird automatisch fortgesetzt (voraussichtlich %{time}). Um früher zu senden, erhöhen Sie das Limit oder setzen Sie das Ratenlimit auf der Serverseite zurück."
       retrying: "Versand kurz unterbrochen"
       retrying_hint: "Der E-Mail-Server hat die letzte E-Mail nicht angenommen: %{reason}. Broadcast versucht es automatisch erneut um %{time} (Versuch %{attempt} von %{max})."
       paused_in_flight: "E-Mails, die beim Pausieren bereits unterwegs waren, können noch ankommen. Die Empfängerzahl bleibt gleich stehen."
+      diagnostic_report: "Diagnosebericht senden"
       delivery_analytics: "Zustellungsanalyse"
       recent_activity: "Letzte Aktivität"
       link_performance: "Link-Performance"
@@ -3057,8 +3081,45 @@ de:
       sent: "Gesendet"
       meta_title: "#%{id} [%{status}]"
       meta_description: "Kampagne #%{id} anzeigen"
+    send_state:
+      sending_html: "Versand läuft: %{sent} von %{total} gesendet."
+      sending_no_total_html: "Versand läuft: bisher %{sent} gesendet."
+      progress_html: "%{sent} von %{total} gesendet."
+      progress_no_total_html: "Bisher %{sent} gesendet."
+      waiting_for_room: "Wartet auf freie Kapazität im Stundenlimit (%{cap} pro Stunde für Kampagnen). Wird um %{time} fortgesetzt. Nichts geht verloren. Um früher zu senden, erhöhen Sie das Limit oder setzen Sie das Ratenlimit auf der Serverseite zurück."
+      waiting_for_room_no_time: "Wartet auf freie Kapazität im Stundenlimit (%{cap} pro Stunde für Kampagnen). Der Versand wird automatisch fortgesetzt. Nichts geht verloren. Um früher zu senden, erhöhen Sie das Limit oder setzen Sie das Ratenlimit auf der Serverseite zurück."
+      waiting_for_room_no_cap: "Wartet auf freie Kapazität im Stundenlimit. Wird um %{time} fortgesetzt. Nichts geht verloren. Um früher zu senden, erhöhen Sie das Limit oder setzen Sie das Ratenlimit auf der Serverseite zurück."
+      waiting_for_room_no_cap_no_time: "Wartet auf freie Kapazität im Stundenlimit. Der Versand wird automatisch fortgesetzt. Nichts geht verloren. Um früher zu senden, erhöhen Sie das Limit oder setzen Sie das Ratenlimit auf der Serverseite zurück."
+      automated_mail_title: "Server wird mit automatisierten E-Mails geteilt"
+      automated_mail: "Automatisierte E-Mails nutzen diesen Server ebenfalls. Die Kampagne erhält ihren Anteil und wird um %{time} fortgesetzt."
+      daily_quota_title: "Tageskontingent ausgeschöpft"
+      daily_quota: "Das Tageskontingent des Anbieters ist ausgeschöpft (%{used} von %{quota} in 24 Stunden). Wird um %{time} fortgesetzt."
+      daily_quota_no_numbers: "Das Tageskontingent des Anbieters ist ausgeschöpft. Wird um %{time} fortgesetzt."
+      restarted:
+        one: "Broadcast hat diesen Versand automatisch neu gestartet (1 Mal)."
+        other: "Broadcast hat diesen Versand automatisch neu gestartet (%{count} Mal)."
+      admins_emailed: "Die Admins des Kanals wurden per E-Mail über diesen Fehler informiert."
+      help_link: "So funktionieren Versandlimits"
+    channel_cannot_send:
+      not_ready: "Dieser Kanal kann noch nicht senden: Seine Absenderangaben oder sein E-Mail-Server sind nicht eingerichtet. Kampagnen dieses Kanals können erst gesendet oder fortgesetzt werden, wenn die Einrichtung abgeschlossen ist."
+      setup_link: "Checkliste für die Einrichtung öffnen"
+      deactivated: "Dieser Kanal ist deaktiviert und sendet daher keine E-Mails. Kampagnen dieses Kanals können erst gesendet oder fortgesetzt werden, wenn er reaktiviert ist."
+      channel_list_link: "In der Kanalliste reaktivieren"
+    send_estimate:
+      hours: "%{recipients} Empfänger bei %{per_hour} E-Mails pro Stunde: etwa %{duration}."
+      hours_after_wait: "%{recipients} Empfänger bei %{per_hour} E-Mails pro Stunde: etwa %{duration}, sobald das Stundenlimit wieder Kapazität hat. Die Kapazität dieser Stunde ist ganz oder fast ausgeschöpft, daher beginnt der Versand mit einer Wartezeit."
+      hours_count:
+        one: "%{formatted} Stunde"
+        other: "%{formatted} Stunden"
+      minutes:
+        one: "%{formatted} Minute"
+        other: "%{formatted} Minuten"
+      shared_with_automated: "Automatisierte E-Mails nutzen dieses Stundenlimit ebenfalls. Solange beide senden, erhält die Kampagne mindestens die Hälfte davon."
+      daily_quota: "Das Tageskontingent des Anbieters erlaubt in den nächsten 24 Stunden noch etwa %{emails} E-Mails; der Rest wird danach gesendet."
+      change_limit: "Limit ändern"
     show_actions:
       send_now: "Jetzt senden"
+      diagnostic_report: "Diagnosebericht senden"
       more_actions: "Weitere Aktionen"
       send_test: "Test-E-Mail senden"
       duplicate: "Duplizieren"
@@ -7108,6 +7169,34 @@ de:
           test_inbox: "Test-Posteingang"
           test_inbox_description: "E-Mails, die über diesen Server gesendet werden, werden hier abgefangen und niemals zugestellt. Abgefangene E-Mails werden 7 Tage lang aufbewahrt."
           view_test_inbox: "Test-Posteingang anzeigen"
+        daily_quota:
+          heading: "Tägliches Sendekontingent"
+          aws_quota:
+            one: "AWS erlaubt 1 E-Mail pro 24 Stunden."
+            other: "AWS erlaubt %{quota} E-Mails pro 24 Stunden."
+          aws_unlimited: "AWS legt für dieses Konto kein 24-Stunden-Kontingent fest."
+          aws_sent:
+            one: "In den letzten 24 Stunden wurde 1 gesendet."
+            other: "In den letzten 24 Stunden wurden %{sent} gesendet."
+          aws_rate: "Die Senderate beträgt %{rate} E-Mails pro Sekunde."
+          aws_read_at: "Vor %{time} von AWS gelesen. Broadcast liest es alle 15 Minuten neu."
+          aws_read_unused: "Broadcast verwendet den letzten Wert von AWS (vor %{time}) nicht: Er konnte in der letzten Stunde nicht erneut gelesen werden, oder der Server, der ihn gelesen hat, ist nicht aktiv. Broadcast verwendet das Tageskontingent, das Sie im Serverformular festgelegt haben, falls vorhanden."
+          unreadable: "Broadcast konnte das Kontingent nicht von AWS lesen (%{error}). Dem Schlüssel fehlt möglicherweise die Berechtigung ses:GetAccount. Broadcast verwendet das Tageskontingent, das Sie im Serverformular festgelegt haben."
+          in_force_aws:
+            one: "Geltendes Kontingent: 1 E-Mail pro 24 Stunden, von AWS."
+            other: "Geltendes Kontingent: %{quota} E-Mails pro 24 Stunden, von AWS."
+          in_force_manual:
+            one: "Geltendes Kontingent: 1 E-Mail pro 24 Stunden, wie im Serverformular festgelegt."
+            other: "Geltendes Kontingent: %{quota} E-Mails pro 24 Stunden, wie im Serverformular festgelegt."
+          day_count:
+            one: "In den letzten 24 Stunden über dieses AWS-Konto gesendet: 1."
+            other: "In den letzten 24 Stunden über dieses AWS-Konto gesendet: %{sent}."
+          bands: "Kampagnen und Sequenzen stoppen bei 95 % des Kontingents, sodass die letzten 5 % für Transaktions-E-Mails frei bleiben. Der Versand wird automatisch fortgesetzt, wenn ältere E-Mails aus dem 24-Stunden-Fenster fallen."
+          no_quota: "Broadcast kennt das Tageskontingent dieses Kontos nicht und begrenzt den Tag daher nicht. Legen Sie das Tageskontingent im Serverformular fest, oder verwenden Sie einen API-Schlüssel, der es lesen darf."
+          shared_with: "Teilt sein Tageskontingent mit: %{servers}."
+          suggestion:
+            one: "Empfohlenes Stundenlimit: 1 E-Mail pro Stunde (die Senderate mal 3.600, höchstens das Tageskontingent). Das Tageskontingent wird separat durchgesetzt."
+            other: "Empfohlenes Stundenlimit: %{rate} E-Mails pro Stunde (die Senderate mal 3.600, höchstens das Tageskontingent). Das Tageskontingent wird separat durchgesetzt."
         connection:
           heading: "Verbindung"
           access_key_id: "Access Key ID"
@@ -7381,6 +7470,17 @@ de:
         connection_test_failed_html: "<strong>Verbindungstest fehlgeschlagen</strong> um %{time}"
         created_ago: "Vor %{time} erstellt"
         updated_ago: "Vor %{time} aktualisiert"
+      daily_quota_fields:
+        suggestion:
+          one: "Aus dem AWS-Kontingent ergibt sich ein empfohlenes Stundenlimit von 1 E-Mail pro Stunde. Das Tageskontingent wird separat durchgesetzt."
+          other: "Aus dem AWS-Kontingent ergibt sich ein empfohlenes Stundenlimit von %{rate} E-Mails pro Stunde. Das Tageskontingent wird separat durchgesetzt."
+        use_suggestion: "Übernehmen"
+        daily_quota: "Tageskontingent (E-Mails pro 24 Stunden)"
+        daily_quota_hint: "Vom Anbieter erlaubte E-Mails pro 24 Stunden; leer lassen, wenn Sie es nicht wissen. Broadcast liest das Kontingent selbst, wenn der Server einen AWS-API-Schlüssel verwendet, der es lesen darf, und dieser Wert hat Vorrang."
+        quota_shared_with: "Teilt sein Tageskontingent mit"
+        quota_shared_with_none: "Nur dieser Server (oder über das AWS-Konto erkannt)"
+        quota_shared_with_hint: "AWS zählt ein Tageskontingent pro AWS-Konto und Region. Broadcast erkennt die Server eines Kontos an ihren Schlüsseln; wählen Sie hier einen Server, wenn das nicht funktioniert, zum Beispiel bei einem alten SMTP-Schlüssel."
+        quota_shared_with_locked: "Dieser Server teilt sein Tageskontingent mit einem Server in einem anderen Kanal. Nur ein Benutzer, der diesen Kanal öffnen kann, kann diese Verknüpfung ändern."
       form:
         edit_title: "E-Mail-Server bearbeiten"
         new_title: "Neuer E-Mail-Server"
@@ -10279,6 +10379,20 @@ de:
         failed: "Der Schlüssel wurde nicht akzeptiert. Versuchen Sie es erneut oder geben Sie einen Code ein."
       expired: "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an."
       sign_in_again: "Bitte melden Sie sich erneut an."
+
+  broadcast_notice_mailer:
+    send_failed:
+      subject: "Kampagne „%{name}“ wurde gestoppt, bevor sie an alle gesendet wurde"
+      greeting: "Hallo %{name},"
+      greeting_no_name: "Hallo,"
+      intro: "Die Kampagne „%{name}“ hat den Versand gestoppt. Ihr Status ist jetzt Fehlgeschlagen."
+      reason: "Grund: %{reason}"
+      no_reason: "es wurde kein Grund erfasst."
+      progress: "Sie wurde an %{sent} von %{total} Empfängern gesendet."
+      progress_no_total: "Sie wurde an %{sent} Empfänger gesendet, bevor sie gestoppt wurde."
+      progress_none: "Sie ist fehlgeschlagen, bevor eine E-Mail gesendet wurde."
+      next: "Öffnen Sie die Kampagne, beheben Sie die Ursache und klicken Sie dann auf Fortsetzen. Fortsetzen sendet nur an die Empfänger, die sie noch nicht erhalten haben."
+      open: "Kampagne öffnen"
 
   user_mailer:
     password_reset:
