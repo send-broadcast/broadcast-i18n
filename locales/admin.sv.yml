@@ -1563,7 +1563,7 @@ sv:
         plugin_telemetry: "Dela antal plugininstallationer och pluginfel med pluginkatalogen"
         plugin_telemetry_help: "Skickar pluginens id och versioner, Broadcast-versionen och antal fel per hook och felkod. Aldrig feltext eller prenumerantdata."
         send_incidents: "Dela anonyma rapporter om utskicksproblem"
-        send_incidents_help: "Av som standard. När det är på skickar Broadcast en liten anonym händelse till sendbroadcast.net när ett utskick misslyckas, väntar på en gräns eller startas om automatiskt. Händelsen innehåller bara siffror och koder: Broadcast-versionen, händelsekoden, gränser, antal och typ av leverantör. Ingen licensnyckel, inga adresser, ämnesrader eller domäner, och IP-adressen sparas inte."
+        send_incidents_help: "Av som standard. När det är på skickar Broadcast en liten anonym händelse till sendbroadcast.net när ett utskick misslyckas, väntar på en gräns eller startas om automatiskt. Händelsen innehåller bara siffror och koder: Broadcast-versionen, händelsekoden, gränser, antal, typ av leverantör och, vid ett fel, filnamnet och radnumret i Broadcasts kod. Ingen licensnyckel, inga adresser, ämnesrader eller domäner, inget om dina prenumeranter, och IP-adressen sparas inte."
         send_incidents_link: "Vad som skickas"
         title: "Sök efter uppdateringar"
       developer_builds:

@@ -1544,7 +1544,7 @@ en:
         plugin_telemetry: "Share plugin install and error counts with the plugin directory"
         plugin_telemetry_help: "Sends plugin ids and versions, the Broadcast version and error counts per hook and error code. Never error text or subscriber data."
         send_incidents: "Share anonymous send incident reports"
-        send_incidents_help: "Off by default. When on, Broadcast sends a small anonymous event to sendbroadcast.net when a send fails, waits for a limit or is restarted automatically. The event has numbers and codes only: the Broadcast version, the event code, limits, counts and the provider type. No license key, no addresses, subjects or domains, and the IP address is not stored."
+        send_incidents_help: "Off by default. When on, Broadcast sends a small anonymous event to sendbroadcast.net when a send fails, waits for a limit or is restarted automatically. The event has numbers and codes only: the Broadcast version, the event code, limits, counts, the provider type and, for an error, the file name and line number in Broadcast's code. No license key, no addresses, subjects or domains, nothing about your subscribers, and the IP address is not stored."
         send_incidents_link: "What is sent"
         title: "Check for updates"
       developer_builds:

@@ -1565,7 +1565,7 @@ nl:
         plugin_telemetry: "Aantallen plugin-installaties en -fouten delen met de plugincatalogus"
         plugin_telemetry_help: "Verstuurt plugin-id's en -versies, de Broadcast-versie en het aantal fouten per hook en foutcode. Nooit fouttekst of abonneegegevens."
         send_incidents: "Anonieme meldingen van verzendproblemen delen"
-        send_incidents_help: "Standaard uit. Als dit aan staat, stuurt Broadcast een kleine anonieme gebeurtenis naar sendbroadcast.net wanneer een verzending mislukt, op een limiet wacht of automatisch opnieuw wordt gestart. De gebeurtenis bevat alleen getallen en codes: de Broadcast-versie, de gebeurteniscode, limieten, aantallen en het type provider. Geen licentiesleutel, geen adressen, onderwerpen of domeinen, en het IP-adres wordt niet opgeslagen."
+        send_incidents_help: "Standaard uit. Als dit aan staat, stuurt Broadcast een kleine anonieme gebeurtenis naar sendbroadcast.net wanneer een verzending mislukt, op een limiet wacht of automatisch opnieuw wordt gestart. De gebeurtenis bevat alleen getallen en codes: de Broadcast-versie, de gebeurteniscode, limieten, aantallen, het type provider en, bij een fout, de bestandsnaam en het regelnummer in de code van Broadcast. Geen licentiesleutel, geen adressen, onderwerpen of domeinen, niets over je abonnees, en het IP-adres wordt niet opgeslagen."
         send_incidents_link: "Wat er wordt verzonden"
         title: "Controleren op updates"
       developer_builds:

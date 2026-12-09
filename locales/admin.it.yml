@@ -1561,7 +1561,7 @@ it:
         plugin_telemetry: "Condividi con il catalogo dei plugin il numero di installazioni ed errori dei plugin"
         plugin_telemetry_help: "Invia gli id e le versioni dei plugin, la versione di Broadcast e il numero di errori per hook e codice di errore. Mai il testo degli errori o i dati degli iscritti."
         send_incidents: "Condividi report anonimi sugli incidenti di invio"
-        send_incidents_help: "Disattivato per impostazione predefinita. Se attivo, Broadcast invia un piccolo evento anonimo a sendbroadcast.net quando un invio non riesce, attende un limite o viene riavviato automaticamente. L'evento contiene solo numeri e codici: la versione di Broadcast, il codice dell'evento, i limiti, i conteggi e il tipo di provider. Nessuna chiave di licenza, nessun indirizzo, oggetto o dominio, e l'indirizzo IP non viene salvato."
+        send_incidents_help: "Disattivato per impostazione predefinita. Se attivo, Broadcast invia un piccolo evento anonimo a sendbroadcast.net quando un invio non riesce, attende un limite o viene riavviato automaticamente. L'evento contiene solo numeri e codici: la versione di Broadcast, il codice dell'evento, i limiti, i conteggi, il tipo di provider e, in caso di errore, il nome del file e il numero di riga nel codice di Broadcast. Nessuna chiave di licenza, nessun indirizzo, oggetto o dominio, niente sui tuoi iscritti, e l'indirizzo IP non viene salvato."
         send_incidents_link: "Cosa viene inviato"
         title: "Verifica aggiornamenti"
       developer_builds:

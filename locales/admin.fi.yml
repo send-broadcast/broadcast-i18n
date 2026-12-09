@@ -1564,7 +1564,7 @@ fi:
         plugin_telemetry: "Jaa pluginien asennus- ja virhemäärät pluginhakemiston kanssa"
         plugin_telemetry_help: "Lähettää pluginien tunnisteet ja versiot, Broadcastin version sekä virheiden määrän hookia ja virhekoodia kohden. Ei koskaan virhetekstejä eikä tilaajatietoja."
         send_incidents: "Jaa nimettömiä raportteja lähetysongelmista"
-        send_incidents_help: "Oletuksena pois päältä. Kun asetus on päällä, Broadcast lähettää pienen nimettömän tapahtuman osoitteeseen sendbroadcast.net, kun lähetys epäonnistuu, odottaa rajaa tai käynnistetään automaattisesti uudelleen. Tapahtumassa on vain lukuja ja koodeja: Broadcastin versio, tapahtumakoodi, rajat, määrät ja palveluntarjoajan tyyppi. Ei lisenssiavainta, ei osoitteita, aiheita eikä verkkotunnuksia, eikä IP-osoitetta tallenneta."
+        send_incidents_help: "Oletuksena pois päältä. Kun asetus on päällä, Broadcast lähettää pienen nimettömän tapahtuman osoitteeseen sendbroadcast.net, kun lähetys epäonnistuu, odottaa rajaa tai käynnistetään automaattisesti uudelleen. Tapahtumassa on vain lukuja ja koodeja: Broadcastin versio, tapahtumakoodi, rajat, määrät, palveluntarjoajan tyyppi sekä virheen yhteydessä tiedoston nimi ja rivinumero Broadcastin koodissa. Ei lisenssiavainta, ei osoitteita, aiheita eikä verkkotunnuksia, ei mitään tilaajistasi, eikä IP-osoitetta tallenneta."
         send_incidents_link: "Mitä lähetetään"
         title: "Tarkista päivitykset"
       developer_builds:
