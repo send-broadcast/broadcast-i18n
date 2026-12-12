@@ -1351,7 +1351,7 @@ en:
         invalid: "Choose Standard or Low memory."
         not_editable: "This installation sets the job server mode outside this page, or the job server is not running."
         unchanged: "The job server already runs in this mode."
-        busy: "Not changed. The job server is busy: %{reasons}. Try again when the work finishes."
+        busy: "Not changed. The job server is busy: %{reasons} Try again when the work finishes."
         saved_restarting: "Saved. The job server restarts in %{mode} mode within a minute or two."
         saved_manual: "Saved. Restart the job container to apply it: %{command}"
         modes:
@@ -1547,6 +1547,59 @@ en:
         send_incidents_help: "Off by default. When on, Broadcast sends a small anonymous event to sendbroadcast.net when a send fails, waits for a limit or is restarted automatically. The event has numbers and codes only: the Broadcast version, the event code, limits, counts, the provider type and, for an error, the file name and line number in Broadcast's code. No license key, no addresses, subjects or domains, nothing about your subscribers, and the IP address is not stored."
         send_incidents_link: "What is sent"
         title: "Check for updates"
+      upgrade_screen:
+        pill:
+          queued: "Requested"
+          deferred: "Waiting"
+          downloading: "Downloading"
+          restarting: "Restarting"
+          offline: "Restarting"
+          done: "Ready"
+          failed: "Did not complete"
+          slow: "Taking longer"
+        steps:
+          requested: "Upgrade requested"
+          downloading: "Download the new version"
+          restarting: "Restart and update the database"
+          done: "Broadcast is ready"
+        elapsed: "Elapsed"
+        copy: "Copy"
+        queued_title: "Upgrade to %{version} requested"
+        queued_title_latest: "Upgrade requested"
+        queued_detail: "The upgrade starts within a minute. Do not make changes in Broadcast until the upgrade is complete."
+        cancel: "Cancel upgrade"
+        deferred_title: "The upgrade to %{version} waits for running work"
+        deferred_title_latest: "The upgrade waits for running work"
+        deferred_sending:
+          one: "1 broadcast is sending."
+          other: "%{count} broadcasts are sending."
+        deferred_jobs:
+          one: "1 job is running."
+          other: "%{count} jobs are running."
+        deferred_detail: "The upgrade starts when this work finishes."
+        deferred_hide: "Use Broadcast while it waits"
+        downloading_title: "Downloading Broadcast %{version}"
+        downloading_title_latest: "Downloading the new version"
+        downloading_detail: "The server downloads the new version. Then Broadcast restarts. Do not make changes until the upgrade is complete."
+        restarting_title: "Restarting Broadcast"
+        restarting_detail: "Broadcast updates the database and starts the new version. The server does not answer for a short time. This page continues by itself."
+        done_title: "Broadcast %{version} is ready"
+        done_title_latest: "The upgrade is complete"
+        done_detail: "The upgrade took %{seconds} s."
+        whats_new: "See what's new"
+        continue: "Continue"
+        failed_title: "The upgrade to %{version} did not complete"
+        failed_title_latest: "The upgrade did not complete"
+        failed_detail: "Broadcast keeps running the previous version. Run this command on the server for details:"
+        back: "Back to Broadcast"
+        slow_title: "Broadcast %{version} did not answer in time"
+        slow_title_latest: "The new version did not answer in time"
+        slow_detail: "The new version is installed. A long database update can still run. Check again in a few minutes, or run this command on the server for details:"
+        long_detail: "This takes longer than usual. If nothing changes, run this command on the server:"
+        long_hide: "Use Broadcast"
+        overlay_title: "Broadcast is restarting"
+        overlay_body: "The server does not answer for a short time. This page continues by itself."
+        overlay_checking: "Checking every 3 s."
       developer_builds:
         title: "Developer builds"
         running_html: "Currently running %{version}."
@@ -1556,6 +1609,9 @@ en:
         switch: "Switch to edge build"
         switch_confirm: "Install the UNRELEASED edge build? Its migrations may make returning to a release impossible without a fresh database. The site will be offline for 5-10 minutes."
       update_in_progress:
+        requested_title: "Upgrade requested"
+        requested_body: "The upgrade screen shows each step: the start (within a minute), the download, and the restart. Do not make changes until the upgrade is complete."
+        requested_restart: "Broadcast is unavailable for a few seconds when it restarts, longer when the new version changes the database. A page that you open during the restart comes back by itself."
         title: "Upgrade in Progress"
         subtitle: "Please wait while we update your installation"
         downloading: "Downloading update files"
@@ -10383,6 +10439,17 @@ en:
       next: "Open the broadcast, fix the cause, then click Resume. Resume sends only to the recipients who did not get it yet."
       open: "Open the broadcast"
 
+  # UpgradeSafety::Result#summary: the work an upgrade or a job runner restart would interrupt (the same words as
+  # the upgrade status bar)
+  upgrade_safety:
+    running: "An upgrade is already running."
+    installed: "Broadcast %{version} is already installed."
+    sending:
+      one: "1 broadcast is sending."
+      other: "%{count} broadcasts are sending."
+    jobs:
+      one: "1 job is running."
+      other: "%{count} jobs are running."
   user_mailer:
     password_reset:
       subject: "Reset your password"
