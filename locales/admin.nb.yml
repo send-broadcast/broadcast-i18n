@@ -1682,7 +1682,8 @@ nb:
         upgrade:
           title: "Bekreft oppgradering til v%{version}"
           migration_note_html: "%{label} Denne versjonen inneholder endringer i databaseskjemaet som tas i bruk under oppgraderingen."
-          duration: "Oppgraderingen tar 5 til 10 minutter"
+          duration: "Broadcast kjører videre mens den nye versjonen lastes ned."
+          restart: "Broadcast er bare utilgjengelig under omstarten til slutt: noen sekunder, lenger når databasen endres. Ikke gjør endringer før oppgraderingen er fullført."
           manual_intro: "Denne installasjonen administreres ikke automatisk. Slik oppgraderer du til v%{version}:"
           confirm: "Ja, oppgrader nå"
         downgrade:
@@ -1694,7 +1695,8 @@ nb:
         reinstall:
           title: "Bekreft ny installasjon av v%{version}"
           migration_note_html: "%{label} Denne versjonen inneholder endringer i databaseskjemaet som tas i bruk under den nye installasjonen."
-          duration: "Den nye installasjonen tar 5 til 10 minutter"
+          duration: "Broadcast kjører videre mens den nye versjonen lastes ned."
+          restart: "Broadcast er bare utilgjengelig under omstarten til slutt: noen sekunder, lenger når databasen endres. Ikke gjør endringer før oppgraderingen er fullført."
           manual_intro: "Denne installasjonen administreres ikke automatisk. Slik installerer du v%{version} på nytt:"
           confirm: "Ja, installer på nytt nå"
         version: "Versjon %{version}"
@@ -10973,7 +10975,6 @@ nb:
       loading: "Laster inn oppdaterte webhook-leveranser..."
   upgrade_safety:
     running: "En oppgradering pågår allerede."
-    installed: "Broadcast %{version} er allerede installert."
     sending:
       one: "1 kampanje sendes."
       other: "%{count} kampanjer sendes."

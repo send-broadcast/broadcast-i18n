@@ -1684,7 +1684,8 @@ nl:
         upgrade:
           title: "Upgrade naar v%{version} bevestigen"
           migration_note_html: "%{label} Deze versie bevat wijzigingen in het databaseschema die tijdens de upgrade worden toegepast."
-          duration: "De upgrade duurt 5 tot 10 minuten"
+          duration: "Broadcast blijft draaien terwijl de nieuwe versie wordt gedownload."
+          restart: "Broadcast is alleen niet bereikbaar tijdens de herstart aan het eind: enkele seconden, langer als de database verandert. Breng geen wijzigingen aan totdat de upgrade voltooid is."
           manual_intro: "Deze installatie wordt niet automatisch beheerd. Om te upgraden naar v%{version}:"
           confirm: "Ja, nu upgraden"
         downgrade:
@@ -1696,7 +1697,8 @@ nl:
         reinstall:
           title: "Herinstallatie van v%{version} bevestigen"
           migration_note_html: "%{label} Deze versie bevat wijzigingen in het databaseschema die tijdens de herinstallatie worden toegepast."
-          duration: "De herinstallatie duurt 5 tot 10 minuten"
+          duration: "Broadcast blijft draaien terwijl de nieuwe versie wordt gedownload."
+          restart: "Broadcast is alleen niet bereikbaar tijdens de herstart aan het eind: enkele seconden, langer als de database verandert. Breng geen wijzigingen aan totdat de upgrade voltooid is."
           manual_intro: "Deze installatie wordt niet automatisch beheerd. Om v%{version} opnieuw te installeren:"
           confirm: "Ja, nu opnieuw installeren"
         version: "Versie %{version}"
@@ -10975,7 +10977,6 @@ nl:
       loading: "Bijgewerkte webhookbezorgingen laden..."
   upgrade_safety:
     running: "Er loopt al een upgrade."
-    installed: "Broadcast %{version} is al geïnstalleerd."
     sending:
       one: "1 campagne wordt verzonden."
       other: "%{count} campagnes worden verzonden."

@@ -1682,7 +1682,8 @@ pt-BR:
         upgrade:
           title: "Confirmar atualização para v%{version}"
           migration_note_html: "%{label} Esta versão inclui alterações no esquema do banco de dados que serão aplicadas durante a atualização."
-          duration: "A atualização levará de 5 a 10 minutos"
+          duration: "O Broadcast continua funcionando enquanto a nova versão é baixada."
+          restart: "O Broadcast fica indisponível apenas no reinício final: alguns segundos, mais quando o banco de dados muda. Não faça alterações até a atualização terminar."
           manual_intro: "Esta instalação não é gerenciada automaticamente. Para atualizar para v%{version}:"
           confirm: "Sim, atualizar agora"
         downgrade:
@@ -1694,7 +1695,8 @@ pt-BR:
         reinstall:
           title: "Confirmar reinstalação da v%{version}"
           migration_note_html: "%{label} Esta versão inclui alterações no esquema do banco de dados que serão aplicadas durante a reinstalação."
-          duration: "A reinstalação levará de 5 a 10 minutos"
+          duration: "O Broadcast continua funcionando enquanto a nova versão é baixada."
+          restart: "O Broadcast fica indisponível apenas no reinício final: alguns segundos, mais quando o banco de dados muda. Não faça alterações até a atualização terminar."
           manual_intro: "Esta instalação não é gerenciada automaticamente. Para reinstalar a v%{version}:"
           confirm: "Sim, reinstalar agora"
         version: "Versão %{version}"
@@ -10973,7 +10975,6 @@ pt-BR:
       loading: "Carregando as entregas de webhook atualizadas..."
   upgrade_safety:
     running: "Já há uma atualização em andamento."
-    installed: "O Broadcast %{version} já está instalado."
     sending:
       one: "1 campanha está sendo enviada."
       other: "%{count} campanhas estão sendo enviadas."

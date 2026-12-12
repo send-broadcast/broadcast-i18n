@@ -1683,7 +1683,8 @@ fi:
         upgrade:
           title: "Vahvista päivitys versioon v%{version}"
           migration_note_html: "%{label} Tämä versio sisältää tietokannan rakennemuutoksia, jotka otetaan käyttöön päivityksen aikana."
-          duration: "Päivitys kestää 5-10 minuuttia"
+          duration: "Broadcast toimii edelleen, kun uusi versio latautuu."
+          restart: "Broadcast ei ole käytettävissä vain lopun uudelleenkäynnistyksen aikana: muutaman sekunnin, pidempään, jos tietokanta muuttuu. Älä tee muutoksia ennen kuin päivitys on valmis."
           manual_intro: "Tätä asennusta ei hallita automaattisesti. Päivitä versioon v%{version} näin:"
           confirm: "Kyllä, päivitä nyt"
         downgrade:
@@ -1695,7 +1696,8 @@ fi:
         reinstall:
           title: "Vahvista version v%{version} uudelleenasennus"
           migration_note_html: "%{label} Tämä versio sisältää tietokannan rakennemuutoksia, jotka otetaan käyttöön uudelleenasennuksen aikana."
-          duration: "Uudelleenasennus kestää 5-10 minuuttia"
+          duration: "Broadcast toimii edelleen, kun uusi versio latautuu."
+          restart: "Broadcast ei ole käytettävissä vain lopun uudelleenkäynnistyksen aikana: muutaman sekunnin, pidempään, jos tietokanta muuttuu. Älä tee muutoksia ennen kuin päivitys on valmis."
           manual_intro: "Tätä asennusta ei hallita automaattisesti. Asenna versio v%{version} uudelleen näin:"
           confirm: "Kyllä, asenna uudelleen nyt"
         version: "Versio %{version}"
@@ -10974,7 +10976,6 @@ fi:
       loading: "Ladataan päivitettyjä webhook-toimituksia..."
   upgrade_safety:
     running: "Päivitys on jo käynnissä."
-    installed: "Broadcast %{version} on jo asennettu."
     sending:
       one: "1 kampanja lähtee parhaillaan."
       other: "%{count} kampanjaa lähtee parhaillaan."

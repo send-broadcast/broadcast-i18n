@@ -1683,7 +1683,8 @@ fr:
         upgrade:
           title: "Confirmer la mise à jour vers la v%{version}"
           migration_note_html: "%{label} Cette version contient des modifications du schéma de la base de données qui seront appliquées pendant la mise à jour."
-          duration: "La mise à jour prendra 5 à 10 minutes"
+          duration: "Broadcast continue de fonctionner pendant le téléchargement de la nouvelle version."
+          restart: "Broadcast est indisponible uniquement pendant le redémarrage à la fin : quelques secondes, plus longtemps si la base de données change. Ne faites aucune modification avant la fin de la mise à jour."
           manual_intro: "Cette installation n'est pas gérée automatiquement. Pour passer à la v%{version} :"
           confirm: "Oui, mettre à jour maintenant"
         downgrade:
@@ -1695,7 +1696,8 @@ fr:
         reinstall:
           title: "Confirmer la réinstallation de la v%{version}"
           migration_note_html: "%{label} Cette version contient des modifications du schéma de la base de données qui seront appliquées pendant la réinstallation."
-          duration: "La réinstallation prendra 5 à 10 minutes"
+          duration: "Broadcast continue de fonctionner pendant le téléchargement de la nouvelle version."
+          restart: "Broadcast est indisponible uniquement pendant le redémarrage à la fin : quelques secondes, plus longtemps si la base de données change. Ne faites aucune modification avant la fin de la mise à jour."
           manual_intro: "Cette installation n'est pas gérée automatiquement. Pour réinstaller la v%{version} :"
           confirm: "Oui, réinstaller maintenant"
         version: "Version %{version}"
@@ -10974,7 +10976,6 @@ fr:
       loading: "Chargement des envois de webhooks mis à jour..."
   upgrade_safety:
     running: "Une mise à jour est déjà en cours."
-    installed: "Broadcast %{version} est déjà installé."
     sending:
       one: "1 campagne est en cours d’envoi."
       other: "%{count} campagnes sont en cours d’envoi."

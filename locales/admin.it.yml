@@ -1680,7 +1680,8 @@ it:
         upgrade:
           title: "Conferma l'aggiornamento alla v%{version}"
           migration_note_html: "%{label} Questa versione include modifiche allo schema del database che verranno applicate durante l'aggiornamento."
-          duration: "L'aggiornamento richiederà 5-10 minuti"
+          duration: "Broadcast continua a funzionare mentre la nuova versione viene scaricata."
+          restart: "Broadcast non è disponibile solo durante il riavvio finale: alcuni secondi, di più se il database cambia. Non fare modifiche finché l'aggiornamento non è completato."
           manual_intro: "Questa installazione non è gestita automaticamente. Per aggiornare alla v%{version}:"
           confirm: "Sì, aggiorna ora"
         downgrade:
@@ -1692,7 +1693,8 @@ it:
         reinstall:
           title: "Conferma la reinstallazione della v%{version}"
           migration_note_html: "%{label} Questa versione include modifiche allo schema del database che verranno applicate durante la reinstallazione."
-          duration: "La reinstallazione richiederà 5-10 minuti"
+          duration: "Broadcast continua a funzionare mentre la nuova versione viene scaricata."
+          restart: "Broadcast non è disponibile solo durante il riavvio finale: alcuni secondi, di più se il database cambia. Non fare modifiche finché l'aggiornamento non è completato."
           manual_intro: "Questa installazione non è gestita automaticamente. Per reinstallare la v%{version}:"
           confirm: "Sì, reinstalla ora"
         version: "Versione %{version}"
@@ -10971,7 +10973,6 @@ it:
       loading: "Caricamento delle consegne webhook aggiornate..."
   upgrade_safety:
     running: "Un aggiornamento è già in corso."
-    installed: "Broadcast %{version} è già installato."
     sending:
       one: "1 campagna è in invio."
       other: "%{count} campagne sono in invio."

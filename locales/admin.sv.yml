@@ -1682,7 +1682,8 @@ sv:
         upgrade:
           title: "Bekräfta uppgradering till v%{version}"
           migration_note_html: "%{label} Denna version innehåller ändringar i databasschemat som tillämpas under uppgraderingen."
-          duration: "Uppgraderingen tar 5 till 10 minuter"
+          duration: "Broadcast fortsätter att köra medan den nya versionen laddas ned."
+          restart: "Broadcast är inte tillgängligt bara under omstarten i slutet: några sekunder, längre när databasen ändras. Gör inga ändringar förrän uppgraderingen är klar."
           manual_intro: "Denna installation hanteras inte automatiskt. Så här uppgraderar du till v%{version}:"
           confirm: "Ja, uppgradera nu"
         downgrade:
@@ -1694,7 +1695,8 @@ sv:
         reinstall:
           title: "Bekräfta ominstallation av v%{version}"
           migration_note_html: "%{label} Denna version innehåller ändringar i databasschemat som tillämpas under ominstallationen."
-          duration: "Ominstallationen tar 5 till 10 minuter"
+          duration: "Broadcast fortsätter att köra medan den nya versionen laddas ned."
+          restart: "Broadcast är inte tillgängligt bara under omstarten i slutet: några sekunder, längre när databasen ändras. Gör inga ändringar förrän uppgraderingen är klar."
           manual_intro: "Denna installation hanteras inte automatiskt. Så här installerar du om v%{version}:"
           confirm: "Ja, installera om nu"
         version: "Version %{version}"
@@ -10973,7 +10975,6 @@ sv:
       loading: "Läser in uppdaterade webhook-leveranser..."
   upgrade_safety:
     running: "En uppgradering pågår redan."
-    installed: "Broadcast %{version} är redan installerat."
     sending:
       one: "1 kampanj skickas."
       other: "%{count} kampanjer skickas."

@@ -1683,7 +1683,8 @@ es:
         upgrade:
           title: "Confirmar la actualización a v%{version}"
           migration_note_html: "%{label} Esta versión incluye cambios en el esquema de la base de datos que se aplicarán durante la actualización."
-          duration: "La actualización tardará de 5 a 10 minutos"
+          duration: "Broadcast sigue funcionando mientras se descarga la nueva versión."
+          restart: "Broadcast solo deja de estar disponible durante el reinicio final: unos segundos, más si cambia la base de datos. No hagas cambios hasta que termine la actualización."
           manual_intro: "Esta instalación no se gestiona automáticamente. Para actualizar a v%{version}:"
           confirm: "Sí, actualizar ahora"
         downgrade:
@@ -1695,7 +1696,8 @@ es:
         reinstall:
           title: "Confirmar la reinstalación de v%{version}"
           migration_note_html: "%{label} Esta versión incluye cambios en el esquema de la base de datos que se aplicarán durante la reinstalación."
-          duration: "La reinstalación tardará de 5 a 10 minutos"
+          duration: "Broadcast sigue funcionando mientras se descarga la nueva versión."
+          restart: "Broadcast solo deja de estar disponible durante el reinicio final: unos segundos, más si cambia la base de datos. No hagas cambios hasta que termine la actualización."
           manual_intro: "Esta instalación no se gestiona automáticamente. Para reinstalar v%{version}:"
           confirm: "Sí, reinstalar ahora"
         version: "Versión %{version}"
@@ -10974,7 +10976,6 @@ es:
       loading: "Cargando los envíos de webhook actualizados..."
   upgrade_safety:
     running: "Ya hay una actualización en curso."
-    installed: "Broadcast %{version} ya está instalado."
     sending:
       one: "1 campaña se está enviando."
       other: "%{count} campañas se están enviando."
