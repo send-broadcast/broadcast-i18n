@@ -3622,6 +3622,30 @@ da:
       failed: "Bekræftelsesskabelonen kunne ikke opdateres"
       updated: "Bekræftelsesskabelonen blev opdateret."
 
+  connect:
+    authorizations:
+      error:
+        title: "Kan ikke forbinde"
+        heading: "Broadcast kan ikke forbinde denne app"
+        bad_redirect_uri: "Appen bad om at sende svaret til en adresse, som Broadcast ikke tillader her. Intet er blevet delt. Kontakt appens udvikler."
+        demo_mode: "Apps kan ikke forbinde til demoen. Intet er blevet delt."
+      new:
+        title: "Forbind %{client_name}"
+        heading: "Forbind %{client_name} med Broadcast"
+        not_verified: "Ikke verificeret af Broadcast: appen har selv angivet dette navn."
+        redirect_host_html: "Når du godkender, sender Broadcast et nyt adgangstoken til %{host}."
+        permissions_heading: "Appen får tilladelse til at:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "se"
+          write: "oprette, ændre og slette"
+        channel_label: "Kanal"
+        token_note: "Broadcast opretter kun et adgangstoken til denne kanal. Du kan slette det når som helst på siden Adgangstokens."
+        no_channel: "Du kan ikke administrere adgangstokens i nogen kanal. Bed en administrator om tilladelse til adgangstokens, eller afvis denne anmodning."
+        approve: "Godkend"
+        deny: "Afvis"
+        signed_in_as: "Logget ind som %{email}"
+        channel_refused: "Vælg en kanal, hvor du kan administrere adgangstokens."
   dashboard:
     cards:
       groups:
@@ -4307,9 +4331,18 @@ da:
         unknown: "Ukendt bounce"
 
   errors:
+    bad_request:
+      title: "Ugyldig anmodning"
+      message: "Anmodningen kunne ikke læses. Gå tilbage, og prøv igen."
     not_found:
       title: "Siden blev ikke fundet"
       message: "Den side, du leder efter, findes ikke eller er blevet flyttet."
+    not_acceptable:
+      title: "Anmodningstypen understøttes ikke"
+      message: "Denne anmodningstype understøttes ikke. Gå tilbage, og prøv igen."
+    generic:
+      title: "Anmodningen blev ikke gennemført"
+      message: "Broadcast kunne ikke gennemføre denne anmodning. Gå tilbage, og prøv igen."
     unprocessable:
       title: "Indholdet kan ikke behandles"
       message: "Anmodningen var korrekt opbygget, men indeholdt ugyldige parametre."

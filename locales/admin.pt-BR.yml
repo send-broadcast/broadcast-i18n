@@ -3622,6 +3622,30 @@ pt-BR:
       failed: "Não foi possível atualizar o modelo de confirmação"
       updated: "O modelo de confirmação foi atualizado com sucesso."
 
+  connect:
+    authorizations:
+      error:
+        title: "Não é possível conectar"
+        heading: "O Broadcast não pode conectar este aplicativo"
+        bad_redirect_uri: "O aplicativo pediu para enviar a resposta a um endereço que este Broadcast não permite. Nada foi compartilhado. Entre em contato com o desenvolvedor do aplicativo."
+        demo_mode: "Aplicativos não podem se conectar à demonstração. Nada foi compartilhado."
+      new:
+        title: "Conectar %{client_name}"
+        heading: "Conectar %{client_name} ao Broadcast"
+        not_verified: "Não verificado pelo Broadcast: o próprio aplicativo informou este nome."
+        redirect_host_html: "Depois que você aprovar, o Broadcast envia um novo token de acesso para %{host}."
+        permissions_heading: "O aplicativo recebe permissão para:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "ver"
+          write: "criar, alterar e excluir"
+        channel_label: "Canal"
+        token_note: "O Broadcast cria um token de acesso somente para este canal. Você pode excluí-lo a qualquer momento na página Tokens de acesso."
+        no_channel: "Você não pode gerenciar tokens de acesso em nenhum canal. Peça a um administrador a permissão de tokens de acesso, ou recuse esta solicitação."
+        approve: "Aprovar"
+        deny: "Recusar"
+        signed_in_as: "Conectado como %{email}"
+        channel_refused: "Escolha um canal em que você pode gerenciar tokens de acesso."
   dashboard:
     cards:
       groups:
@@ -4307,9 +4331,18 @@ pt-BR:
         unknown: "Rejeição desconhecida"
 
   errors:
+    bad_request:
+      title: "Solicitação inválida"
+      message: "Não foi possível ler a solicitação. Volte e tente novamente."
     not_found:
       title: "Página não encontrada"
       message: "A página que você procura não existe ou foi movida."
+    not_acceptable:
+      title: "Tipo de solicitação não suportado"
+      message: "Este tipo de solicitação não é suportado. Volte e tente novamente."
+    generic:
+      title: "Solicitação não concluída"
+      message: "O Broadcast não conseguiu concluir esta solicitação. Volte e tente novamente."
     unprocessable:
       title: "Conteúdo não processável"
       message: "A requisição estava bem formada, mas continha parâmetros inválidos."

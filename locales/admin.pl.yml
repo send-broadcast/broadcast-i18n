@@ -3746,6 +3746,30 @@ pl:
       failed: "Nie udało się zaktualizować szablonu potwierdzenia"
       updated: "Szablon potwierdzenia został zaktualizowany."
 
+  connect:
+    authorizations:
+      error:
+        title: "Nie można połączyć"
+        heading: "Broadcast nie może połączyć tej aplikacji"
+        bad_redirect_uri: "Aplikacja chce wysłać odpowiedź na adres, na który ten Broadcast nie zezwala. Nic nie zostało udostępnione. Skontaktuj się z twórcą aplikacji."
+        demo_mode: "Aplikacje nie mogą łączyć się z wersją demonstracyjną. Nic nie zostało udostępnione."
+      new:
+        title: "Połącz %{client_name}"
+        heading: "Połącz %{client_name} z Broadcast"
+        not_verified: "Niezweryfikowana przez Broadcast: aplikacja sama podała tę nazwę."
+        redirect_host_html: "Po zatwierdzeniu Broadcast wyśle nowy token dostępu do %{host}."
+        permissions_heading: "Aplikacja otrzyma uprawnienia:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "wyświetlanie"
+          write: "tworzenie, zmiana i usuwanie"
+        channel_label: "Kanał"
+        token_note: "Broadcast tworzy token dostępu tylko dla tego kanału. W każdej chwili możesz go usunąć na stronie Tokeny dostępu."
+        no_channel: "Nie możesz zarządzać tokenami dostępu w żadnym kanale. Poproś administratora o uprawnienie do tokenów dostępu albo odrzuć tę prośbę."
+        approve: "Zatwierdź"
+        deny: "Odrzuć"
+        signed_in_as: "Zalogowano jako %{email}"
+        channel_refused: "Wybierz kanał, w którym możesz zarządzać tokenami dostępu."
   dashboard:
     cards:
       groups:
@@ -4461,9 +4485,18 @@ pl:
         unknown: "Nieznane odbicie"
 
   errors:
+    bad_request:
+      title: "Nieprawidłowe żądanie"
+      message: "Nie udało się odczytać żądania. Wróć i spróbuj ponownie."
     not_found:
       title: "Nie znaleziono strony"
       message: "Strona, której szukasz, nie istnieje lub została przeniesiona."
+    not_acceptable:
+      title: "Nieobsługiwany typ żądania"
+      message: "Ten typ żądania nie jest obsługiwany. Wróć i spróbuj ponownie."
+    generic:
+      title: "Żądanie nie zostało ukończone"
+      message: "Broadcast nie mógł ukończyć tego żądania. Wróć i spróbuj ponownie."
     unprocessable:
       title: "Nie można przetworzyć treści"
       message: "Żądanie miało poprawną formę, ale zawierało nieprawidłowe parametry."

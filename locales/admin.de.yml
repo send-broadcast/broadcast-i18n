@@ -3624,6 +3624,30 @@ de:
       failed: "Bestätigungsvorlage konnte nicht aktualisiert werden"
       updated: "Die Bestätigungsvorlage wurde erfolgreich aktualisiert."
 
+  connect:
+    authorizations:
+      error:
+        title: "Verbindung nicht möglich"
+        heading: "Broadcast kann diese App nicht verbinden"
+        bad_redirect_uri: "Die App möchte die Antwort an eine Adresse senden, die dieses Broadcast nicht erlaubt. Es wurde nichts freigegeben. Wenden Sie sich an den Hersteller der App."
+        demo_mode: "Apps können sich nicht mit der Demo verbinden. Es wurde nichts freigegeben."
+      new:
+        title: "%{client_name} verbinden"
+        heading: "%{client_name} mit Broadcast verbinden"
+        not_verified: "Nicht von Broadcast geprüft: Die App hat diesen Namen selbst angegeben."
+        redirect_host_html: "Nach Ihrer Freigabe sendet Broadcast ein neues Zugriffstoken an %{host}."
+        permissions_heading: "Die App erhält die Berechtigung:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "ansehen"
+          write: "erstellen, ändern und löschen"
+        channel_label: "Kanal"
+        token_note: "Broadcast erstellt ein Zugriffstoken nur für diesen Kanal. Sie können es jederzeit auf der Seite Zugriffstokens löschen."
+        no_channel: "Sie können in keinem Kanal Zugriffstokens verwalten. Bitten Sie einen Administrator um die Berechtigung für Zugriffstokens, oder lehnen Sie diese Anfrage ab."
+        approve: "Freigeben"
+        deny: "Ablehnen"
+        signed_in_as: "Angemeldet als %{email}"
+        channel_refused: "Wählen Sie einen Kanal, in dem Sie Zugriffstokens verwalten können."
   dashboard:
     cards:
       groups:
@@ -4309,9 +4333,18 @@ de:
         failed: "Fehlgeschlagen"
 
   errors:
+    bad_request:
+      title: "Ungültige Anfrage"
+      message: "Die Anfrage konnte nicht gelesen werden. Gehen Sie zurück und versuchen Sie es erneut."
     not_found:
       title: "Seite nicht gefunden"
       message: "Die gesuchte Seite existiert nicht oder wurde verschoben."
+    not_acceptable:
+      title: "Anfragetyp nicht unterstützt"
+      message: "Dieser Anfragetyp wird nicht unterstützt. Gehen Sie zurück und versuchen Sie es erneut."
+    generic:
+      title: "Anfrage nicht abgeschlossen"
+      message: "Broadcast konnte diese Anfrage nicht abschließen. Gehen Sie zurück und versuchen Sie es erneut."
     unprocessable:
       title: "Inhalt nicht verarbeitbar"
       message: "Die Anfrage war korrekt aufgebaut, enthielt aber ungültige Parameter."

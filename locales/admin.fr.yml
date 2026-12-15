@@ -3623,6 +3623,30 @@ fr:
       failed: "Impossible de mettre à jour le modèle de confirmation"
       updated: "Le modèle de confirmation a été mis à jour."
 
+  connect:
+    authorizations:
+      error:
+        title: "Connexion impossible"
+        heading: "Broadcast ne peut pas connecter cette application"
+        bad_redirect_uri: "L'application a demandé d'envoyer la réponse à une adresse que ce Broadcast n'autorise pas. Rien n'a été partagé. Contactez l'éditeur de l'application."
+        demo_mode: "Les applications ne peuvent pas se connecter à la démo. Rien n'a été partagé."
+      new:
+        title: "Connecter %{client_name}"
+        heading: "Connecter %{client_name} à Broadcast"
+        not_verified: "Non vérifiée par Broadcast : l'application a donné ce nom elle-même."
+        redirect_host_html: "Après votre approbation, Broadcast envoie un nouveau jeton d'accès à %{host}."
+        permissions_heading: "L'application obtient l'autorisation de :"
+        permission: "%{resource} : %{access}"
+        access:
+          read: "consulter"
+          write: "créer, modifier et supprimer"
+        channel_label: "Canal"
+        token_note: "Broadcast crée un jeton d'accès pour ce canal uniquement. Vous pouvez le supprimer à tout moment sur la page Jetons d'accès."
+        no_channel: "Vous ne pouvez gérer les jetons d'accès dans aucun canal. Demandez à un administrateur l'autorisation des jetons d'accès, ou refusez cette demande."
+        approve: "Approuver"
+        deny: "Refuser"
+        signed_in_as: "Connecté en tant que %{email}"
+        channel_refused: "Choisissez un canal dans lequel vous pouvez gérer les jetons d'accès."
   dashboard:
     cards:
       groups:
@@ -4308,9 +4332,18 @@ fr:
         failed: "En échec"
 
   errors:
+    bad_request:
+      title: "Requête incorrecte"
+      message: "La requête n'a pas pu être lue. Revenez en arrière et réessayez."
     not_found:
       title: "Page introuvable"
       message: "La page que vous cherchez n'existe pas ou a été déplacée."
+    not_acceptable:
+      title: "Type de requête non pris en charge"
+      message: "Ce type de requête n'est pas pris en charge. Revenez en arrière et réessayez."
+    generic:
+      title: "Requête non terminée"
+      message: "Broadcast n'a pas pu terminer cette requête. Revenez en arrière et réessayez."
     unprocessable:
       title: "Contenu non traitable"
       message: "La requête était bien formée, mais contenait des paramètres non valides."

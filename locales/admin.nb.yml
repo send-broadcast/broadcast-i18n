@@ -3622,6 +3622,30 @@ nb:
       failed: "Kunne ikke oppdatere bekreftelsesmalen"
       updated: "Bekreftelsesmalen ble oppdatert."
 
+  connect:
+    authorizations:
+      error:
+        title: "Kan ikke koble til"
+        heading: "Broadcast kan ikke koble til denne appen"
+        bad_redirect_uri: "Appen ba om å sende svaret til en adresse som Broadcast ikke tillater her. Ingenting er delt. Kontakt utvikleren av appen."
+        demo_mode: "Apper kan ikke koble til demoen. Ingenting er delt."
+      new:
+        title: "Koble til %{client_name}"
+        heading: "Koble %{client_name} til Broadcast"
+        not_verified: "Ikke bekreftet av Broadcast: appen har selv oppgitt dette navnet."
+        redirect_host_html: "Når du godkjenner, sender Broadcast et nytt tilgangstoken til %{host}."
+        permissions_heading: "Appen får tillatelse til å:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "se"
+          write: "opprette, endre og slette"
+        channel_label: "Kanal"
+        token_note: "Broadcast oppretter et tilgangstoken bare for denne kanalen. Du kan slette det når som helst på siden Tilgangstokener."
+        no_channel: "Du kan ikke administrere tilgangstokener i noen kanal. Be en administrator om tillatelse for tilgangstokener, eller avslå denne forespørselen."
+        approve: "Godkjenn"
+        deny: "Avslå"
+        signed_in_as: "Logget inn som %{email}"
+        channel_refused: "Velg en kanal der du kan administrere tilgangstokener."
   dashboard:
     cards:
       groups:
@@ -4307,9 +4331,18 @@ nb:
         unknown: "Ukjent retur"
 
   errors:
+    bad_request:
+      title: "Ugyldig forespørsel"
+      message: "Forespørselen kunne ikke leses. Gå tilbake og prøv igjen."
     not_found:
       title: "Fant ikke siden"
       message: "Siden du leter etter, finnes ikke eller er flyttet."
+    not_acceptable:
+      title: "Forespørselstypen støttes ikke"
+      message: "Denne forespørselstypen støttes ikke. Gå tilbake og prøv igjen."
+    generic:
+      title: "Forespørselen ble ikke fullført"
+      message: "Broadcast kunne ikke fullføre denne forespørselen. Gå tilbake og prøv igjen."
     unprocessable:
       title: "Innholdet kan ikke behandles"
       message: "Forespørselen var riktig utformet, men inneholdt ugyldige parametere."

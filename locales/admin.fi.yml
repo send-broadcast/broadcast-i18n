@@ -3623,6 +3623,30 @@ fi:
       failed: "Vahvistusmallin päivittäminen epäonnistui"
       updated: "Vahvistusmalli päivitetty."
 
+  connect:
+    authorizations:
+      error:
+        title: "Yhdistäminen ei onnistu"
+        heading: "Broadcast ei voi yhdistää tätä sovellusta"
+        bad_redirect_uri: "Sovellus pyysi lähettämään vastauksen osoitteeseen, jota tämä Broadcast ei salli. Mitään ei jaettu. Ota yhteyttä sovelluksen tekijään."
+        demo_mode: "Sovellukset eivät voi muodostaa yhteyttä demoon. Mitään ei jaettu."
+      new:
+        title: "Yhdistä %{client_name}"
+        heading: "Yhdistä %{client_name} Broadcastiin"
+        not_verified: "Broadcast ei ole vahvistanut tätä: sovellus antoi nimen itse."
+        redirect_host_html: "Kun hyväksyt, Broadcast lähettää uuden käyttöoikeustunnuksen osoitteeseen %{host}."
+        permissions_heading: "Sovellus saa seuraavat oikeudet:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "katselu"
+          write: "luonti, muokkaus ja poisto"
+        channel_label: "Kanava"
+        token_note: "Broadcast luo käyttöoikeustunnuksen vain tälle kanavalle. Voit poistaa sen milloin tahansa Käyttöoikeustunnukset-sivulla."
+        no_channel: "Et voi hallita käyttöoikeustunnuksia missään kanavassa. Pyydä ylläpitäjältä käyttöoikeustunnusten oikeus tai hylkää tämä pyyntö."
+        approve: "Hyväksy"
+        deny: "Hylkää"
+        signed_in_as: "Kirjautunut käyttäjänä %{email}"
+        channel_refused: "Valitse kanava, jossa voit hallita käyttöoikeustunnuksia."
   dashboard:
     cards:
       groups:
@@ -4308,9 +4332,18 @@ fi:
         unknown: "Tuntematon palautus"
 
   errors:
+    bad_request:
+      title: "Virheellinen pyyntö"
+      message: "Pyyntöä ei voitu lukea. Palaa takaisin ja yritä uudelleen."
     not_found:
       title: "Sivua ei löytynyt"
       message: "Etsimääsi sivua ei ole olemassa tai se on siirretty."
+    not_acceptable:
+      title: "Pyynnön tyyppiä ei tueta"
+      message: "Tätä pyynnön tyyppiä ei tueta. Palaa takaisin ja yritä uudelleen."
+    generic:
+      title: "Pyyntöä ei suoritettu loppuun"
+      message: "Broadcast ei voinut suorittaa tätä pyyntöä loppuun. Palaa takaisin ja yritä uudelleen."
     unprocessable:
       title: "Käsittelykelvoton sisältö"
       message: "Pyyntö oli muodoltaan oikea, mutta se sisälsi virheellisiä parametreja."

@@ -3624,6 +3624,30 @@ nl:
       failed: "Bevestigingssjabloon bijwerken mislukt"
       updated: "Bevestigingssjabloon bijgewerkt."
 
+  connect:
+    authorizations:
+      error:
+        title: "Kan niet verbinden"
+        heading: "Broadcast kan deze app niet verbinden"
+        bad_redirect_uri: "De app wil het antwoord naar een adres sturen dat deze Broadcast niet toestaat. Er is niets gedeeld. Neem contact op met de maker van de app."
+        demo_mode: "Apps kunnen geen verbinding maken met de demo. Er is niets gedeeld."
+      new:
+        title: "%{client_name} verbinden"
+        heading: "%{client_name} met Broadcast verbinden"
+        not_verified: "Niet gecontroleerd door Broadcast: de app heeft deze naam zelf opgegeven."
+        redirect_host_html: "Na je goedkeuring stuurt Broadcast een nieuw toegangstoken naar %{host}."
+        permissions_heading: "De app krijgt toestemming om:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "bekijken"
+          write: "aanmaken, wijzigen en verwijderen"
+        channel_label: "Kanaal"
+        token_note: "Broadcast maakt alleen voor dit kanaal een toegangstoken. Je kunt het op elk moment verwijderen op de pagina Toegangstokens."
+        no_channel: "Je kunt in geen enkel kanaal toegangstokens beheren. Vraag een beheerder om de toestemming voor toegangstokens, of weiger dit verzoek."
+        approve: "Goedkeuren"
+        deny: "Weigeren"
+        signed_in_as: "Aangemeld als %{email}"
+        channel_refused: "Kies een kanaal waarin je toegangstokens kunt beheren."
   dashboard:
     cards:
       groups:
@@ -4309,9 +4333,18 @@ nl:
         unknown: "Onbekende bounce"
 
   errors:
+    bad_request:
+      title: "Ongeldig verzoek"
+      message: "Het verzoek kon niet worden gelezen. Ga terug en probeer het opnieuw."
     not_found:
       title: "Pagina niet gevonden"
       message: "De pagina die je zoekt, bestaat niet of is verplaatst."
+    not_acceptable:
+      title: "Type verzoek niet ondersteund"
+      message: "Dit type verzoek wordt niet ondersteund. Ga terug en probeer het opnieuw."
+    generic:
+      title: "Verzoek niet voltooid"
+      message: "Broadcast kon dit verzoek niet voltooien. Ga terug en probeer het opnieuw."
     unprocessable:
       title: "Onverwerkbare inhoud"
       message: "Het verzoek was correct opgebouwd, maar bevatte ongeldige parameters."

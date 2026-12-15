@@ -3622,6 +3622,30 @@ sv:
       failed: "Det gick inte att uppdatera bekräftelsemallen"
       updated: "Bekräftelsemallen har uppdaterats."
 
+  connect:
+    authorizations:
+      error:
+        title: "Det går inte att ansluta"
+        heading: "Broadcast kan inte ansluta den här appen"
+        bad_redirect_uri: "Appen bad om att skicka svaret till en adress som Broadcast inte tillåter här. Inget har delats. Kontakta appens utvecklare."
+        demo_mode: "Appar kan inte ansluta till demon. Inget har delats."
+      new:
+        title: "Anslut %{client_name}"
+        heading: "Anslut %{client_name} till Broadcast"
+        not_verified: "Inte verifierad av Broadcast: appen har själv angett namnet."
+        redirect_host_html: "När du godkänner skickar Broadcast en ny åtkomsttoken till %{host}."
+        permissions_heading: "Appen får behörighet att:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "visa"
+          write: "skapa, ändra och ta bort"
+        channel_label: "Kanal"
+        token_note: "Broadcast skapar en åtkomsttoken bara för den här kanalen. Du kan ta bort den när som helst på sidan Åtkomsttoken."
+        no_channel: "Du kan inte hantera åtkomsttoken i någon kanal. Be en administratör om behörighet för åtkomsttoken, eller neka den här begäran."
+        approve: "Godkänn"
+        deny: "Neka"
+        signed_in_as: "Inloggad som %{email}"
+        channel_refused: "Välj en kanal där du kan hantera åtkomsttoken."
   dashboard:
     cards:
       groups:
@@ -4307,9 +4331,18 @@ sv:
         unknown: "Okänd studs"
 
   errors:
+    bad_request:
+      title: "Felaktig begäran"
+      message: "Begäran kunde inte läsas. Gå tillbaka och försök igen."
     not_found:
       title: "Sidan hittades inte"
       message: "Sidan du letar efter finns inte eller har flyttats."
+    not_acceptable:
+      title: "Typen av begäran stöds inte"
+      message: "Den här typen av begäran stöds inte. Gå tillbaka och försök igen."
+    generic:
+      title: "Begäran slutfördes inte"
+      message: "Broadcast kunde inte slutföra den här begäran. Gå tillbaka och försök igen."
     unprocessable:
       title: "Innehållet kan inte behandlas"
       message: "Begäran var korrekt formulerad men innehöll ogiltiga parametrar."

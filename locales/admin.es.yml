@@ -3623,6 +3623,30 @@ es:
       failed: "No se pudo actualizar la plantilla de confirmación"
       updated: "La plantilla de confirmación se ha actualizado correctamente."
 
+  connect:
+    authorizations:
+      error:
+        title: "No se puede conectar"
+        heading: "Broadcast no puede conectar esta aplicación"
+        bad_redirect_uri: "La aplicación pidió enviar la respuesta a una dirección que este Broadcast no permite. No se compartió nada. Contacta con el creador de la aplicación."
+        demo_mode: "Las aplicaciones no pueden conectarse a la demo. No se compartió nada."
+      new:
+        title: "Conectar %{client_name}"
+        heading: "Conectar %{client_name} con Broadcast"
+        not_verified: "No verificada por Broadcast: la aplicación dio este nombre por sí misma."
+        redirect_host_html: "Cuando apruebes, Broadcast enviará un nuevo token de acceso a %{host}."
+        permissions_heading: "La aplicación obtiene permiso para:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "ver"
+          write: "crear, cambiar y eliminar"
+        channel_label: "Canal"
+        token_note: "Broadcast crea un token de acceso solo para este canal. Puedes eliminarlo en cualquier momento en la página Tokens de acceso."
+        no_channel: "No puedes gestionar tokens de acceso en ningún canal. Pide a un administrador el permiso de tokens de acceso, o rechaza esta solicitud."
+        approve: "Aprobar"
+        deny: "Rechazar"
+        signed_in_as: "Sesión iniciada como %{email}"
+        channel_refused: "Elige un canal en el que puedas gestionar tokens de acceso."
   dashboard:
     cards:
       groups:
@@ -4308,9 +4332,18 @@ es:
         unknown: "Rebote desconocido"
 
   errors:
+    bad_request:
+      title: "Solicitud incorrecta"
+      message: "No se pudo leer la solicitud. Vuelve atrás e inténtalo de nuevo."
     not_found:
       title: "Página no encontrada"
       message: "La página que buscas no existe o se ha movido."
+    not_acceptable:
+      title: "Tipo de solicitud no admitido"
+      message: "Este tipo de solicitud no se admite. Vuelve atrás e inténtalo de nuevo."
+    generic:
+      title: "Solicitud no completada"
+      message: "Broadcast no pudo completar esta solicitud. Vuelve atrás e inténtalo de nuevo."
     unprocessable:
       title: "Contenido no procesable"
       message: "La solicitud estaba bien formada, pero contenía parámetros no válidos."

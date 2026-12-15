@@ -3608,6 +3608,30 @@ en:
       failed: "Failed to update confirmation template"
       updated: "Confirmation template was successfully updated."
 
+  connect:
+    authorizations:
+      error:
+        title: "Cannot connect"
+        heading: "Broadcast cannot connect this app"
+        bad_redirect_uri: "The app asked to send the answer to an address that this Broadcast does not allow. Nothing was shared. Contact the maker of the app."
+        demo_mode: "Apps cannot connect to the demo. Nothing was shared."
+      new:
+        title: "Connect %{client_name}"
+        heading: "Connect %{client_name} to Broadcast"
+        not_verified: "Not verified by Broadcast: the app gave this name itself."
+        redirect_host_html: "After you approve, Broadcast sends a new access token to %{host}."
+        permissions_heading: "The app gets permission to:"
+        permission: "%{resource}: %{access}"
+        access:
+          read: "view"
+          write: "create, change and delete"
+        channel_label: "Channel"
+        token_note: "Broadcast makes an access token for this channel only. You can delete it on the Access Tokens page at any time."
+        no_channel: "You cannot manage access tokens in any channel. Ask an administrator to give you the access tokens permission, or deny this request."
+        approve: "Approve"
+        deny: "Deny"
+        signed_in_as: "Signed in as %{email}"
+        channel_refused: "Choose a channel in which you can manage access tokens."
   dashboard:
     cards:
       groups:
@@ -4296,9 +4320,18 @@ en:
         unknown: "Unknown bounce"
 
   errors:
+    bad_request:
+      title: "Bad Request"
+      message: "The request could not be read. Go back and try again."
     not_found:
       title: "Page Not Found"
       message: "The page you're looking for doesn't exist or has been moved."
+    not_acceptable:
+      title: "Request Type Not Supported"
+      message: "This request type is not supported. Go back and try again."
+    generic:
+      title: "Request Not Completed"
+      message: "Broadcast could not complete this request. Go back and try again."
     unprocessable:
       title: "Unprocessable Content"
       message: "The request was well-formed but contained invalid parameters."
