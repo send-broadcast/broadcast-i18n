@@ -3642,6 +3642,7 @@ sv:
         channel_label: "Kanal"
         token_note: "Broadcast skapar en åtkomsttoken bara för den här kanalen. Du kan ta bort den när som helst på sidan Åtkomsttoken."
         no_channel: "Du kan inte hantera åtkomsttoken i någon kanal. Be en administratör om behörighet för åtkomsttoken, eller neka den här begäran."
+        missing_permissions: "Du kan hantera åtkomsttoken, men i ingen kanal har du alla behörigheter som appen ber om. En token kan bara få dina egna behörigheter. Fråga en administratör, eller neka den här begäran."
         approve: "Godkänn"
         deny: "Neka"
         signed_in_as: "Inloggad som %{email}"
@@ -10165,6 +10166,7 @@ sv:
       name_placeholder: "t.ex. Produktions-API, Transaktionsmejl"
       permissions: "Behörigheter"
       permissions_intro: "Välj vad denna token har åtkomst till."
+      permissions_limited: "Du kan bara ge en token de behörigheter du har i den här kanalen. De andra är avstängda här; en administratör kan ändra dem."
       read: "Läsa"
       resource: "Resurs"
       resources:
@@ -10422,6 +10424,7 @@ sv:
       create:
         already_enabled: "Tvåstegsverifiering är redan aktiverad."
         enabled: "Tvåstegsverifiering är nu aktiverad. Spara dina återställningskoder på ett säkert ställe; de visas inte igen."
+        enabled_existing_codes: "Autentiseringsappen är nu på. Dina återställningskoder fungerar fortfarande; inga nya koder skapades."
         code_mismatch: "Koden stämde inte. Kontrollera tiden på din enhet och försök igen."
       recovery_codes:
         regenerated: "Nya återställningskoder har genererats. De tidigare koderna fungerar inte längre."

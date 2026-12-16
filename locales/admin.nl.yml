@@ -3644,6 +3644,7 @@ nl:
         channel_label: "Kanaal"
         token_note: "Broadcast maakt alleen voor dit kanaal een toegangstoken. Je kunt het op elk moment verwijderen op de pagina Toegangstokens."
         no_channel: "Je kunt in geen enkel kanaal toegangstokens beheren. Vraag een beheerder om de toestemming voor toegangstokens, of weiger dit verzoek."
+        missing_permissions: "Je kunt toegangstokens beheren, maar in geen enkel kanaal heb je alle toestemmingen die deze app vraagt. Een token kan alleen je eigen toestemmingen krijgen. Vraag het een beheerder, of weiger dit verzoek."
         approve: "Goedkeuren"
         deny: "Weigeren"
         signed_in_as: "Aangemeld als %{email}"
@@ -10167,6 +10168,7 @@ nl:
       name_placeholder: "bijv. Productie-API, transactionele e-mails"
       permissions: "Machtigingen"
       permissions_intro: "Kies waar dit token toegang toe heeft."
+      permissions_limited: "Je kunt een token alleen de toestemmingen geven die je in dit kanaal hebt. De andere staan hier uit; een beheerder kan ze wijzigen."
       read: "Lezen"
       resource: "Resource"
       resources:
@@ -10424,6 +10426,7 @@ nl:
       create:
         already_enabled: "Tweestapsverificatie is al ingeschakeld."
         enabled: "Tweestapsverificatie is nu ingeschakeld. Bewaar je herstelcodes op een veilige plek; ze worden niet opnieuw getoond."
+        enabled_existing_codes: "De authenticator-app staat nu aan. Je herstelcodes blijven werken; er zijn geen nieuwe codes gemaakt."
         code_mismatch: "Die code klopt niet. Controleer de tijd op je apparaat en probeer het opnieuw."
       recovery_codes:
         regenerated: "Nieuwe herstelcodes aangemaakt. De vorige codes werken niet meer."

@@ -3642,6 +3642,7 @@ nb:
         channel_label: "Kanal"
         token_note: "Broadcast oppretter et tilgangstoken bare for denne kanalen. Du kan slette det når som helst på siden Tilgangstokener."
         no_channel: "Du kan ikke administrere tilgangstokener i noen kanal. Be en administrator om tillatelse for tilgangstokener, eller avslå denne forespørselen."
+        missing_permissions: "Du kan administrere tilgangstokener, men i ingen kanal har du alle tillatelsene denne appen ber om. Et token kan bare få dine egne tillatelser. Spør en administrator, eller avslå denne forespørselen."
         approve: "Godkjenn"
         deny: "Avslå"
         signed_in_as: "Logget inn som %{email}"
@@ -10165,6 +10166,7 @@ nb:
       name_placeholder: "f.eks. Produksjons-API, Transaksjonelle e-poster"
       permissions: "Tillatelser"
       permissions_intro: "Velg hva dette tokenet har tilgang til."
+      permissions_limited: "Du kan bare gi et token de tillatelsene du har i denne kanalen. De andre er slått av her; en administrator kan endre dem."
       read: "Les"
       resource: "Ressurs"
       resources:
@@ -10422,6 +10424,7 @@ nb:
       create:
         already_enabled: "Tofaktorautentisering er allerede aktivert."
         enabled: "Tofaktorautentisering er nå aktivert. Lagre gjenopprettingskodene et trygt sted; de vises ikke igjen."
+        enabled_existing_codes: "Autentiseringsappen er nå slått på. Gjenopprettingskodene dine virker fortsatt; ingen nye koder ble laget."
         code_mismatch: "Koden stemte ikke. Sjekk klokken på enheten din og prøv igjen."
       recovery_codes:
         regenerated: "Nye gjenopprettingskoder er generert. De forrige kodene virker ikke lenger."

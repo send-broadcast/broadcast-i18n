@@ -3766,6 +3766,7 @@ pl:
         channel_label: "Kanał"
         token_note: "Broadcast tworzy token dostępu tylko dla tego kanału. W każdej chwili możesz go usunąć na stronie Tokeny dostępu."
         no_channel: "Nie możesz zarządzać tokenami dostępu w żadnym kanale. Poproś administratora o uprawnienie do tokenów dostępu albo odrzuć tę prośbę."
+        missing_permissions: "Możesz zarządzać tokenami dostępu, ale w żadnym kanale nie masz wszystkich uprawnień, o które prosi ta aplikacja. Token może otrzymać tylko Twoje uprawnienia. Poproś administratora albo odrzuć tę prośbę."
         approve: "Zatwierdź"
         deny: "Odrzuć"
         signed_in_as: "Zalogowano jako %{email}"
@@ -10579,6 +10580,7 @@ pl:
       name_placeholder: "np. API produkcyjne, E-maile transakcyjne"
       permissions: "Uprawnienia"
       permissions_intro: "Wybierz, do czego ten token ma dostęp."
+      permissions_limited: "Możesz nadać tokenowi tylko uprawnienia, które masz w tym kanale. Pozostałe są tu wyłączone; administrator może je zmienić."
       read: "Odczyt"
       resource: "Zasób"
       resources:
@@ -10836,6 +10838,7 @@ pl:
       create:
         already_enabled: "Uwierzytelnianie dwuskładnikowe jest już włączone."
         enabled: "Uwierzytelnianie dwuskładnikowe jest teraz włączone. Zapisz kody odzyskiwania w bezpiecznym miejscu; nie zostaną wyświetlone ponownie."
+        enabled_existing_codes: "Aplikacja uwierzytelniająca jest teraz włączona. Twoje kody odzyskiwania nadal działają; nie utworzono nowych kodów."
         code_mismatch: "Ten kod się nie zgadza. Sprawdź czas na swoim urządzeniu i spróbuj ponownie."
       recovery_codes:
         regenerated: "Wygenerowano nowe kody odzyskiwania. Poprzednie kody już nie działają."

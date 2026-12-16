@@ -3643,6 +3643,7 @@ fi:
         channel_label: "Kanava"
         token_note: "Broadcast luo käyttöoikeustunnuksen vain tälle kanavalle. Voit poistaa sen milloin tahansa Käyttöoikeustunnukset-sivulla."
         no_channel: "Et voi hallita käyttöoikeustunnuksia missään kanavassa. Pyydä ylläpitäjältä käyttöoikeustunnusten oikeus tai hylkää tämä pyyntö."
+        missing_permissions: "Voit hallita käyttöoikeustunnuksia, mutta sinulla ei ole missään kanavassa kaikkia oikeuksia, joita tämä sovellus pyytää. Tunnus voi saada vain omat oikeutesi. Pyydä apua ylläpitäjältä tai hylkää tämä pyyntö."
         approve: "Hyväksy"
         deny: "Hylkää"
         signed_in_as: "Kirjautunut käyttäjänä %{email}"
@@ -10166,6 +10167,7 @@ fi:
       name_placeholder: "esim. Tuotannon API, Transaktiosähköpostit"
       permissions: "Oikeudet"
       permissions_intro: "Valitse, mihin tällä tunnuksella on pääsy."
+      permissions_limited: "Voit antaa tunnukselle vain ne oikeudet, jotka sinulla on tässä kanavassa. Muut ovat tässä pois päältä; ylläpitäjä voi muuttaa niitä."
       read: "Luku"
       resource: "Resurssi"
       resources:
@@ -10423,6 +10425,7 @@ fi:
       create:
         already_enabled: "Kaksivaiheinen tunnistautuminen on jo käytössä."
         enabled: "Kaksivaiheinen tunnistautuminen on nyt käytössä. Tallenna palautuskoodisi turvalliseen paikkaan; niitä ei näytetä uudelleen."
+        enabled_existing_codes: "Todennussovellus on nyt käytössä. Palautuskoodisi toimivat edelleen; uusia koodeja ei luotu."
         code_mismatch: "Koodi ei täsmännyt. Tarkista laitteesi kellonaika ja yritä uudelleen."
       recovery_codes:
         regenerated: "Uudet palautuskoodit luotu. Aiemmat koodit eivät enää toimi."

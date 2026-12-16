@@ -3643,6 +3643,7 @@ fr:
         channel_label: "Canal"
         token_note: "Broadcast crée un jeton d'accès pour ce canal uniquement. Vous pouvez le supprimer à tout moment sur la page Jetons d'accès."
         no_channel: "Vous ne pouvez gérer les jetons d'accès dans aucun canal. Demandez à un administrateur l'autorisation des jetons d'accès, ou refusez cette demande."
+        missing_permissions: "Vous pouvez gérer les jetons d'accès, mais dans aucun canal vous n'avez toutes les autorisations que cette application demande. Un jeton ne peut recevoir que vos propres autorisations. Demandez à un administrateur, ou refusez cette demande."
         approve: "Approuver"
         deny: "Refuser"
         signed_in_as: "Connecté en tant que %{email}"
@@ -10166,6 +10167,7 @@ fr:
       name_placeholder: "ex. API de production, e-mails transactionnels"
       permissions: "Autorisations"
       permissions_intro: "Choisissez ce à quoi ce jeton peut accéder."
+      permissions_limited: "Vous ne pouvez donner à un jeton que les autorisations que vous avez dans ce canal. Les autres sont désactivées ici ; un administrateur peut les modifier."
       read: "Lecture"
       resource: "Ressource"
       resources:
@@ -10423,6 +10425,7 @@ fr:
       create:
         already_enabled: "L'authentification à deux facteurs est déjà activée."
         enabled: "L'authentification à deux facteurs est désormais activée. Conservez vos codes de récupération en lieu sûr ; ils ne seront plus affichés."
+        enabled_existing_codes: "L'application d'authentification est maintenant activée. Vos codes de récupération restent valables ; aucun nouveau code n'a été créé."
         code_mismatch: "Ce code ne correspond pas. Vérifiez l'heure de votre appareil et réessayez."
       recovery_codes:
         regenerated: "Nouveaux codes de récupération générés. Les codes précédents ne fonctionnent plus."

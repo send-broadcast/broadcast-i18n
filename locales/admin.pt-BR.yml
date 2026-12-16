@@ -3642,6 +3642,7 @@ pt-BR:
         channel_label: "Canal"
         token_note: "O Broadcast cria um token de acesso somente para este canal. Você pode excluí-lo a qualquer momento na página Tokens de acesso."
         no_channel: "Você não pode gerenciar tokens de acesso em nenhum canal. Peça a um administrador a permissão de tokens de acesso, ou recuse esta solicitação."
+        missing_permissions: "Você pode gerenciar tokens de acesso, mas em nenhum canal tem todas as permissões que este aplicativo pede. Um token só pode receber as suas próprias permissões. Fale com um administrador, ou recuse esta solicitação."
         approve: "Aprovar"
         deny: "Recusar"
         signed_in_as: "Conectado como %{email}"
@@ -10165,6 +10166,7 @@ pt-BR:
       name_placeholder: "ex.: API de produção, E-mails transacionais"
       permissions: "Permissões"
       permissions_intro: "Selecione o que este token pode acessar."
+      permissions_limited: "Você só pode dar a um token as permissões que tem neste canal. As outras estão desativadas aqui; um administrador pode alterá-las."
       read: "Leitura"
       resource: "Recurso"
       resources:
@@ -10422,6 +10424,7 @@ pt-BR:
       create:
         already_enabled: "A autenticação de dois fatores já está ativada."
         enabled: "A autenticação de dois fatores agora está ativada. Guarde seus códigos de recuperação em um lugar seguro; eles não serão exibidos novamente."
+        enabled_existing_codes: "O aplicativo autenticador agora está ativado. Seus códigos de recuperação continuam valendo; nenhum código novo foi criado."
         code_mismatch: "Esse código não confere. Verifique o horário do seu dispositivo e tente novamente."
       recovery_codes:
         regenerated: "Novos códigos de recuperação gerados. Os códigos anteriores não funcionam mais."

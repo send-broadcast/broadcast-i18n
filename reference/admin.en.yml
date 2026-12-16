@@ -3628,6 +3628,7 @@ en:
         channel_label: "Channel"
         token_note: "Broadcast makes an access token for this channel only. You can delete it on the Access Tokens page at any time."
         no_channel: "You cannot manage access tokens in any channel. Ask an administrator to give you the access tokens permission, or deny this request."
+        missing_permissions: "You can manage access tokens, but in no channel do you have every permission this app asks for. A token can get only the permissions you have. Ask an administrator, or deny this request."
         approve: "Approve"
         deny: "Deny"
         signed_in_as: "Signed in as %{email}"
@@ -10156,6 +10157,7 @@ en:
       name_placeholder: "eg. Production API, Transactional emails"
       permissions: "Permissions"
       permissions_intro: "Select what this token can access."
+      permissions_limited: "You can give a token only the permissions you have in this channel. The others are turned off here; an administrator can change them."
       read: "Read"
       resource: "Resource"
       resources:
@@ -10413,6 +10415,7 @@ en:
       create:
         already_enabled: "Two-factor authentication is already enabled."
         enabled: "Two-factor authentication is now enabled. Save your recovery codes somewhere safe; they will not be shown again."
+        enabled_existing_codes: "The authenticator app is now on. Your recovery codes still work; no new codes were made."
         code_mismatch: "That code did not match. Check the time on your device and try again."
       recovery_codes:
         regenerated: "New recovery codes generated. The previous codes no longer work."

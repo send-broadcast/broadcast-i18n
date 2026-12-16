@@ -3643,6 +3643,7 @@ es:
         channel_label: "Canal"
         token_note: "Broadcast crea un token de acceso solo para este canal. Puedes eliminarlo en cualquier momento en la página Tokens de acceso."
         no_channel: "No puedes gestionar tokens de acceso en ningún canal. Pide a un administrador el permiso de tokens de acceso, o rechaza esta solicitud."
+        missing_permissions: "Puedes gestionar tokens de acceso, pero en ningún canal tienes todos los permisos que pide esta aplicación. Un token solo puede recibir tus propios permisos. Pide ayuda a un administrador, o rechaza esta solicitud."
         approve: "Aprobar"
         deny: "Rechazar"
         signed_in_as: "Sesión iniciada como %{email}"
@@ -10166,6 +10167,7 @@ es:
       name_placeholder: "p. ej., API de producción, correos transaccionales"
       permissions: "Permisos"
       permissions_intro: "Elige a qué puede acceder este token."
+      permissions_limited: "Solo puedes dar a un token los permisos que tienes en este canal. Los demás están desactivados aquí; un administrador puede cambiarlos."
       read: "Lectura"
       resource: "Recurso"
       resources:
@@ -10423,6 +10425,7 @@ es:
       create:
         already_enabled: "La autenticación en dos pasos ya está activada."
         enabled: "La autenticación en dos pasos ya está activada. Guarda tus códigos de recuperación en un lugar seguro; no se volverán a mostrar."
+        enabled_existing_codes: "La aplicación de autenticación ya está activada. Tus códigos de recuperación siguen funcionando; no se crearon códigos nuevos."
         code_mismatch: "Ese código no coincide. Comprueba la hora de tu dispositivo e inténtalo de nuevo."
       recovery_codes:
         regenerated: "Se han generado nuevos códigos de recuperación. Los anteriores ya no funcionan."

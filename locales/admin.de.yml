@@ -3644,6 +3644,7 @@ de:
         channel_label: "Kanal"
         token_note: "Broadcast erstellt ein Zugriffstoken nur für diesen Kanal. Sie können es jederzeit auf der Seite Zugriffstokens löschen."
         no_channel: "Sie können in keinem Kanal Zugriffstokens verwalten. Bitten Sie einen Administrator um die Berechtigung für Zugriffstokens, oder lehnen Sie diese Anfrage ab."
+        missing_permissions: "Sie können Zugriffstokens verwalten, haben aber in keinem Kanal alle Berechtigungen, die diese App anfordert. Ein Token kann nur Ihre eigenen Berechtigungen erhalten. Wenden Sie sich an einen Administrator, oder lehnen Sie diese Anfrage ab."
         approve: "Freigeben"
         deny: "Ablehnen"
         signed_in_as: "Angemeldet als %{email}"
@@ -10167,6 +10168,7 @@ de:
       name_placeholder: "z. B. Produktions-API, Transaktions-E-Mails"
       permissions: "Berechtigungen"
       permissions_intro: "Wählen Sie aus, worauf dieses Token zugreifen darf."
+      permissions_limited: "Sie können einem Token nur die Berechtigungen geben, die Sie in diesem Kanal haben. Die anderen sind hier ausgeschaltet; ein Administrator kann sie ändern."
       read: "Lesen"
       resource: "Ressource"
       resources:
@@ -10424,6 +10426,7 @@ de:
       create:
         already_enabled: "Die Zwei-Faktor-Authentifizierung ist bereits aktiviert."
         enabled: "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Bewahren Sie Ihre Wiederherstellungscodes sicher auf; sie werden nicht erneut angezeigt."
+        enabled_existing_codes: "Die Authenticator-App ist jetzt eingeschaltet. Ihre Wiederherstellungscodes gelten weiter; es wurden keine neuen Codes erstellt."
         code_mismatch: "Dieser Code stimmt nicht. Prüfen Sie die Uhrzeit auf Ihrem Gerät und versuchen Sie es erneut."
       recovery_codes:
         regenerated: "Neue Wiederherstellungscodes erzeugt. Die bisherigen Codes funktionieren nicht mehr."
