@@ -6973,6 +6973,8 @@ es:
       meta_description: "Secuencias de automatización de correo de %{label}"
     update:
       updated: "Secuencia actualizada correctamente"
+    settings_page:
+      back: "Volver a la secuencia"
     destroy:
       deleted: "Secuencia eliminada correctamente"
     duplicate:

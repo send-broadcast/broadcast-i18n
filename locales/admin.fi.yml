@@ -6973,6 +6973,8 @@ fi:
       meta_description: "Sarjan %{label} sähköpostiautomaatio"
     update:
       updated: "Sarja päivitetty"
+    settings_page:
+      back: "Takaisin sarjaan"
     destroy:
       deleted: "Sarja poistettu"
     duplicate:

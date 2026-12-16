@@ -6963,6 +6963,8 @@ en:
       meta_description: "Email automation sequences for %{label}"
     update:
       updated: "Sequence updated successfully"
+    settings_page:
+      back: "Back to the sequence"
     destroy:
       deleted: "Sequence deleted successfully"
     duplicate:

@@ -7234,6 +7234,8 @@ pl:
       meta_description: "Sekwencje automatyzacji e-maili dla %{label}"
     update:
       updated: "Zaktualizowano sekwencję"
+    settings_page:
+      back: "Wróć do sekwencji"
     destroy:
       deleted: "Usunięto sekwencję"
     duplicate:

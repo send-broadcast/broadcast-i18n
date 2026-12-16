@@ -6972,6 +6972,8 @@ nb:
       meta_description: "Automatiserte e-postsekvenser for %{label}"
     update:
       updated: "Sekvensen er oppdatert"
+    settings_page:
+      back: "Tilbake til sekvensen"
     destroy:
       deleted: "Sekvensen er slettet"
     duplicate:

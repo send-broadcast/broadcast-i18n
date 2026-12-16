@@ -6974,6 +6974,8 @@ nl:
       meta_description: "Reeksen voor e-mailautomatisering voor %{label}"
     update:
       updated: "Reeks bijgewerkt"
+    settings_page:
+      back: "Terug naar de reeks"
     destroy:
       deleted: "Reeks verwijderd"
     duplicate:

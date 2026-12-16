@@ -6973,6 +6973,8 @@ fr:
       meta_description: "Séquences d'e-mails automatisées pour %{label}"
     update:
       updated: "Séquence mise à jour"
+    settings_page:
+      back: "Retour à la séquence"
     destroy:
       deleted: "Séquence supprimée"
     duplicate:

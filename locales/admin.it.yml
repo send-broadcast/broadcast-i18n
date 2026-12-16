@@ -6970,6 +6970,8 @@ it:
       meta_description: "Sequenze di email automatiche per %{label}"
     update:
       updated: "Sequenza aggiornata"
+    settings_page:
+      back: "Torna alla sequenza"
     destroy:
       deleted: "Sequenza eliminata"
     duplicate:

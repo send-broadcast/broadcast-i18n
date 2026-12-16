@@ -6972,6 +6972,8 @@ sv:
       meta_description: "Automatiska mejlsekvenser för %{label}"
     update:
       updated: "Sekvensen har uppdaterats"
+    settings_page:
+      back: "Tillbaka till sekvensen"
     destroy:
       deleted: "Sekvensen har tagits bort"
     duplicate:

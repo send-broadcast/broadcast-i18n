@@ -6972,6 +6972,8 @@ da:
       meta_description: "Sekvenser til e-mailautomatisering for %{label}"
     update:
       updated: "Sekvensen er opdateret"
+    settings_page:
+      back: "Tilbage til sekvensen"
     destroy:
       deleted: "Sekvensen er slettet"
     duplicate:

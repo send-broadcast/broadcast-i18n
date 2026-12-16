@@ -6972,6 +6972,8 @@ pt-BR:
       meta_description: "Sequências de automação de e-mail de %{label}"
     update:
       updated: "Sequência atualizada com sucesso"
+    settings_page:
+      back: "Voltar para a sequência"
     destroy:
       deleted: "Sequência excluída com sucesso"
     duplicate:
