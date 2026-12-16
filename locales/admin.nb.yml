@@ -10256,6 +10256,7 @@ nb:
       refresh: "Forny"
       refresh_confirm: "Dette genererer et nytt token og gjør det nåværende ugyldig. Alle applikasjoner som bruker dette tokenet, slutter å virke. Er du sikker?"
       refresh_title: "Generer ny tokenverdi"
+      value_hidden: "Dette tokenet har tillatelser du ikke har i denne kanalen, så verdien er skjult og du kan ikke fornye det. En administrator kan se den."
     token:
       created_ago: "Opprettet for %{time} siden"
       delete_title: "Slett token"

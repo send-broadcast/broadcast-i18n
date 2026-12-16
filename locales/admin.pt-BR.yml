@@ -10256,6 +10256,7 @@ pt-BR:
       refresh: "Renovar"
       refresh_confirm: "Isso vai gerar um novo token e invalidar o atual. Todos os aplicativos que usam este token deixarão de funcionar. Tem certeza?"
       refresh_title: "Gerar novo valor do token"
+      value_hidden: "Este token tem permissões que você não tem neste canal, por isso o valor está oculto e você não pode renová-lo. Um administrador pode vê-lo."
     token:
       created_ago: "Criado há %{time}"
       delete_title: "Excluir token"

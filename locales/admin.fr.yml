@@ -10257,6 +10257,7 @@ fr:
       refresh: "Régénérer"
       refresh_confirm: "Un nouveau jeton sera généré et l'actuel sera invalidé. Les applications qui l'utilisent cesseront de fonctionner. Êtes-vous sûr ?"
       refresh_title: "Générer une nouvelle valeur de jeton"
+      value_hidden: "Ce jeton a des permissions que vous n'avez pas dans ce canal : sa valeur est donc masquée et vous ne pouvez pas le régénérer. Un administrateur peut la voir."
     token:
       created_ago: "Créé il y a %{time}"
       delete_title: "Supprimer le jeton"

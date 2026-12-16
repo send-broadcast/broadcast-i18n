@@ -10254,6 +10254,7 @@ it:
       refresh: "Rigenera"
       refresh_confirm: "Verrà generato un nuovo token e quello attuale non sarà più valido. Le applicazioni che usano questo token smetteranno di funzionare. Vuoi continuare?"
       refresh_title: "Genera un nuovo valore del token"
+      value_hidden: "Questo token ha permessi che non hai in questo canale, quindi il suo valore è nascosto e non puoi rigenerarlo. Un amministratore può vederlo."
     token:
       created_ago: "Creato %{time} fa"
       delete_title: "Elimina token"

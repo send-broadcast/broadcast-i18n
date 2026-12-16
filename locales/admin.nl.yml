@@ -10258,6 +10258,7 @@ nl:
       refresh: "Vernieuwen"
       refresh_confirm: "Er wordt een nieuw token aangemaakt en het huidige wordt ongeldig. Applicaties die dit token gebruiken, werken dan niet meer. Weet je het zeker?"
       refresh_title: "Nieuwe tokenwaarde aanmaken"
+      value_hidden: "Dit token heeft rechten die je in dit kanaal niet hebt, dus de waarde is verborgen en je kunt het niet vernieuwen. Een beheerder kan de waarde zien."
     token:
       created_ago: "%{time} geleden aangemaakt"
       delete_title: "Token verwijderen"

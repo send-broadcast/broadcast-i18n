@@ -10257,6 +10257,7 @@ fi:
       refresh: "Uudista"
       refresh_confirm: "Tämä luo uuden tunnuksen ja mitätöi nykyisen. Kaikki tätä tunnusta käyttävät sovellukset lakkaavat toimimasta. Oletko varma?"
       refresh_title: "Luo uusi tunnuksen arvo"
+      value_hidden: "Tällä tunnuksella on oikeuksia, joita sinulla ei ole tällä kanavalla, joten sen arvo on piilotettu etkä voi uusia sitä. Ylläpitäjä voi nähdä sen."
     token:
       created_ago: "Luotu %{time} sitten"
       delete_title: "Poista tunnus"

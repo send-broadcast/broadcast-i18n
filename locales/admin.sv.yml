@@ -10256,6 +10256,7 @@ sv:
       refresh: "Förnya"
       refresh_confirm: "Detta genererar en ny token och gör den nuvarande ogiltig. Alla applikationer som använder denna token slutar fungera. Är du säker?"
       refresh_title: "Generera nytt tokenvärde"
+      value_hidden: "Den här token har behörigheter som du inte har i den här kanalen, så dess värde är dolt och du kan inte förnya den. En administratör kan se det."
     token:
       created_ago: "Skapad för %{time} sedan"
       delete_title: "Ta bort token"

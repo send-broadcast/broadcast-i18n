@@ -10258,6 +10258,7 @@ de:
       refresh: "Erneuern"
       refresh_confirm: "Dadurch wird ein neues Token erzeugt und das aktuelle ungültig. Alle Anwendungen, die dieses Token verwenden, funktionieren dann nicht mehr. Möchten Sie fortfahren?"
       refresh_title: "Neuen Tokenwert erzeugen"
+      value_hidden: "Dieses Token hat Berechtigungen, die Sie in diesem Kanal nicht haben. Daher ist sein Wert verborgen und Sie können es nicht erneuern. Ein Administrator kann ihn sehen."
     token:
       created_ago: "Vor %{time} erstellt"
       delete_title: "Token löschen"

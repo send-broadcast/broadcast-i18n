@@ -10247,6 +10247,7 @@ en:
       refresh: "Refresh"
       refresh_confirm: "This will generate a new token and invalidate the current one. Any applications using this token will stop working. Are you sure?"
       refresh_title: "Generate new token value"
+      value_hidden: "This token has permissions you do not have in this channel, so its value is hidden and you cannot refresh it. An administrator can see it."
     token:
       created_ago: "Created %{time} ago"
       delete_title: "Delete token"
