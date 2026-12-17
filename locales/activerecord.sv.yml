@@ -47,6 +47,14 @@ sv:
           attributes:
             ab_test_enabled:
               not_for_retry: "kan inte vara på för ett nytt försök: ett nytt försök går bara till dem som ett misslyckat utskick inte nådde"
+        user:
+          attributes:
+            base:
+              demo_mode_credentials: "E-postadress och lösenord kan inte ändras i demon"
+        agent_setup_link:
+          attributes:
+            base:
+              demo_mode: "Installationslänkar kan inte skapas i demon"
         segment_rule:
           attributes:
             value:

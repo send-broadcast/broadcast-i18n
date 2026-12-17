@@ -47,6 +47,14 @@ es:
           attributes:
             ab_test_enabled:
               not_for_retry: "no puede estar activa en un reintento: un reintento solo se envía a las personas a las que no llegó un envío fallido"
+        user:
+          attributes:
+            base:
+              demo_mode_credentials: "El correo electrónico y la contraseña no se pueden cambiar en la demo"
+        agent_setup_link:
+          attributes:
+            base:
+              demo_mode: "Los enlaces de configuración no se pueden crear en la demo"
         segment_rule:
           attributes:
             value:

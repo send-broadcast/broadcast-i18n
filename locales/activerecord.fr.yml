@@ -47,6 +47,14 @@ fr:
           attributes:
             ab_test_enabled:
               not_for_retry: "ne peut pas être activé pour une nouvelle tentative : une nouvelle tentative n'est envoyée qu'aux personnes qu'un envoi échoué n'a pas atteintes"
+        user:
+          attributes:
+            base:
+              demo_mode_credentials: "L'adresse e-mail et le mot de passe ne peuvent pas être modifiés dans la démo"
+        agent_setup_link:
+          attributes:
+            base:
+              demo_mode: "Les liens de configuration ne peuvent pas être créés dans la démo"
         segment_rule:
           attributes:
             value:

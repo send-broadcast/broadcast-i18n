@@ -47,6 +47,14 @@ de:
           attributes:
             ab_test_enabled:
               not_for_retry: "kann bei einem erneuten Versuch nicht aktiv sein: Ein erneuter Versuch geht nur an die Personen, die ein fehlgeschlagener Versand nicht erreicht hat"
+        user:
+          attributes:
+            base:
+              demo_mode_credentials: "E-Mail-Adresse und Passwort können in der Demo nicht geändert werden"
+        agent_setup_link:
+          attributes:
+            base:
+              demo_mode: "Einrichtungslinks können in der Demo nicht erstellt werden"
         segment_rule:
           attributes:
             value:

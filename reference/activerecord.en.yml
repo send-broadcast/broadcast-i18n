@@ -48,6 +48,14 @@ en:
           attributes:
             ab_test_enabled:
               not_for_retry: "cannot be on for a retry: a retry sends only to the people a failed send missed"
+        user:
+          attributes:
+            base:
+              demo_mode_credentials: "Email and password cannot be changed in demo mode"
+        agent_setup_link:
+          attributes:
+            base:
+              demo_mode: "Agent setup links cannot be created in demo mode"
         segment_rule:
           attributes:
             value:

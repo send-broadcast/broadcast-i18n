@@ -47,6 +47,14 @@ fi:
           attributes:
             ab_test_enabled:
               not_for_retry: "ei voi olla käytössä uudelleenyrityksessä: uudelleenyritys lähetetään vain niille, joille epäonnistunut lähetys ei mennyt"
+        user:
+          attributes:
+            base:
+              demo_mode_credentials: "Sähköpostiosoitetta ja salasanaa ei voi muuttaa demossa"
+        agent_setup_link:
+          attributes:
+            base:
+              demo_mode: "Asetuslinkkejä ei voi luoda demossa"
         segment_rule:
           attributes:
             value:

@@ -47,6 +47,14 @@ da:
           attributes:
             ab_test_enabled:
               not_for_retry: "kan ikke være slået til for et nyt forsøg: et nyt forsøg sender kun til dem, en mislykket afsendelse ikke nåede"
+        user:
+          attributes:
+            base:
+              demo_mode_credentials: "E-mailadresse og adgangskode kan ikke ændres i demoen"
+        agent_setup_link:
+          attributes:
+            base:
+              demo_mode: "Opsætningslinks kan ikke oprettes i demoen"
         segment_rule:
           attributes:
             value:
