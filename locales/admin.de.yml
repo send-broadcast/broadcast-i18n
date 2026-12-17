@@ -10430,6 +10430,7 @@ de:
         already_enabled: "Die Zwei-Faktor-Authentifizierung ist bereits aktiviert."
         enabled: "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert. Bewahren Sie Ihre Wiederherstellungscodes sicher auf; sie werden nicht erneut angezeigt."
         enabled_existing_codes: "Die Authenticator-App ist jetzt eingeschaltet. Ihre Wiederherstellungscodes gelten weiter; es wurden keine neuen Codes erstellt."
+        enabled_no_codes_left: "Die Authenticator-App ist jetzt eingeschaltet. Sie haben keine Wiederherstellungscodes mehr: Erstellen Sie unten neue und bewahren Sie sie sicher auf."
         code_mismatch: "Dieser Code stimmt nicht. Prüfen Sie die Uhrzeit auf Ihrem Gerät und versuchen Sie es erneut."
       recovery_codes:
         regenerated: "Neue Wiederherstellungscodes erzeugt. Die bisherigen Codes funktionieren nicht mehr."

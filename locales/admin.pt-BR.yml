@@ -10428,6 +10428,7 @@ pt-BR:
         already_enabled: "A autenticação de dois fatores já está ativada."
         enabled: "A autenticação de dois fatores agora está ativada. Guarde seus códigos de recuperação em um lugar seguro; eles não serão exibidos novamente."
         enabled_existing_codes: "O aplicativo autenticador agora está ativado. Seus códigos de recuperação continuam valendo; nenhum código novo foi criado."
+        enabled_no_codes_left: "O aplicativo autenticador agora está ativado. Você não tem mais códigos de recuperação: crie códigos novos abaixo e guarde-os em um lugar seguro."
         code_mismatch: "Esse código não confere. Verifique o horário do seu dispositivo e tente novamente."
       recovery_codes:
         regenerated: "Novos códigos de recuperação gerados. Os códigos anteriores não funcionam mais."

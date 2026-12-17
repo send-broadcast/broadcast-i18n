@@ -10430,6 +10430,7 @@ nl:
         already_enabled: "Tweestapsverificatie is al ingeschakeld."
         enabled: "Tweestapsverificatie is nu ingeschakeld. Bewaar je herstelcodes op een veilige plek; ze worden niet opnieuw getoond."
         enabled_existing_codes: "De authenticator-app staat nu aan. Je herstelcodes blijven werken; er zijn geen nieuwe codes gemaakt."
+        enabled_no_codes_left: "De authenticator-app staat nu aan. Je hebt geen herstelcodes meer: maak hieronder nieuwe codes en bewaar ze op een veilige plek."
         code_mismatch: "Die code klopt niet. Controleer de tijd op je apparaat en probeer het opnieuw."
       recovery_codes:
         regenerated: "Nieuwe herstelcodes aangemaakt. De vorige codes werken niet meer."

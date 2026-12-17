@@ -10428,6 +10428,7 @@ nb:
         already_enabled: "Tofaktorautentisering er allerede aktivert."
         enabled: "Tofaktorautentisering er nå aktivert. Lagre gjenopprettingskodene et trygt sted; de vises ikke igjen."
         enabled_existing_codes: "Autentiseringsappen er nå slått på. Gjenopprettingskodene dine virker fortsatt; ingen nye koder ble laget."
+        enabled_no_codes_left: "Autentiseringsappen er nå slått på. Du har ingen gjenopprettingskoder igjen: lag nye nedenfor, og ta vare på dem et trygt sted."
         code_mismatch: "Koden stemte ikke. Sjekk klokken på enheten din og prøv igjen."
       recovery_codes:
         regenerated: "Nye gjenopprettingskoder er generert. De forrige kodene virker ikke lenger."

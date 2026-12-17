@@ -10419,6 +10419,7 @@ en:
         already_enabled: "Two-factor authentication is already enabled."
         enabled: "Two-factor authentication is now enabled. Save your recovery codes somewhere safe; they will not be shown again."
         enabled_existing_codes: "The authenticator app is now on. Your recovery codes still work; no new codes were made."
+        enabled_no_codes_left: "The authenticator app is now on. You have no recovery codes left: make new ones below and save them somewhere safe."
         code_mismatch: "That code did not match. Check the time on your device and try again."
       recovery_codes:
         regenerated: "New recovery codes generated. The previous codes no longer work."

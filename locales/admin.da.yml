@@ -10428,6 +10428,7 @@ da:
         already_enabled: "Totrinsbekræftelse er allerede slået til."
         enabled: "Totrinsbekræftelse er nu slået til. Gem dine gendannelseskoder et sikkert sted; de vises ikke igen."
         enabled_existing_codes: "Godkendelsesappen er nu slået til. Dine gendannelseskoder virker stadig; der blev ikke oprettet nye koder."
+        enabled_no_codes_left: "Godkendelsesappen er nu slået til. Du har ingen gendannelseskoder tilbage: opret nye nedenfor, og gem dem et sikkert sted."
         code_mismatch: "Koden passede ikke. Tjek klokkeslættet på din enhed, og prøv igen."
       recovery_codes:
         regenerated: "Der er genereret nye gendannelseskoder. De tidligere koder virker ikke længere."

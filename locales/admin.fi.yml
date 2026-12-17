@@ -10429,6 +10429,7 @@ fi:
         already_enabled: "Kaksivaiheinen tunnistautuminen on jo käytössä."
         enabled: "Kaksivaiheinen tunnistautuminen on nyt käytössä. Tallenna palautuskoodisi turvalliseen paikkaan; niitä ei näytetä uudelleen."
         enabled_existing_codes: "Todennussovellus on nyt käytössä. Palautuskoodisi toimivat edelleen; uusia koodeja ei luotu."
+        enabled_no_codes_left: "Todennussovellus on nyt käytössä. Sinulla ei ole enää palautuskoodeja: luo uudet alla ja tallenna ne turvalliseen paikkaan."
         code_mismatch: "Koodi ei täsmännyt. Tarkista laitteesi kellonaika ja yritä uudelleen."
       recovery_codes:
         regenerated: "Uudet palautuskoodit luotu. Aiemmat koodit eivät enää toimi."

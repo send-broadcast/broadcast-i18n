@@ -10428,6 +10428,7 @@ sv:
         already_enabled: "Tvåstegsverifiering är redan aktiverad."
         enabled: "Tvåstegsverifiering är nu aktiverad. Spara dina återställningskoder på ett säkert ställe; de visas inte igen."
         enabled_existing_codes: "Autentiseringsappen är nu på. Dina återställningskoder fungerar fortfarande; inga nya koder skapades."
+        enabled_no_codes_left: "Autentiseringsappen är nu på. Du har inga återställningskoder kvar: skapa nya nedan och spara dem på ett säkert ställe."
         code_mismatch: "Koden stämde inte. Kontrollera tiden på din enhet och försök igen."
       recovery_codes:
         regenerated: "Nya återställningskoder har genererats. De tidigare koderna fungerar inte längre."

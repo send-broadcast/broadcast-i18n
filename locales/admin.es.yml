@@ -10429,6 +10429,7 @@ es:
         already_enabled: "La autenticación en dos pasos ya está activada."
         enabled: "La autenticación en dos pasos ya está activada. Guarda tus códigos de recuperación en un lugar seguro; no se volverán a mostrar."
         enabled_existing_codes: "La aplicación de autenticación ya está activada. Tus códigos de recuperación siguen funcionando; no se crearon códigos nuevos."
+        enabled_no_codes_left: "La aplicación de autenticación ya está activada. No te quedan códigos de recuperación: crea códigos nuevos abajo y guárdalos en un lugar seguro."
         code_mismatch: "Ese código no coincide. Comprueba la hora de tu dispositivo e inténtalo de nuevo."
       recovery_codes:
         regenerated: "Se han generado nuevos códigos de recuperación. Los anteriores ya no funcionan."

@@ -10429,6 +10429,7 @@ fr:
         already_enabled: "L'authentification à deux facteurs est déjà activée."
         enabled: "L'authentification à deux facteurs est désormais activée. Conservez vos codes de récupération en lieu sûr ; ils ne seront plus affichés."
         enabled_existing_codes: "L'application d'authentification est maintenant activée. Vos codes de récupération restent valables ; aucun nouveau code n'a été créé."
+        enabled_no_codes_left: "L'application d'authentification est maintenant activée. Il ne vous reste aucun code de récupération : créez-en de nouveaux ci-dessous et conservez-les en lieu sûr."
         code_mismatch: "Ce code ne correspond pas. Vérifiez l'heure de votre appareil et réessayez."
       recovery_codes:
         regenerated: "Nouveaux codes de récupération générés. Les codes précédents ne fonctionnent plus."
