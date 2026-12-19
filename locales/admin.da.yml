@@ -6662,6 +6662,27 @@ da:
         moved: "Flyttet: %{step}"
         removed: "Fjernet: %{step}"
       moves: "Abonnenter på fjernede trin"
+      totals_title: "Abonnenter"
+      total_complete:
+        one: "%{number} abonnent gennemfører sekvensen nu. Abonnenten venter på et fjernet trin og får ikke flere e-mails."
+        other: "%{number} abonnenter gennemfører sekvensen nu. De venter på et fjernet trin og får ikke flere e-mails."
+      total_error:
+        one: "%{number} abonnent forbliver i fejl uden trin."
+        other: "%{number} abonnenter forbliver i fejl uden trin."
+      total_move:
+        one: "%{number} abonnent flyttes til et andet trin."
+        other: "%{number} abonnenter flyttes til et andet trin."
+      total_continue:
+        one: "%{number} abonnent fortsætter uden ændring."
+        other: "%{number} abonnenter fortsætter uden ændring."
+      lost_title: "Slettes permanent"
+      lost_designs:
+        one: "Designet af %{number} e-mail."
+        other: "Designene af %{number} e-mails."
+      lost_statistics:
+        one: "Dens statistik vises ikke længere: %{sent} sendt."
+        other: "Deres statistik vises ikke længere: %{sent} sendt."
+      undo: "Du kan ikke fortryde en udgivelse. Før det sætter Kassér alle trin tilbage."
       subscriber_count:
         one: "%{status}: %{count} abonnent"
         other: "%{status}: %{count} abonnenter"
@@ -6753,6 +6774,10 @@ da:
         bounced:
           one: "%{number} bouncet"
           other: "%{number} bouncet"
+      link:
+        waiting:
+          one: "%{number} venter"
+          other: "%{number} venter"
       move_target:
         label: "Placer trinnet her"
       draft_badge:
@@ -6840,6 +6865,27 @@ da:
       submit: "Bekræft ny rækkefølge"
     confirm_destroy:
       title: "Slet dette trin?"
+      title_named: "Slet \"%{step}\"?"
+      waiting:
+        one: "%{number} abonnent venter på dette trin."
+        other: "%{number} abonnenter venter på dette trin."
+      no_waiting: "Ingen abonnent venter på dette trin."
+      draft: "Intet ændres for dem nu. Sletningen går i en kladde, og Kassér sætter trinnet tilbage."
+      draft_no_waiting: "Sletningen går i en kladde, og Kassér sætter trinnet tilbage. Intet ændres for abonnenterne, før du udgiver."
+      when_published: "Når du udgiver kladden"
+      moves:
+        one: "%{number} abonnent flyttes til det næste trin, %{step}."
+        other: "De %{number} abonnenter flyttes til det næste trin, %{step}."
+      moves_email:
+        one: "%{number} abonnent flyttes til det næste trin, %{step}, og får ikke denne e-mail."
+        other: "De %{number} abonnenter flyttes til det næste trin, %{step}, og får ikke denne e-mail."
+      completes:
+        one: "%{number} abonnent gennemfører sekvensen, fordi der ikke kommer noget trin efter dette."
+        other: "De %{number} abonnenter gennemfører sekvensen, fordi der ikke kommer noget trin efter dette."
+      design: "Designet af denne e-mail slettes permanent."
+      statistics: "Dens statistik vises ikke længere: %{sent} sendt, %{opened} åbnet, %{clicked} klikket."
+      at_once: "Der er ingen abonnent i denne sekvens, så trinnet slettes med det samme. Du kan ikke fortryde det."
+      delete_in_draft: "Slet i kladden"
       body: "Sletning af et trin kan ikke fortrydes. Sørg for, at du har valgt det rigtige trin, før du bekræfter."
       removes: "Når et trin slettes, fjernes det fra sekvensens forløb."
       children: "Trin under det slettede trin hører derefter til det foregående trin."
@@ -6860,6 +6906,15 @@ da:
       deleted: "Trinnet er slettet"
 
   sequences:
+    stat_rows:
+      in_progress: "I gang"
+      in_progress_note: "%{active} aktive, %{paused} på pause"
+      completed: "Fuldført"
+      stopped: "Stoppet af en fejl"
+      stopped_link: "Vis dem"
+      opened: "Åbnet"
+      clicked: "Klikket"
+      emails_note: "%{count} af %{total} e-mails"
     index:
       first_title: "Automatiser dine e-mails"
       first_subtitle: "Opret drypkampagner, der kører helt automatisk"
@@ -6898,6 +6953,8 @@ da:
       duplicated_from_html: "Kopieret fra %{link}"
       settings: "Indstillinger"
       edit_steps: "Rediger trin"
+      steps: "Trin"
+      tabs_label: "Visninger af sekvensen"
       duplicate: "Dupliker"
       stats: "Statistik"
       stats_hint: "Se nøgletal for din sekvens"
@@ -6962,6 +7019,10 @@ da:
       discard: "Kassér"
       publish: "Udgiv"
       not_live: "Ændringer gælder med det samme, fordi der endnu ikke er nogen abonnenter i denne sekvens."
+      live_count:
+        one: "%{count} abonnent er i denne sekvens."
+        other: "%{count} abonnenter er i denne sekvens."
+      live: "Dine ændringer bliver i en kladde. Intet ændres for dem, før du udgiver."
     show_editor:
       dragging: "Trækker"
       desktop_only: "Sekvenseditoren kræver en stor skærm og er derfor kun tilgængelig på computer."

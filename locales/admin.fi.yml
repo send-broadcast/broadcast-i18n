@@ -6663,6 +6663,27 @@ fi:
         moved: "Siirretty: %{step}"
         removed: "Poistettu: %{step}"
       moves: "Tilaajat poistetuissa vaiheissa"
+      totals_title: "Tilaajat"
+      total_complete:
+        one: "%{number} tilaaja suorittaa sarjan loppuun nyt. Tilaaja odottaa poistetussa vaiheessa eikä saa enempää sähköposteja."
+        other: "%{number} tilaajaa suorittaa sarjan loppuun nyt. He odottavat poistetussa vaiheessa eivätkä saa enempää sähköposteja."
+      total_error:
+        one: "%{number} tilaaja jää virhetilaan ilman vaihetta."
+        other: "%{number} tilaajaa jää virhetilaan ilman vaihetta."
+      total_move:
+        one: "%{number} tilaaja siirtyy toiseen vaiheeseen."
+        other: "%{number} tilaajaa siirtyy toiseen vaiheeseen."
+      total_continue:
+        one: "%{number} tilaaja jatkaa ilman muutosta."
+        other: "%{number} tilaajaa jatkaa ilman muutosta."
+      lost_title: "Poistetaan pysyvästi"
+      lost_designs:
+        one: "%{number} sähköpostin ulkoasu."
+        other: "%{number} sähköpostin ulkoasut."
+      lost_statistics:
+        one: "Sen tilastoja ei enää näytetä: %{sent} lähetetty."
+        other: "Niiden tilastoja ei enää näytetä: %{sent} lähetetty."
+      undo: "Julkaisua ei voi perua. Sitä ennen Hylkää palauttaa kaikki vaiheet."
       subscriber_count:
         one: "%{status}: %{count} tilaaja"
         other: "%{status}: %{count} tilaajaa"
@@ -6754,6 +6775,10 @@ fi:
         bounced:
           one: "%{number} palautunut"
           other: "%{number} palautunutta"
+      link:
+        waiting:
+          one: "%{number} odottaa"
+          other: "%{number} odottaa"
       move_target:
         label: "Sijoita vaihe tähän"
       draft_badge:
@@ -6841,6 +6866,27 @@ fi:
       submit: "Vahvista järjestys"
     confirm_destroy:
       title: "Poistetaanko tämä vaihe?"
+      title_named: "Poistetaanko \"%{step}\"?"
+      waiting:
+        one: "%{number} tilaaja odottaa tässä vaiheessa."
+        other: "%{number} tilaajaa odottaa tässä vaiheessa."
+      no_waiting: "Yksikään tilaaja ei odota tässä vaiheessa."
+      draft: "Heille ei muutu nyt mikään. Poisto menee luonnokseen, ja Hylkää palauttaa vaiheen."
+      draft_no_waiting: "Poisto menee luonnokseen, ja Hylkää palauttaa vaiheen. Tilaajille ei muutu mikään, ennen kuin julkaiset."
+      when_published: "Kun julkaiset luonnoksen"
+      moves:
+        one: "%{number} tilaaja siirtyy seuraavaan vaiheeseen, %{step}."
+        other: "%{number} tilaajaa siirtyy seuraavaan vaiheeseen, %{step}."
+      moves_email:
+        one: "%{number} tilaaja siirtyy seuraavaan vaiheeseen, %{step}, eikä saa tätä sähköpostia."
+        other: "%{number} tilaajaa siirtyy seuraavaan vaiheeseen, %{step}, eivätkä he saa tätä sähköpostia."
+      completes:
+        one: "%{number} tilaaja suorittaa sarjan loppuun, koska tämän jälkeen ei tule vaihetta."
+        other: "%{number} tilaajaa suorittaa sarjan loppuun, koska tämän jälkeen ei tule vaihetta."
+      design: "Tämän sähköpostin ulkoasu poistetaan pysyvästi."
+      statistics: "Sen tilastoja ei enää näytetä: %{sent} lähetetty, %{opened} avattu, %{clicked} klikattu."
+      at_once: "Tässä sarjassa ei ole yhtään tilaajaa, joten vaihe poistetaan heti. Et voi perua tätä."
+      delete_in_draft: "Poista luonnoksessa"
       body: "Vaiheen poistamista ei voi perua. Varmista, että olet valinnut oikean poistettavan vaiheen, ennen kuin vahvistat."
       removes: "Vaiheen poistaminen poistaa sen sarjan kulusta."
       children: "Kaikki poistetun vaiheen alla olevat vaiheet kuuluvat jatkossa edelliseen vaiheeseen."
@@ -6861,6 +6907,15 @@ fi:
       deleted: "Vaihe poistettu"
 
   sequences:
+    stat_rows:
+      in_progress: "Käynnissä"
+      in_progress_note: "%{active} aktiivista, %{paused} keskeytetty"
+      completed: "Valmiit"
+      stopped: "Pysähtynyt virheeseen"
+      stopped_link: "Näytä ne"
+      opened: "Avatut"
+      clicked: "Klikatut"
+      emails_note: "%{count} / %{total} sähköpostia"
     index:
       first_title: "Automatisoi sähköpostisi"
       first_subtitle: "Luo automaattisesti eteneviä tippakampanjoita"
@@ -6899,6 +6954,8 @@ fi:
       duplicated_from_html: "Monistettu sarjasta %{link}"
       settings: "Asetukset"
       edit_steps: "Muokkaa vaiheita"
+      steps: "Vaiheet"
+      tabs_label: "Sarjan näkymät"
       duplicate: "Monista"
       stats: "Tilastot"
       stats_hint: "Näytä sarjasi mittarit"
@@ -6963,6 +7020,10 @@ fi:
       discard: "Hylkää"
       publish: "Julkaise"
       not_live: "Muutokset ovat voimassa heti, koska tässä sarjassa ei ole vielä tilaajia."
+      live_count:
+        one: "%{count} tilaaja on tässä sarjassa."
+        other: "%{count} tilaajaa on tässä sarjassa."
+      live: "Muutoksesi pysyvät luonnoksessa. Tilaajille ei muutu mikään, ennen kuin julkaiset."
     show_editor:
       dragging: "Vedetään"
       desktop_only: "Sarjaeditori vaatii suuren näytön, joten se on käytettävissä vain tietokoneella."

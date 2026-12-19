@@ -6663,6 +6663,27 @@ fr:
         moved: "Déplacée : %{step}"
         removed: "Supprimée : %{step}"
       moves: "Abonnés sur des étapes supprimées"
+      totals_title: "Abonnés"
+      total_complete:
+        one: "%{number} abonné termine la séquence maintenant. Il attend à une étape supprimée et ne reçoit plus d'e-mails."
+        other: "%{number} abonnés terminent la séquence maintenant. Ils attendent à une étape supprimée et ne reçoivent plus d'e-mails."
+      total_error:
+        one: "%{number} abonné reste en erreur sans étape."
+        other: "%{number} abonnés restent en erreur sans étape."
+      total_move:
+        one: "%{number} abonné passe à une autre étape."
+        other: "%{number} abonnés passent à une autre étape."
+      total_continue:
+        one: "%{number} abonné continue sans changement."
+        other: "%{number} abonnés continuent sans changement."
+      lost_title: "Supprimé définitivement"
+      lost_designs:
+        one: "Le design de %{number} e-mail."
+        other: "Les designs de %{number} e-mails."
+      lost_statistics:
+        one: "Ses statistiques ne sont plus affichées : %{sent} envoyés."
+        other: "Leurs statistiques ne sont plus affichées : %{sent} envoyés."
+      undo: "Vous ne pouvez pas annuler une publication. Avant cela, Abandonner rétablit toutes les étapes."
       subscriber_count:
         one: "%{status} : %{count} abonné"
         other: "%{status} : %{count} abonnés"
@@ -6754,6 +6775,10 @@ fr:
         bounced:
           one: "%{number} rebond"
           other: "%{number} rebonds"
+      link:
+        waiting:
+          one: "%{number} en attente"
+          other: "%{number} en attente"
       move_target:
         label: "Placer l'étape ici"
       draft_badge:
@@ -6841,6 +6866,27 @@ fr:
       submit: "Confirmer le déplacement"
     confirm_destroy:
       title: "Supprimer cette étape ?"
+      title_named: "Supprimer « %{step} » ?"
+      waiting:
+        one: "%{number} abonné attend à cette étape."
+        other: "%{number} abonnés attendent à cette étape."
+      no_waiting: "Aucun abonné n'attend à cette étape."
+      draft: "Rien ne change pour eux maintenant. La suppression va dans un brouillon, et Abandonner rétablit l'étape."
+      draft_no_waiting: "La suppression va dans un brouillon, et Abandonner rétablit l'étape. Rien ne change pour les abonnés tant que vous ne publiez pas."
+      when_published: "Quand vous publiez le brouillon"
+      moves:
+        one: "L'abonné (%{number}) passe à l'étape suivante, %{step}."
+        other: "Les %{number} abonnés passent à l'étape suivante, %{step}."
+      moves_email:
+        one: "L'abonné (%{number}) passe à l'étape suivante, %{step}, et ne reçoit pas cet e-mail."
+        other: "Les %{number} abonnés passent à l'étape suivante, %{step}, et ne reçoivent pas cet e-mail."
+      completes:
+        one: "L'abonné (%{number}) termine la séquence, car aucune étape ne suit celle-ci."
+        other: "Les %{number} abonnés terminent la séquence, car aucune étape ne suit celle-ci."
+      design: "Le design de cet e-mail est supprimé définitivement."
+      statistics: "Ses statistiques ne sont plus affichées : %{sent} envoyés, %{opened} ouverts, %{clicked} cliqués."
+      at_once: "Aucun abonné n'est dans cette séquence, donc l'étape est supprimée immédiatement. Vous ne pouvez pas annuler cette action."
+      delete_in_draft: "Supprimer dans le brouillon"
       body: "La suppression d'une étape est irréversible. Vérifiez que vous avez choisi la bonne étape avant de confirmer."
       removes: "La suppression d'une étape la retire du déroulement de la séquence."
       children: "Les étapes situées sous l'étape supprimée seront rattachées à l'étape précédente."
@@ -6861,6 +6907,15 @@ fr:
       deleted: "Étape supprimée"
 
   sequences:
+    stat_rows:
+      in_progress: "En cours"
+      in_progress_note: "%{active} actifs, %{paused} en pause"
+      completed: "Terminés"
+      stopped: "Arrêtés par une erreur"
+      stopped_link: "Les afficher"
+      opened: "Ouverts"
+      clicked: "Cliqués"
+      emails_note: "%{count} sur %{total} e-mails"
     index:
       first_title: "Automatisez vos e-mails"
       first_subtitle: "Créez des campagnes automatisées qui tournent toutes seules"
@@ -6899,6 +6954,8 @@ fr:
       duplicated_from_html: "Dupliquée depuis %{link}"
       settings: "Paramètres"
       edit_steps: "Modifier les étapes"
+      steps: "Étapes"
+      tabs_label: "Vues de la séquence"
       duplicate: "Dupliquer"
       stats: "Statistiques"
       stats_hint: "Consultez les indicateurs de votre séquence"
@@ -6963,6 +7020,10 @@ fr:
       discard: "Abandonner"
       publish: "Publier"
       not_live: "Les modifications s'appliquent immédiatement, car aucun abonné n'est encore dans cette séquence."
+      live_count:
+        one: "%{count} abonné est dans cette séquence."
+        other: "%{count} abonnés sont dans cette séquence."
+      live: "Vos modifications restent dans un brouillon. Rien ne change pour eux tant que vous ne publiez pas."
     show_editor:
       dragging: "Déplacement"
       desktop_only: "L'éditeur de séquence nécessite un grand écran : il n'est disponible que sur ordinateur."

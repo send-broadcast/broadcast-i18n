@@ -6662,6 +6662,27 @@ pt-BR:
         moved: "Movida: %{step}"
         removed: "Removida: %{step}"
       moves: "Assinantes em etapas removidas"
+      totals_title: "Assinantes"
+      total_complete:
+        one: "%{number} assinante conclui a sequência agora. Ele aguarda em uma etapa removida e não recebe mais e-mails."
+        other: "%{number} assinantes concluem a sequência agora. Eles aguardam em uma etapa removida e não recebem mais e-mails."
+      total_error:
+        one: "%{number} assinante continua com erro e sem etapa."
+        other: "%{number} assinantes continuam com erro e sem etapa."
+      total_move:
+        one: "%{number} assinante passa para outra etapa."
+        other: "%{number} assinantes passam para outra etapa."
+      total_continue:
+        one: "%{number} assinante continua sem alterações."
+        other: "%{number} assinantes continuam sem alterações."
+      lost_title: "Excluído permanentemente"
+      lost_designs:
+        one: "O design de %{number} e-mail."
+        other: "Os designs de %{number} e-mails."
+      lost_statistics:
+        one: "As estatísticas dele deixam de ser exibidas: %{sent} enviados."
+        other: "As estatísticas deles deixam de ser exibidas: %{sent} enviados."
+      undo: "Não é possível desfazer uma publicação. Antes disso, Descartar traz todas as etapas de volta."
       subscriber_count:
         one: "%{status}: %{count} assinante"
         other: "%{status}: %{count} assinantes"
@@ -6753,6 +6774,10 @@ pt-BR:
         bounced:
           one: "%{number} rejeitado"
           other: "%{number} rejeitados"
+      link:
+        waiting:
+          one: "%{number} aguardando"
+          other: "%{number} aguardando"
       move_target:
         label: "Colocar a etapa aqui"
       draft_badge:
@@ -6840,6 +6865,27 @@ pt-BR:
       submit: "Confirmar reordenação"
     confirm_destroy:
       title: "Excluir esta etapa?"
+      title_named: "Excluir \"%{step}\"?"
+      waiting:
+        one: "%{number} assinante aguarda nesta etapa."
+        other: "%{number} assinantes aguardam nesta etapa."
+      no_waiting: "Nenhum assinante aguarda nesta etapa."
+      draft: "Nada muda para eles agora. A exclusão vai para um rascunho, e Descartar traz a etapa de volta."
+      draft_no_waiting: "A exclusão vai para um rascunho, e Descartar traz a etapa de volta. Nada muda para os assinantes até você publicar."
+      when_published: "Quando você publicar o rascunho"
+      moves:
+        one: "%{number} assinante passa para a próxima etapa, %{step}."
+        other: "Os %{number} assinantes passam para a próxima etapa, %{step}."
+      moves_email:
+        one: "%{number} assinante passa para a próxima etapa, %{step}, e não recebe este e-mail."
+        other: "Os %{number} assinantes passam para a próxima etapa, %{step}, e não recebem este e-mail."
+      completes:
+        one: "%{number} assinante conclui a sequência, porque nenhuma etapa vem depois desta."
+        other: "Os %{number} assinantes concluem a sequência, porque nenhuma etapa vem depois desta."
+      design: "O design deste e-mail é excluído permanentemente."
+      statistics: "As estatísticas dele deixam de ser exibidas: %{sent} enviados, %{opened} abriram, %{clicked} clicaram."
+      at_once: "Não há nenhum assinante nesta sequência, então a etapa é excluída na hora. Não é possível desfazer."
+      delete_in_draft: "Excluir no rascunho"
       body: "A exclusão de uma etapa não pode ser desfeita. Verifique se selecionou a etapa correta antes de confirmar."
       removes: "Excluir uma etapa a remove do fluxo da sequência."
       children: "As etapas abaixo da etapa excluída passarão a pertencer à etapa anterior."
@@ -6860,6 +6906,15 @@ pt-BR:
       deleted: "Etapa excluída"
 
   sequences:
+    stat_rows:
+      in_progress: "Em andamento"
+      in_progress_note: "%{active} ativos, %{paused} em pausa"
+      completed: "Concluíram"
+      stopped: "Parados por um erro"
+      stopped_link: "Mostrar"
+      opened: "Abriram"
+      clicked: "Clicaram"
+      emails_note: "%{count} de %{total} e-mails"
     index:
       first_title: "Automatize seus e-mails"
       first_subtitle: "Crie campanhas de nutrição que funcionam no piloto automático"
@@ -6898,6 +6953,8 @@ pt-BR:
       duplicated_from_html: "Duplicada de %{link}"
       settings: "Configurações"
       edit_steps: "Editar etapas"
+      steps: "Etapas"
+      tabs_label: "Visualizações da sequência"
       duplicate: "Duplicar"
       stats: "Estatísticas"
       stats_hint: "Veja as métricas da sua sequência"
@@ -6962,6 +7019,10 @@ pt-BR:
       discard: "Descartar"
       publish: "Publicar"
       not_live: "As alterações valem na hora, porque ainda não há assinantes nesta sequência."
+      live_count:
+        one: "%{count} assinante está nesta sequência."
+        other: "%{count} assinantes estão nesta sequência."
+      live: "Suas alterações ficam em um rascunho. Nada muda para eles até você publicar."
     show_editor:
       dragging: "Arrastando"
       desktop_only: "Como o editor de sequências precisa de uma tela grande, ele só está disponível no desktop."

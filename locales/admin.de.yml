@@ -6664,6 +6664,27 @@ de:
         moved: "Verschoben: %{step}"
         removed: "Entfernt: %{step}"
       moves: "Abonnenten auf entfernten Schritten"
+      totals_title: "Abonnenten"
+      total_complete:
+        one: "%{number} Abonnent schließt die Sequenz jetzt ab. Der Abonnent wartet auf einem entfernten Schritt und erhält keine weiteren E-Mails."
+        other: "%{number} Abonnenten schließen die Sequenz jetzt ab. Sie warten auf einem entfernten Schritt und erhalten keine weiteren E-Mails."
+      total_error:
+        one: "%{number} Abonnent bleibt ohne Schritt im Fehlerstatus."
+        other: "%{number} Abonnenten bleiben ohne Schritt im Fehlerstatus."
+      total_move:
+        one: "%{number} Abonnent wechselt zu einem anderen Schritt."
+        other: "%{number} Abonnenten wechseln zu einem anderen Schritt."
+      total_continue:
+        one: "%{number} Abonnent macht ohne Änderung weiter."
+        other: "%{number} Abonnenten machen ohne Änderung weiter."
+      lost_title: "Endgültig gelöscht"
+      lost_designs:
+        one: "Das Design von %{number} E-Mail."
+        other: "Die Designs von %{number} E-Mails."
+      lost_statistics:
+        one: "Ihre Statistik wird nicht mehr angezeigt: %{sent} gesendet."
+        other: "Ihre Statistiken werden nicht mehr angezeigt: %{sent} gesendet."
+      undo: "Eine Veröffentlichung können Sie nicht rückgängig machen. Vorher bringt Verwerfen jeden Schritt zurück."
       subscriber_count:
         one: "%{status}: %{count} Abonnent"
         other: "%{status}: %{count} Abonnenten"
@@ -6755,6 +6776,10 @@ de:
         bounced:
           one: "%{number} Bounce"
           other: "%{number} Bounces"
+      link:
+        waiting:
+          one: "%{number} wartet"
+          other: "%{number} warten"
       move_target:
         label: "Schritt hier platzieren"
       draft_badge:
@@ -6842,6 +6867,27 @@ de:
       submit: "Neuanordnung bestätigen"
     confirm_destroy:
       title: "Diesen Schritt löschen?"
+      title_named: "\"%{step}\" löschen?"
+      waiting:
+        one: "%{number} Abonnent wartet auf diesem Schritt."
+        other: "%{number} Abonnenten warten auf diesem Schritt."
+      no_waiting: "Kein Abonnent wartet auf diesem Schritt."
+      draft: "Für sie ändert sich jetzt nichts. Das Löschen geht in einen Entwurf, und mit Verwerfen kommt der Schritt zurück."
+      draft_no_waiting: "Das Löschen geht in einen Entwurf, und mit Verwerfen kommt der Schritt zurück. Für die Abonnenten ändert sich nichts, bis Sie veröffentlichen."
+      when_published: "Wenn Sie den Entwurf veröffentlichen"
+      moves:
+        one: "%{number} Abonnent wechselt zum nächsten Schritt, %{step}."
+        other: "Die %{number} Abonnenten wechseln zum nächsten Schritt, %{step}."
+      moves_email:
+        one: "%{number} Abonnent wechselt zum nächsten Schritt, %{step}, und erhält diese E-Mail nicht."
+        other: "Die %{number} Abonnenten wechseln zum nächsten Schritt, %{step}, und erhalten diese E-Mail nicht."
+      completes:
+        one: "%{number} Abonnent schließt die Sequenz ab, weil kein Schritt auf diesen folgt."
+        other: "Die %{number} Abonnenten schließen die Sequenz ab, weil kein Schritt auf diesen folgt."
+      design: "Das Design dieser E-Mail wird endgültig gelöscht."
+      statistics: "Ihre Statistik wird nicht mehr angezeigt: %{sent} gesendet, %{opened} geöffnet, %{clicked} geklickt."
+      at_once: "In dieser Sequenz ist kein Abonnent, daher wird der Schritt sofort gelöscht. Das können Sie nicht rückgängig machen."
+      delete_in_draft: "Im Entwurf löschen"
       body: "Das Löschen eines Schritts kann nicht rückgängig gemacht werden. Stellen Sie sicher, dass Sie den richtigen Schritt ausgewählt haben, bevor Sie bestätigen."
       removes: "Beim Löschen wird der Schritt aus dem Ablauf der Sequenz entfernt."
       children: "Alle Schritte unter dem gelöschten Schritt gehören danach zum vorherigen Schritt."
@@ -6862,6 +6908,15 @@ de:
       deleted: "Schritt gelöscht"
 
   sequences:
+    stat_rows:
+      in_progress: "Laufend"
+      in_progress_note: "%{active} aktiv, %{paused} pausiert"
+      completed: "Abgeschlossen"
+      stopped: "Durch einen Fehler angehalten"
+      stopped_link: "Anzeigen"
+      opened: "Geöffnet"
+      clicked: "Geklickt"
+      emails_note: "%{count} von %{total} E-Mails"
     index:
       first_title: "Automatisieren Sie Ihre E-Mails"
       first_subtitle: "Erstellen Sie Drip-Kampagnen, die automatisch laufen"
@@ -6900,6 +6955,8 @@ de:
       duplicated_from_html: "Dupliziert von %{link}"
       settings: "Einstellungen"
       edit_steps: "Schritte bearbeiten"
+      steps: "Schritte"
+      tabs_label: "Ansichten der Sequenz"
       duplicate: "Duplizieren"
       stats: "Statistik"
       stats_hint: "Kennzahlen Ihrer Sequenz anzeigen"
@@ -6964,6 +7021,10 @@ de:
       discard: "Verwerfen"
       publish: "Veröffentlichen"
       not_live: "Änderungen gelten sofort, weil noch keine Abonnenten in dieser Sequenz sind."
+      live_count:
+        one: "%{count} Abonnent ist in dieser Sequenz."
+        other: "%{count} Abonnenten sind in dieser Sequenz."
+      live: "Ihre Änderungen bleiben in einem Entwurf. Für die Abonnenten ändert sich nichts, bis Sie veröffentlichen."
     show_editor:
       dragging: "Wird gezogen"
       desktop_only: "Da der Sequenz-Editor einen großen Bildschirm benötigt, ist er nur auf dem Desktop verfügbar."

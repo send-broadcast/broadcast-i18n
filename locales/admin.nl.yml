@@ -6664,6 +6664,27 @@ nl:
         moved: "Verplaatst: %{step}"
         removed: "Verwijderd: %{step}"
       moves: "Abonnees op verwijderde stappen"
+      totals_title: "Abonnees"
+      total_complete:
+        one: "%{number} abonnee rondt de reeks nu af. De abonnee wacht op een verwijderde stap en krijgt geen e-mails meer."
+        other: "%{number} abonnees ronden de reeks nu af. Ze wachten op een verwijderde stap en krijgen geen e-mails meer."
+      total_error:
+        one: "%{number} abonnee blijft in de fout zonder stap."
+        other: "%{number} abonnees blijven in de fout zonder stap."
+      total_move:
+        one: "%{number} abonnee gaat naar een andere stap."
+        other: "%{number} abonnees gaan naar een andere stap."
+      total_continue:
+        one: "%{number} abonnee gaat verder zonder wijziging."
+        other: "%{number} abonnees gaan verder zonder wijziging."
+      lost_title: "Definitief verwijderd"
+      lost_designs:
+        one: "Het ontwerp van %{number} e-mail."
+        other: "De ontwerpen van %{number} e-mails."
+      lost_statistics:
+        one: "De statistieken ervan worden niet meer getoond: %{sent} verzonden."
+        other: "De statistieken ervan worden niet meer getoond: %{sent} verzonden."
+      undo: "Je kunt een publicatie niet ongedaan maken. Daarvoor zet Verwerpen elke stap terug."
       subscriber_count:
         one: "%{status}: %{count} abonnee"
         other: "%{status}: %{count} abonnees"
@@ -6755,6 +6776,10 @@ nl:
         bounced:
           one: "%{number} gebounced"
           other: "%{number} gebounced"
+      link:
+        waiting:
+          one: "%{number} wacht"
+          other: "%{number} wachten"
       move_target:
         label: "Stap hier plaatsen"
       draft_badge:
@@ -6842,6 +6867,27 @@ nl:
       submit: "Nieuwe volgorde bevestigen"
     confirm_destroy:
       title: "Deze stap verwijderen?"
+      title_named: "\"%{step}\" verwijderen?"
+      waiting:
+        one: "%{number} abonnee wacht op deze stap."
+        other: "%{number} abonnees wachten op deze stap."
+      no_waiting: "Geen abonnee wacht op deze stap."
+      draft: "Voor hen verandert er nu niets. De verwijdering gaat naar een concept, en Verwerpen zet de stap terug."
+      draft_no_waiting: "De verwijdering gaat naar een concept, en Verwerpen zet de stap terug. Voor de abonnees verandert er niets tot je publiceert."
+      when_published: "Wanneer je het concept publiceert"
+      moves:
+        one: "De %{number} abonnee gaat naar de volgende stap, %{step}."
+        other: "De %{number} abonnees gaan naar de volgende stap, %{step}."
+      moves_email:
+        one: "De %{number} abonnee gaat naar de volgende stap, %{step}, en krijgt deze e-mail niet."
+        other: "De %{number} abonnees gaan naar de volgende stap, %{step}, en krijgen deze e-mail niet."
+      completes:
+        one: "De %{number} abonnee rondt de reeks af, omdat er geen stap na deze komt."
+        other: "De %{number} abonnees ronden de reeks af, omdat er geen stap na deze komt."
+      design: "Het ontwerp van deze e-mail wordt definitief verwijderd."
+      statistics: "De statistieken ervan worden niet meer getoond: %{sent} verzonden, %{opened} geopend, %{clicked} geklikt."
+      at_once: "Er zit geen abonnee in deze reeks, dus de stap wordt meteen verwijderd. Je kunt dit niet ongedaan maken."
+      delete_in_draft: "Verwijderen in concept"
       body: "Het verwijderen van een stap kan niet ongedaan worden gemaakt. Zorg dat je de juiste stap hebt gekozen voordat je bevestigt."
       removes: "Als je een stap verwijdert, wordt hij uit het verloop van de reeks gehaald."
       children: "Stappen onder de verwijderde stap horen daarna bij de vorige stap."
@@ -6862,6 +6908,15 @@ nl:
       deleted: "Stap verwijderd"
 
   sequences:
+    stat_rows:
+      in_progress: "Bezig"
+      in_progress_note: "%{active} actief, %{paused} gepauzeerd"
+      completed: "Voltooid"
+      stopped: "Gestopt door een fout"
+      stopped_link: "Toon ze"
+      opened: "Geopend"
+      clicked: "Geklikt"
+      emails_note: "%{count} van %{total} e-mails"
     index:
       first_title: "Automatiseer je e-mails"
       first_subtitle: "Maak drip-campagnes die vanzelf lopen"
@@ -6900,6 +6955,8 @@ nl:
       duplicated_from_html: "Gedupliceerd van %{link}"
       settings: "Instellingen"
       edit_steps: "Stappen bewerken"
+      steps: "Stappen"
+      tabs_label: "Weergaven van de reeks"
       duplicate: "Dupliceren"
       stats: "Statistieken"
       stats_hint: "Bekijk de cijfers van je reeks"
@@ -6964,6 +7021,10 @@ nl:
       discard: "Verwerpen"
       publish: "Publiceren"
       not_live: "Wijzigingen gelden meteen, omdat er nog geen abonnees in deze reeks zitten."
+      live_count:
+        one: "%{count} abonnee zit in deze reeks."
+        other: "%{count} abonnees zitten in deze reeks."
+      live: "Je wijzigingen blijven in een concept. Voor hen verandert er niets tot je publiceert."
     show_editor:
       dragging: "Bezig met slepen"
       desktop_only: "Omdat de reekseditor een groot scherm nodig heeft, is hij alleen op desktop beschikbaar."

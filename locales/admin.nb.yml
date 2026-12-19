@@ -6662,6 +6662,27 @@ nb:
         moved: "Flyttet: %{step}"
         removed: "Fjernet: %{step}"
       moves: "Abonnenter på fjernede trinn"
+      totals_title: "Abonnenter"
+      total_complete:
+        one: "%{number} abonnent fullfører sekvensen nå. Abonnenten venter på et fjernet trinn og får ikke flere e-poster."
+        other: "%{number} abonnenter fullfører sekvensen nå. De venter på et fjernet trinn og får ikke flere e-poster."
+      total_error:
+        one: "%{number} abonnent blir værende i feil uten trinn."
+        other: "%{number} abonnenter blir værende i feil uten trinn."
+      total_move:
+        one: "%{number} abonnent flyttes til et annet trinn."
+        other: "%{number} abonnenter flyttes til et annet trinn."
+      total_continue:
+        one: "%{number} abonnent fortsetter uten endring."
+        other: "%{number} abonnenter fortsetter uten endring."
+      lost_title: "Slettes permanent"
+      lost_designs:
+        one: "Designet til %{number} e-post."
+        other: "Designene til %{number} e-poster."
+      lost_statistics:
+        one: "Statistikken vises ikke lenger: %{sent} sendt."
+        other: "Statistikken deres vises ikke lenger: %{sent} sendt."
+      undo: "Du kan ikke angre en publisering. Før det setter Forkast alle trinn tilbake."
       subscriber_count:
         one: "%{status}: %{count} abonnent"
         other: "%{status}: %{count} abonnenter"
@@ -6753,6 +6774,10 @@ nb:
         bounced:
           one: "%{number} returnert"
           other: "%{number} returnert"
+      link:
+        waiting:
+          one: "%{number} venter"
+          other: "%{number} venter"
       move_target:
         label: "Plasser trinnet her"
       draft_badge:
@@ -6840,6 +6865,27 @@ nb:
       submit: "Bekreft ny rekkefølge"
     confirm_destroy:
       title: "Slette dette trinnet?"
+      title_named: "Slette \"%{step}\"?"
+      waiting:
+        one: "%{number} abonnent venter på dette trinnet."
+        other: "%{number} abonnenter venter på dette trinnet."
+      no_waiting: "Ingen abonnent venter på dette trinnet."
+      draft: "Ingenting endres for dem nå. Slettingen går til et utkast, og Forkast setter trinnet tilbake."
+      draft_no_waiting: "Slettingen går til et utkast, og Forkast setter trinnet tilbake. Ingenting endres for abonnentene før du publiserer."
+      when_published: "Når du publiserer utkastet"
+      moves:
+        one: "%{number} abonnent flyttes til neste trinn, %{step}."
+        other: "De %{number} abonnentene flyttes til neste trinn, %{step}."
+      moves_email:
+        one: "%{number} abonnent flyttes til neste trinn, %{step}, og får ikke denne e-posten."
+        other: "De %{number} abonnentene flyttes til neste trinn, %{step}, og får ikke denne e-posten."
+      completes:
+        one: "%{number} abonnent fullfører sekvensen, fordi ingen trinn kommer etter dette."
+        other: "De %{number} abonnentene fullfører sekvensen, fordi ingen trinn kommer etter dette."
+      design: "Designet til denne e-posten slettes permanent."
+      statistics: "Statistikken vises ikke lenger: %{sent} sendt, %{opened} åpnet, %{clicked} klikket."
+      at_once: "Ingen abonnent er i denne sekvensen, så trinnet slettes med en gang. Du kan ikke angre dette."
+      delete_in_draft: "Slett i utkastet"
       body: "Sletting av et trinn kan ikke angres. Sørg for at du har valgt riktig trinn før du bekrefter."
       removes: "Når du sletter et trinn, fjernes det fra flyten i sekvensen."
       children: "Trinn under det slettede trinnet blir lagt under det forrige trinnet."
@@ -6860,6 +6906,15 @@ nb:
       deleted: "Trinnet er slettet"
 
   sequences:
+    stat_rows:
+      in_progress: "Pågår"
+      in_progress_note: "%{active} aktive, %{paused} på pause"
+      completed: "Fullført"
+      stopped: "Stoppet av en feil"
+      stopped_link: "Vis dem"
+      opened: "Åpnet"
+      clicked: "Klikket"
+      emails_note: "%{count} av %{total} e-poster"
     index:
       first_title: "Automatiser e-postene dine"
       first_subtitle: "Lag dryppkampanjer som går på autopilot"
@@ -6898,6 +6953,8 @@ nb:
       duplicated_from_html: "Duplisert fra %{link}"
       settings: "Innstillinger"
       edit_steps: "Rediger trinn"
+      steps: "Trinn"
+      tabs_label: "Visninger av sekvensen"
       duplicate: "Dupliser"
       stats: "Statistikk"
       stats_hint: "Se måltallene for sekvensen din"
@@ -6962,6 +7019,10 @@ nb:
       discard: "Forkast"
       publish: "Publiser"
       not_live: "Endringer gjelder med en gang, fordi ingen abonnenter er i denne sekvensen ennå."
+      live_count:
+        one: "%{count} abonnent er i denne sekvensen."
+        other: "%{count} abonnenter er i denne sekvensen."
+      live: "Endringene dine blir i et utkast. Ingenting endres for dem før du publiserer."
     show_editor:
       dragging: "Drar"
       desktop_only: "Fordi sekvenseditoren krever en stor skjerm, er den bare tilgjengelig på datamaskin."

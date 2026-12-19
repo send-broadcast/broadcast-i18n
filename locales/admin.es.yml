@@ -6663,6 +6663,27 @@ es:
         moved: "Movido: %{step}"
         removed: "Eliminado: %{step}"
       moves: "Suscriptores en pasos eliminados"
+      totals_title: "Suscriptores"
+      total_complete:
+        one: "%{number} suscriptor completa la secuencia ahora. Espera en un paso eliminado y no recibe más correos."
+        other: "%{number} suscriptores completan la secuencia ahora. Esperan en un paso eliminado y no reciben más correos."
+      total_error:
+        one: "%{number} suscriptor sigue con error y sin paso."
+        other: "%{number} suscriptores siguen con error y sin paso."
+      total_move:
+        one: "%{number} suscriptor pasa a otro paso."
+        other: "%{number} suscriptores pasan a otro paso."
+      total_continue:
+        one: "%{number} suscriptor continúa sin cambios."
+        other: "%{number} suscriptores continúan sin cambios."
+      lost_title: "Se elimina de forma permanente"
+      lost_designs:
+        one: "El diseño de %{number} correo."
+        other: "Los diseños de %{number} correos."
+      lost_statistics:
+        one: "Sus estadísticas dejan de mostrarse: %{sent} enviados."
+        other: "Sus estadísticas dejan de mostrarse: %{sent} enviados."
+      undo: "No puedes deshacer una publicación. Antes de publicar, Descartar devuelve todos los pasos."
       subscriber_count:
         one: "%{status}: %{count} suscriptor"
         other: "%{status}: %{count} suscriptores"
@@ -6754,6 +6775,10 @@ es:
         bounced:
           one: "%{number} rebotado"
           other: "%{number} rebotados"
+      link:
+        waiting:
+          one: "%{number} en espera"
+          other: "%{number} en espera"
       move_target:
         label: "Colocar el paso aquí"
       draft_badge:
@@ -6841,6 +6866,27 @@ es:
       submit: "Confirmar el nuevo orden"
     confirm_destroy:
       title: "¿Eliminar este paso?"
+      title_named: "¿Eliminar \"%{step}\"?"
+      waiting:
+        one: "%{number} suscriptor espera en este paso."
+        other: "%{number} suscriptores esperan en este paso."
+      no_waiting: "Ningún suscriptor espera en este paso."
+      draft: "Nada cambia para ellos ahora. La eliminación va a un borrador, y Descartar devuelve el paso."
+      draft_no_waiting: "La eliminación va a un borrador, y Descartar devuelve el paso. Nada cambia para los suscriptores hasta que publiques."
+      when_published: "Cuando publiques el borrador"
+      moves:
+        one: "El %{number} suscriptor pasa al paso siguiente, %{step}."
+        other: "Los %{number} suscriptores pasan al paso siguiente, %{step}."
+      moves_email:
+        one: "El %{number} suscriptor pasa al paso siguiente, %{step}, y no recibe este correo."
+        other: "Los %{number} suscriptores pasan al paso siguiente, %{step}, y no reciben este correo."
+      completes:
+        one: "El %{number} suscriptor completa la secuencia, porque ningún paso viene después de este."
+        other: "Los %{number} suscriptores completan la secuencia, porque ningún paso viene después de este."
+      design: "El diseño de este correo se elimina de forma permanente."
+      statistics: "Sus estadísticas dejan de mostrarse: %{sent} enviados, %{opened} abiertos, %{clicked} con clic."
+      at_once: "No hay ningún suscriptor en esta secuencia, así que el paso se elimina al instante. No puedes deshacerlo."
+      delete_in_draft: "Eliminar en el borrador"
       body: "Eliminar un paso no se puede deshacer. Asegúrate de haber seleccionado el paso correcto antes de confirmar."
       removes: "Al eliminar un paso, se quita del flujo de la secuencia."
       children: "Los pasos que estén bajo el paso eliminado pasarán a pertenecer al paso anterior."
@@ -6861,6 +6907,15 @@ es:
       deleted: "Paso eliminado"
 
   sequences:
+    stat_rows:
+      in_progress: "En curso"
+      in_progress_note: "%{active} activos, %{paused} en pausa"
+      completed: "Completados"
+      stopped: "Detenidos por un error"
+      stopped_link: "Verlos"
+      opened: "Abiertos"
+      clicked: "Con clic"
+      emails_note: "%{count} de %{total} correos"
     index:
       first_title: "Automatiza tus correos"
       first_subtitle: "Crea campañas de goteo que funcionen solas"
@@ -6899,6 +6954,8 @@ es:
       duplicated_from_html: "Duplicada de %{link}"
       settings: "Configuración"
       edit_steps: "Editar pasos"
+      steps: "Pasos"
+      tabs_label: "Vistas de la secuencia"
       duplicate: "Duplicar"
       stats: "Estadísticas"
       stats_hint: "Consulta las métricas de tu secuencia"
@@ -6963,6 +7020,10 @@ es:
       discard: "Descartar"
       publish: "Publicar"
       not_live: "Los cambios se aplican al instante, porque todavía no hay suscriptores en esta secuencia."
+      live_count:
+        one: "%{count} suscriptor está en esta secuencia."
+        other: "%{count} suscriptores están en esta secuencia."
+      live: "Tus cambios se quedan en un borrador. Nada cambia para ellos hasta que publiques."
     show_editor:
       dragging: "Arrastrando"
       desktop_only: "Como el editor de secuencias necesita una pantalla grande, solo está disponible en escritorio."

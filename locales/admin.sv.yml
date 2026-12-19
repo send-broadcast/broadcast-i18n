@@ -6662,6 +6662,27 @@ sv:
         moved: "Flyttat: %{step}"
         removed: "Borttaget: %{step}"
       moves: "Prenumeranter på borttagna steg"
+      totals_title: "Prenumeranter"
+      total_complete:
+        one: "%{number} prenumerant slutför sekvensen nu. Prenumeranten väntar på ett borttaget steg och får inga fler e-postmeddelanden."
+        other: "%{number} prenumeranter slutför sekvensen nu. De väntar på ett borttaget steg och får inga fler e-postmeddelanden."
+      total_error:
+        one: "%{number} prenumerant stannar i fel utan steg."
+        other: "%{number} prenumeranter stannar i fel utan steg."
+      total_move:
+        one: "%{number} prenumerant flyttas till ett annat steg."
+        other: "%{number} prenumeranter flyttas till ett annat steg."
+      total_continue:
+        one: "%{number} prenumerant fortsätter utan ändring."
+        other: "%{number} prenumeranter fortsätter utan ändring."
+      lost_title: "Tas bort permanent"
+      lost_designs:
+        one: "Designen för %{number} e-postmeddelande."
+        other: "Designerna för %{number} e-postmeddelanden."
+      lost_statistics:
+        one: "Dess statistik visas inte längre: %{sent} skickade."
+        other: "Deras statistik visas inte längre: %{sent} skickade."
+      undo: "Du kan inte ångra en publicering. Före det sätter Kasta tillbaka alla steg."
       subscriber_count:
         one: "%{status}: %{count} prenumerant"
         other: "%{status}: %{count} prenumeranter"
@@ -6753,6 +6774,10 @@ sv:
         bounced:
           one: "%{number} studsade"
           other: "%{number} studsade"
+      link:
+        waiting:
+          one: "%{number} väntar"
+          other: "%{number} väntar"
       move_target:
         label: "Placera steget här"
       draft_badge:
@@ -6840,6 +6865,27 @@ sv:
       submit: "Bekräfta ny ordning"
     confirm_destroy:
       title: "Ta bort detta steg?"
+      title_named: "Ta bort \"%{step}\"?"
+      waiting:
+        one: "%{number} prenumerant väntar på detta steg."
+        other: "%{number} prenumeranter väntar på detta steg."
+      no_waiting: "Ingen prenumerant väntar på detta steg."
+      draft: "Inget ändras för dem nu. Borttagningen hamnar i ett utkast, och Kasta sätter tillbaka steget."
+      draft_no_waiting: "Borttagningen hamnar i ett utkast, och Kasta sätter tillbaka steget. Inget ändras för prenumeranterna förrän du publicerar."
+      when_published: "När du publicerar utkastet"
+      moves:
+        one: "%{number} prenumerant flyttas till nästa steg, %{step}."
+        other: "De %{number} prenumeranterna flyttas till nästa steg, %{step}."
+      moves_email:
+        one: "%{number} prenumerant flyttas till nästa steg, %{step}, och får inte det här e-postmeddelandet."
+        other: "De %{number} prenumeranterna flyttas till nästa steg, %{step}, och får inte det här e-postmeddelandet."
+      completes:
+        one: "%{number} prenumerant slutför sekvensen, eftersom inget steg kommer efter detta."
+        other: "De %{number} prenumeranterna slutför sekvensen, eftersom inget steg kommer efter detta."
+      design: "Designen för det här e-postmeddelandet tas bort permanent."
+      statistics: "Dess statistik visas inte längre: %{sent} skickade, %{opened} öppnade, %{clicked} klickade."
+      at_once: "Ingen prenumerant finns i den här sekvensen, så steget tas bort direkt. Du kan inte ångra detta."
+      delete_in_draft: "Ta bort i utkastet"
       body: "Det går inte att ångra borttagning av ett steg. Kontrollera att du har valt rätt steg innan du bekräftar."
       removes: "När ett steg tas bort försvinner det ur sekvensens flöde."
       children: "Steg under det borttagna steget hamnar under föregående steg."
@@ -6860,6 +6906,15 @@ sv:
       deleted: "Steget har tagits bort"
 
   sequences:
+    stat_rows:
+      in_progress: "Pågår"
+      in_progress_note: "%{active} aktiva, %{paused} pausade"
+      completed: "Slutförda"
+      stopped: "Stoppade av ett fel"
+      stopped_link: "Visa dem"
+      opened: "Öppnade"
+      clicked: "Klickade"
+      emails_note: "%{count} av %{total} e-postmeddelanden"
     index:
       first_title: "Automatisera dina mejl"
       first_subtitle: "Skapa dropkampanjer som sköter sig själva"
@@ -6898,6 +6953,8 @@ sv:
       duplicated_from_html: "Kopierad från %{link}"
       settings: "Inställningar"
       edit_steps: "Redigera steg"
+      steps: "Steg"
+      tabs_label: "Vyer av sekvensen"
       duplicate: "Duplicera"
       stats: "Statistik"
       stats_hint: "Se statistiken för din sekvens"
@@ -6962,6 +7019,10 @@ sv:
       discard: "Kasta"
       publish: "Publicera"
       not_live: "Ändringar gäller direkt, eftersom inga prenumeranter finns i den här sekvensen än."
+      live_count:
+        one: "%{count} prenumerant finns i den här sekvensen."
+        other: "%{count} prenumeranter finns i den här sekvensen."
+      live: "Dina ändringar stannar i ett utkast. Inget ändras för dem förrän du publicerar."
     show_editor:
       dragging: "Drar"
       desktop_only: "Sekvensredigeraren kräver en stor skärm och finns därför bara på dator."

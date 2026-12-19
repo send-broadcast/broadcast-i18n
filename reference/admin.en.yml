@@ -6653,6 +6653,27 @@ en:
         moved: "Moved: %{step}"
         removed: "Removed: %{step}"
       moves: "Subscribers on removed steps"
+      totals_title: "Subscribers"
+      total_complete:
+        one: "%{number} subscriber completes the sequence now. The subscriber waits on a removed step and gets no more emails."
+        other: "%{number} subscribers complete the sequence now. They wait on a removed step and get no more emails."
+      total_error:
+        one: "%{number} subscriber stays in error with no step."
+        other: "%{number} subscribers stay in error with no step."
+      total_move:
+        one: "%{number} subscriber moves to another step."
+        other: "%{number} subscribers move to another step."
+      total_continue:
+        one: "%{number} subscriber continues with no change."
+        other: "%{number} subscribers continue with no change."
+      lost_title: "Deleted permanently"
+      lost_designs:
+        one: "The design of %{number} email."
+        other: "The designs of %{number} emails."
+      lost_statistics:
+        one: "Its statistics on the canvas: %{sent} sent."
+        other: "Their statistics on the canvas: %{sent} sent."
+      undo: "You cannot undo a publish. Before that, Discard puts every step back."
       subscriber_count:
         one: "%{count} %{status} subscriber"
         other: "%{count} %{status} subscribers"
@@ -6744,6 +6765,10 @@ en:
         bounced:
           one: "%{number} bounced"
           other: "%{number} bounced"
+      link:
+        waiting:
+          one: "%{number} waiting"
+          other: "%{number} waiting"
       move_target:
         label: "Place step here"
       draft_badge:
@@ -6831,6 +6856,27 @@ en:
       submit: "Confirm Reorder"
     confirm_destroy:
       title: "Delete this step?"
+      title_named: "Delete \"%{step}\"?"
+      waiting:
+        one: "%{number} subscriber waits on this step."
+        other: "%{number} subscribers wait on this step."
+      no_waiting: "No subscriber waits on this step."
+      draft: "Nothing changes for them now. The delete goes to a draft, and Discard puts the step back."
+      draft_no_waiting: "The delete goes to a draft, and Discard puts the step back. Nothing changes for the subscribers until you publish."
+      when_published: "When you publish the draft"
+      moves:
+        one: "The %{number} subscriber moves to the next step, %{step}."
+        other: "The %{number} subscribers move to the next step, %{step}."
+      moves_email:
+        one: "The %{number} subscriber moves to the next step, %{step}, and does not get this email."
+        other: "The %{number} subscribers move to the next step, %{step}, and do not get this email."
+      completes:
+        one: "The %{number} subscriber completes the sequence, because no step comes after this one."
+        other: "The %{number} subscribers complete the sequence, because no step comes after this one."
+      design: "The design of this email is deleted permanently."
+      statistics: "Its statistics go from the canvas: %{sent} sent, %{opened} opened, %{clicked} clicked."
+      at_once: "No subscriber is in this sequence, so the step is deleted at once. You cannot undo this."
+      delete_in_draft: "Delete in draft"
       body: "Deleting a step cannot be undone. Make sure you have selected the correct step to delete before pressing confirm."
       removes: "Deleting a step will remove it from the flow of the sequence."
       children: "Any steps under this deleted step will now belong to the previous step."
@@ -6851,6 +6897,15 @@ en:
       deleted: "Step deleted"
 
   sequences:
+    stat_rows:
+      in_progress: "In progress"
+      in_progress_note: "%{active} active, %{paused} paused"
+      completed: "Completed"
+      stopped: "Stopped on an error"
+      stopped_link: "Show them"
+      opened: "Opened"
+      clicked: "Clicked"
+      emails_note: "%{count} of %{total} emails"
     index:
       first_title: "Automate your emails"
       first_subtitle: "Create drip campaigns that run on autopilot"
@@ -6889,6 +6944,8 @@ en:
       duplicated_from_html: "Duplicated from %{link}"
       settings: "Settings"
       edit_steps: "Edit steps"
+      steps: "Steps"
+      tabs_label: "Sequence views"
       duplicate: "Duplicate"
       stats: "Stats"
       stats_hint: "View the metrics of your sequence"
@@ -6953,6 +7010,10 @@ en:
       discard: "Discard"
       publish: "Publish"
       not_live: "Changes apply at once, because no subscribers are in this sequence yet."
+      live_count:
+        one: "%{count} subscriber is in this sequence."
+        other: "%{count} subscribers are in this sequence."
+      live: "Your changes stay in a draft. Nothing changes for them until you publish."
     show_editor:
       dragging: "Dragging"
       desktop_only: "Due to the large screen size required for the Sequence Editor, it is only available on desktop."

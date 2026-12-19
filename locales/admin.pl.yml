@@ -6918,6 +6918,39 @@ pl:
         moved: "Przeniesiony: %{step}"
         removed: "Usunięty: %{step}"
       moves: "Subskrybenci na usuniętych krokach"
+      totals_title: "Subskrybenci"
+      total_complete:
+        one: "%{number} subskrybent kończy teraz sekwencję. Czeka na usuniętym kroku i nie dostanie więcej e-maili."
+        few: "%{number} subskrybentów kończy teraz sekwencję. Czekają na usuniętym kroku i nie dostaną więcej e-maili."
+        many: "%{number} subskrybentów kończy teraz sekwencję. Czekają na usuniętym kroku i nie dostaną więcej e-maili."
+        other: "%{number} subskrybenta kończy teraz sekwencję. Czekają na usuniętym kroku i nie dostaną więcej e-maili."
+      total_error:
+        one: "%{number} subskrybent pozostaje w stanie błędu bez kroku."
+        few: "%{number} subskrybentów pozostaje w stanie błędu bez kroku."
+        many: "%{number} subskrybentów pozostaje w stanie błędu bez kroku."
+        other: "%{number} subskrybenta pozostaje w stanie błędu bez kroku."
+      total_move:
+        one: "%{number} subskrybent przechodzi do innego kroku."
+        few: "%{number} subskrybentów przechodzi do innego kroku."
+        many: "%{number} subskrybentów przechodzi do innego kroku."
+        other: "%{number} subskrybenta przechodzi do innego kroku."
+      total_continue:
+        one: "%{number} subskrybent idzie dalej bez zmian."
+        few: "%{number} subskrybentów idzie dalej bez zmian."
+        many: "%{number} subskrybentów idzie dalej bez zmian."
+        other: "%{number} subskrybenta idzie dalej bez zmian."
+      lost_title: "Usuwane trwale"
+      lost_designs:
+        one: "Projekt %{number} e-maila."
+        few: "Projekty %{number} e-maili."
+        many: "Projekty %{number} e-maili."
+        other: "Projekty %{number} e-maila."
+      lost_statistics:
+        one: "Jego statystyki nie będą już widoczne: wysłane %{sent}."
+        few: "Ich statystyki nie będą już widoczne: wysłane %{sent}."
+        many: "Ich statystyki nie będą już widoczne: wysłane %{sent}."
+        other: "Ich statystyki nie będą już widoczne: wysłane %{sent}."
+      undo: "Publikacji nie można cofnąć. Wcześniej Odrzuć przywraca wszystkie kroki."
       subscriber_count:
         one: "%{status}: %{count} subskrybent"
         few: "%{status}: %{count} subskrybentów"
@@ -7013,6 +7046,12 @@ pl:
           few: "%{number} odbicia"
           many: "%{number} odbić"
           other: "%{number} odbicia"
+      link:
+        waiting:
+          one: "%{number} czeka"
+          few: "%{number} czeka"
+          many: "%{number} czeka"
+          other: "%{number} czeka"
       move_target:
         label: "Umieść krok tutaj"
       draft_badge:
@@ -7102,6 +7141,35 @@ pl:
       submit: "Potwierdź zmianę kolejności"
     confirm_destroy:
       title: "Usunąć ten krok?"
+      title_named: "Usunąć „%{step}”?"
+      waiting:
+        one: "%{number} subskrybent czeka na tym kroku."
+        few: "%{number} subskrybentów czeka na tym kroku."
+        many: "%{number} subskrybentów czeka na tym kroku."
+        other: "%{number} subskrybenta czeka na tym kroku."
+      no_waiting: "Żaden subskrybent nie czeka na tym kroku."
+      draft: "Dla nich nic się teraz nie zmienia. Usunięcie trafia do wersji roboczej, a Odrzuć przywraca krok."
+      draft_no_waiting: "Usunięcie trafia do wersji roboczej, a Odrzuć przywraca krok. Dla subskrybentów nic się nie zmienia, dopóki nie opublikujesz zmian."
+      when_published: "Gdy opublikujesz wersję roboczą"
+      moves:
+        one: "%{number} subskrybent przechodzi do następnego kroku, %{step}."
+        few: "%{number} subskrybentów przechodzi do następnego kroku, %{step}."
+        many: "%{number} subskrybentów przechodzi do następnego kroku, %{step}."
+        other: "%{number} subskrybenta przechodzi do następnego kroku, %{step}."
+      moves_email:
+        one: "%{number} subskrybent przechodzi do następnego kroku, %{step}, i nie dostaje tego e-maila."
+        few: "%{number} subskrybentów przechodzi do następnego kroku, %{step}, i nie dostaje tego e-maila."
+        many: "%{number} subskrybentów przechodzi do następnego kroku, %{step}, i nie dostaje tego e-maila."
+        other: "%{number} subskrybenta przechodzi do następnego kroku, %{step}, i nie dostaje tego e-maila."
+      completes:
+        one: "%{number} subskrybent kończy sekwencję, bo po tym kroku nie ma kolejnego."
+        few: "%{number} subskrybentów kończy sekwencję, bo po tym kroku nie ma kolejnego."
+        many: "%{number} subskrybentów kończy sekwencję, bo po tym kroku nie ma kolejnego."
+        other: "%{number} subskrybenta kończy sekwencję, bo po tym kroku nie ma kolejnego."
+      design: "Projekt tego e-maila zostanie trwale usunięty."
+      statistics: "Jego statystyki nie będą już widoczne: wysłane %{sent}, otwarcia %{opened}, kliknięcia %{clicked}."
+      at_once: "W tej sekwencji nie ma żadnego subskrybenta, więc krok zostanie usunięty od razu. Nie można tego cofnąć."
+      delete_in_draft: "Usuń w wersji roboczej"
       body: "Usunięcia kroku nie można cofnąć. Zanim potwierdzisz, upewnij się, że wybrano właściwy krok."
       removes: "Usunięcie kroku usuwa go z przepływu sekwencji."
       children: "Kroki znajdujące się pod usuniętym krokiem zostaną przypisane do poprzedniego kroku."
@@ -7122,6 +7190,15 @@ pl:
       deleted: "Usunięto krok"
 
   sequences:
+    stat_rows:
+      in_progress: "W toku"
+      in_progress_note: "aktywni: %{active}, wstrzymani: %{paused}"
+      completed: "Ukończyli"
+      stopped: "Zatrzymani przez błąd"
+      stopped_link: "Pokaż ich"
+      opened: "Otworzyli"
+      clicked: "Kliknęli"
+      emails_note: "%{count} z %{total} e-maili"
     index:
       first_title: "Zautomatyzuj swoje e-maile"
       first_subtitle: "Twórz kampanie drip, które działają na autopilocie"
@@ -7160,6 +7237,8 @@ pl:
       duplicated_from_html: "Zduplikowano z %{link}"
       settings: "Ustawienia"
       edit_steps: "Edytuj kroki"
+      steps: "Kroki"
+      tabs_label: "Widoki sekwencji"
       duplicate: "Duplikuj"
       stats: "Statystyki"
       stats_hint: "Zobacz wskaźniki sekwencji"
@@ -7224,6 +7303,12 @@ pl:
       discard: "Odrzuć"
       publish: "Opublikuj"
       not_live: "Zmiany działają od razu, bo w tej sekwencji nie ma jeszcze subskrybentów."
+      live_count:
+        one: "%{count} subskrybent jest w tej sekwencji."
+        few: "%{count} subskrybentów jest w tej sekwencji."
+        many: "%{count} subskrybentów jest w tej sekwencji."
+        other: "%{count} subskrybenta jest w tej sekwencji."
+      live: "Twoje zmiany zostają w wersji roboczej. Dla nich nic się nie zmienia, dopóki nie opublikujesz zmian."
     show_editor:
       dragging: "Przeciąganie"
       desktop_only: "Edytor sekwencji wymaga dużego ekranu, dlatego jest dostępny tylko na komputerach."

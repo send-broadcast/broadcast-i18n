@@ -6660,6 +6660,27 @@ it:
         moved: "Spostato: %{step}"
         removed: "Rimosso: %{step}"
       moves: "Iscritti su passaggi rimossi"
+      totals_title: "Iscritti"
+      total_complete:
+        one: "%{number} iscritto completa la sequenza ora. Attende su un passaggio rimosso e non riceve altre email."
+        other: "%{number} iscritti completano la sequenza ora. Attendono su un passaggio rimosso e non ricevono altre email."
+      total_error:
+        one: "%{number} iscritto resta in errore senza passaggio."
+        other: "%{number} iscritti restano in errore senza passaggio."
+      total_move:
+        one: "%{number} iscritto passa a un altro passaggio."
+        other: "%{number} iscritti passano a un altro passaggio."
+      total_continue:
+        one: "%{number} iscritto continua senza modifiche."
+        other: "%{number} iscritti continuano senza modifiche."
+      lost_title: "Eliminato definitivamente"
+      lost_designs:
+        one: "Il design di %{number} email."
+        other: "I design di %{number} email."
+      lost_statistics:
+        one: "Le sue statistiche non vengono più mostrate: %{sent} inviate."
+        other: "Le loro statistiche non vengono più mostrate: %{sent} inviate."
+      undo: "Non puoi annullare una pubblicazione. Prima di pubblicare, Scarta ripristina tutti i passaggi."
       subscriber_count:
         one: "%{status}: %{count} iscritto"
         other: "%{status}: %{count} iscritti"
@@ -6751,6 +6772,10 @@ it:
         bounced:
           one: "%{number} non recapitata"
           other: "%{number} non recapitate"
+      link:
+        waiting:
+          one: "%{number} in attesa"
+          other: "%{number} in attesa"
       move_target:
         label: "Metti qui il passaggio"
       draft_badge:
@@ -6838,6 +6863,27 @@ it:
       submit: "Conferma lo spostamento"
     confirm_destroy:
       title: "Eliminare questo passaggio?"
+      title_named: "Eliminare \"%{step}\"?"
+      waiting:
+        one: "%{number} iscritto attende su questo passaggio."
+        other: "%{number} iscritti attendono su questo passaggio."
+      no_waiting: "Nessun iscritto attende su questo passaggio."
+      draft: "Per loro ora non cambia nulla. L'eliminazione va in una bozza, e Scarta ripristina il passaggio."
+      draft_no_waiting: "L'eliminazione va in una bozza, e Scarta ripristina il passaggio. Per gli iscritti non cambia nulla finché non pubblichi."
+      when_published: "Quando pubblichi la bozza"
+      moves:
+        one: "%{number} iscritto passa al passaggio successivo, %{step}."
+        other: "I %{number} iscritti passano al passaggio successivo, %{step}."
+      moves_email:
+        one: "%{number} iscritto passa al passaggio successivo, %{step}, e non riceve questa email."
+        other: "I %{number} iscritti passano al passaggio successivo, %{step}, e non ricevono questa email."
+      completes:
+        one: "%{number} iscritto completa la sequenza, perché nessun passaggio viene dopo questo."
+        other: "I %{number} iscritti completano la sequenza, perché nessun passaggio viene dopo questo."
+      design: "Il design di questa email viene eliminato definitivamente."
+      statistics: "Le sue statistiche non vengono più mostrate: %{sent} inviate, %{opened} aperte, %{clicked} cliccate."
+      at_once: "In questa sequenza non ci sono iscritti, quindi il passaggio viene eliminato subito. Non puoi annullare questa azione."
+      delete_in_draft: "Elimina nella bozza"
       body: "L'eliminazione di un passaggio non si può annullare. Prima di confermare, controlla di aver scelto il passaggio giusto."
       removes: "Il passaggio eliminato esce dal flusso della sequenza."
       children: "I passaggi che si trovano sotto passeranno al passaggio precedente."
@@ -6858,6 +6904,15 @@ it:
       deleted: "Passaggio eliminato"
 
   sequences:
+    stat_rows:
+      in_progress: "In corso"
+      in_progress_note: "%{active} attivi, %{paused} in pausa"
+      completed: "Completati"
+      stopped: "Fermati da un errore"
+      stopped_link: "Mostrali"
+      opened: "Aperte"
+      clicked: "Cliccate"
+      emails_note: "%{count} su %{total} email"
     index:
       first_title: "Automatizza le tue email"
       first_subtitle: "Crea campagne a goccia che vanno avanti da sole"
@@ -6896,6 +6951,8 @@ it:
       duplicated_from_html: "Duplicata da %{link}"
       settings: "Impostazioni"
       edit_steps: "Modifica i passaggi"
+      steps: "Passaggi"
+      tabs_label: "Viste della sequenza"
       duplicate: "Duplica"
       stats: "Statistiche"
       stats_hint: "Le metriche della tua sequenza"
@@ -6960,6 +7017,10 @@ it:
       discard: "Scarta"
       publish: "Pubblica"
       not_live: "Le modifiche valgono subito, perché in questa sequenza non ci sono ancora iscritti."
+      live_count:
+        one: "%{count} iscritto è in questa sequenza."
+        other: "%{count} iscritti sono in questa sequenza."
+      live: "Le tue modifiche restano in una bozza. Per loro non cambia nulla finché non pubblichi."
     show_editor:
       dragging: "Trascinamento"
       desktop_only: "L'editor delle sequenze richiede uno schermo grande, quindi è disponibile solo da computer."
