@@ -6880,8 +6880,11 @@ da:
         one: "%{number} abonnent flyttes til det næste trin, %{step}, og får ikke denne e-mail."
         other: "De %{number} abonnenter flyttes til det næste trin, %{step}, og får ikke denne e-mail."
       completes:
-        one: "%{number} abonnent gennemfører sekvensen, fordi der ikke kommer noget trin efter dette."
-        other: "De %{number} abonnenter gennemfører sekvensen, fordi der ikke kommer noget trin efter dette."
+        one: "%{number} abonnent gennemfører sekvensen, fordi der ikke kommer noget udgivet trin efter dette."
+        other: "De %{number} abonnenter gennemfører sekvensen, fordi der ikke kommer noget udgivet trin efter dette."
+      stays_in_error:
+        one: "%{number} abonnent, der stoppede på en fejl, forbliver i fejl uden trin."
+        other: "De %{number} abonnenter, der stoppede på en fejl, forbliver i fejl uden trin."
       design: "Designet af denne e-mail slettes permanent."
       statistics: "Dens statistik vises ikke længere: %{sent} sendt, %{opened} åbnet, %{clicked} klikket."
       at_once: "Der er ingen abonnent i denne sekvens, så trinnet slettes med det samme. Du kan ikke fortryde det."
@@ -6914,7 +6917,7 @@ da:
       stopped_link: "Vis dem"
       opened: "Åbnet"
       clicked: "Klikket"
-      emails_note: "%{count} af %{total} e-mails"
+      emails_note: "%{number} af %{total} e-mails"
     index:
       first_title: "Automatiser dine e-mails"
       first_subtitle: "Opret drypkampagner, der kører helt automatisk"

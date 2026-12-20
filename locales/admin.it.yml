@@ -6878,8 +6878,11 @@ it:
         one: "%{number} iscritto passa al passaggio successivo, %{step}, e non riceve questa email."
         other: "I %{number} iscritti passano al passaggio successivo, %{step}, e non ricevono questa email."
       completes:
-        one: "%{number} iscritto completa la sequenza, perché nessun passaggio viene dopo questo."
-        other: "I %{number} iscritti completano la sequenza, perché nessun passaggio viene dopo questo."
+        one: "%{number} iscritto completa la sequenza, perché nessun passaggio pubblicato viene dopo questo."
+        other: "I %{number} iscritti completano la sequenza, perché nessun passaggio pubblicato viene dopo questo."
+      stays_in_error:
+        one: "%{number} iscritto che si è fermato per un errore resta in errore senza passaggio."
+        other: "I %{number} iscritti che si sono fermati per un errore restano in errore senza passaggio."
       design: "Il design di questa email viene eliminato definitivamente."
       statistics: "Le sue statistiche non vengono più mostrate: %{sent} inviate, %{opened} aperte, %{clicked} cliccate."
       at_once: "In questa sequenza non ci sono iscritti, quindi il passaggio viene eliminato subito. Non puoi annullare questa azione."
@@ -6912,7 +6915,7 @@ it:
       stopped_link: "Mostrali"
       opened: "Aperte"
       clicked: "Cliccate"
-      emails_note: "%{count} su %{total} email"
+      emails_note: "%{number} su %{total} email"
     index:
       first_title: "Automatizza le tue email"
       first_subtitle: "Crea campagne a goccia che vanno avanti da sole"

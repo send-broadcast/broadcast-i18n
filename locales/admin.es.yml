@@ -6881,8 +6881,11 @@ es:
         one: "El %{number} suscriptor pasa al paso siguiente, %{step}, y no recibe este correo."
         other: "Los %{number} suscriptores pasan al paso siguiente, %{step}, y no reciben este correo."
       completes:
-        one: "El %{number} suscriptor completa la secuencia, porque ningún paso viene después de este."
-        other: "Los %{number} suscriptores completan la secuencia, porque ningún paso viene después de este."
+        one: "El %{number} suscriptor completa la secuencia, porque ningún paso publicado viene después de este."
+        other: "Los %{number} suscriptores completan la secuencia, porque ningún paso publicado viene después de este."
+      stays_in_error:
+        one: "El %{number} suscriptor que se detuvo por un error sigue con error y sin paso."
+        other: "Los %{number} suscriptores que se detuvieron por un error siguen con error y sin paso."
       design: "El diseño de este correo se elimina de forma permanente."
       statistics: "Sus estadísticas dejan de mostrarse: %{sent} enviados, %{opened} abiertos, %{clicked} con clic."
       at_once: "No hay ningún suscriptor en esta secuencia, así que el paso se elimina al instante. No puedes deshacerlo."
@@ -6915,7 +6918,7 @@ es:
       stopped_link: "Verlos"
       opened: "Abiertos"
       clicked: "Con clic"
-      emails_note: "%{count} de %{total} correos"
+      emails_note: "%{number} de %{total} correos"
     index:
       first_title: "Automatiza tus correos"
       first_subtitle: "Crea campañas de goteo que funcionen solas"

@@ -6880,8 +6880,11 @@ pt-BR:
         one: "%{number} assinante passa para a próxima etapa, %{step}, e não recebe este e-mail."
         other: "Os %{number} assinantes passam para a próxima etapa, %{step}, e não recebem este e-mail."
       completes:
-        one: "%{number} assinante conclui a sequência, porque nenhuma etapa vem depois desta."
-        other: "Os %{number} assinantes concluem a sequência, porque nenhuma etapa vem depois desta."
+        one: "%{number} assinante conclui a sequência, porque nenhuma etapa publicada vem depois desta."
+        other: "Os %{number} assinantes concluem a sequência, porque nenhuma etapa publicada vem depois desta."
+      stays_in_error:
+        one: "%{number} assinante que parou em um erro continua com erro e sem etapa."
+        other: "Os %{number} assinantes que pararam em um erro continuam com erro e sem etapa."
       design: "O design deste e-mail é excluído permanentemente."
       statistics: "As estatísticas dele deixam de ser exibidas: %{sent} enviados, %{opened} abriram, %{clicked} clicaram."
       at_once: "Não há nenhum assinante nesta sequência, então a etapa é excluída na hora. Não é possível desfazer."
@@ -6914,7 +6917,7 @@ pt-BR:
       stopped_link: "Mostrar"
       opened: "Abriram"
       clicked: "Clicaram"
-      emails_note: "%{count} de %{total} e-mails"
+      emails_note: "%{number} de %{total} e-mails"
     index:
       first_title: "Automatize seus e-mails"
       first_subtitle: "Crie campanhas de nutrição que funcionam no piloto automático"

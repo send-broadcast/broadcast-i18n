@@ -6880,8 +6880,11 @@ nb:
         one: "%{number} abonnent flyttes til neste trinn, %{step}, og får ikke denne e-posten."
         other: "De %{number} abonnentene flyttes til neste trinn, %{step}, og får ikke denne e-posten."
       completes:
-        one: "%{number} abonnent fullfører sekvensen, fordi ingen trinn kommer etter dette."
-        other: "De %{number} abonnentene fullfører sekvensen, fordi ingen trinn kommer etter dette."
+        one: "%{number} abonnent fullfører sekvensen, fordi ingen publiserte trinn kommer etter dette."
+        other: "De %{number} abonnentene fullfører sekvensen, fordi ingen publiserte trinn kommer etter dette."
+      stays_in_error:
+        one: "%{number} abonnent som stoppet på en feil, blir værende i feil uten trinn."
+        other: "De %{number} abonnentene som stoppet på en feil, blir værende i feil uten trinn."
       design: "Designet til denne e-posten slettes permanent."
       statistics: "Statistikken vises ikke lenger: %{sent} sendt, %{opened} åpnet, %{clicked} klikket."
       at_once: "Ingen abonnent er i denne sekvensen, så trinnet slettes med en gang. Du kan ikke angre dette."
@@ -6914,7 +6917,7 @@ nb:
       stopped_link: "Vis dem"
       opened: "Åpnet"
       clicked: "Klikket"
-      emails_note: "%{count} av %{total} e-poster"
+      emails_note: "%{number} av %{total} e-poster"
     index:
       first_title: "Automatiser e-postene dine"
       first_subtitle: "Lag dryppkampanjer som går på autopilot"

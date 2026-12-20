@@ -6882,8 +6882,11 @@ de:
         one: "%{number} Abonnent wechselt zum nächsten Schritt, %{step}, und erhält diese E-Mail nicht."
         other: "Die %{number} Abonnenten wechseln zum nächsten Schritt, %{step}, und erhalten diese E-Mail nicht."
       completes:
-        one: "%{number} Abonnent schließt die Sequenz ab, weil kein Schritt auf diesen folgt."
-        other: "Die %{number} Abonnenten schließen die Sequenz ab, weil kein Schritt auf diesen folgt."
+        one: "%{number} Abonnent schließt die Sequenz ab, weil kein veröffentlichter Schritt auf diesen folgt."
+        other: "Die %{number} Abonnenten schließen die Sequenz ab, weil kein veröffentlichter Schritt auf diesen folgt."
+      stays_in_error:
+        one: "%{number} Abonnent, der mit einem Fehler angehalten wurde, bleibt ohne Schritt im Fehlerstatus."
+        other: "Die %{number} Abonnenten, die mit einem Fehler angehalten wurden, bleiben ohne Schritt im Fehlerstatus."
       design: "Das Design dieser E-Mail wird endgültig gelöscht."
       statistics: "Ihre Statistik wird nicht mehr angezeigt: %{sent} gesendet, %{opened} geöffnet, %{clicked} geklickt."
       at_once: "In dieser Sequenz ist kein Abonnent, daher wird der Schritt sofort gelöscht. Das können Sie nicht rückgängig machen."
@@ -6916,7 +6919,7 @@ de:
       stopped_link: "Anzeigen"
       opened: "Geöffnet"
       clicked: "Geklickt"
-      emails_note: "%{count} von %{total} E-Mails"
+      emails_note: "%{number} von %{total} E-Mails"
     index:
       first_title: "Automatisieren Sie Ihre E-Mails"
       first_subtitle: "Erstellen Sie Drip-Kampagnen, die automatisch laufen"

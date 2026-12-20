@@ -6881,8 +6881,11 @@ fi:
         one: "%{number} tilaaja siirtyy seuraavaan vaiheeseen, %{step}, eikä saa tätä sähköpostia."
         other: "%{number} tilaajaa siirtyy seuraavaan vaiheeseen, %{step}, eivätkä he saa tätä sähköpostia."
       completes:
-        one: "%{number} tilaaja suorittaa sarjan loppuun, koska tämän jälkeen ei tule vaihetta."
-        other: "%{number} tilaajaa suorittaa sarjan loppuun, koska tämän jälkeen ei tule vaihetta."
+        one: "%{number} tilaaja suorittaa sarjan loppuun, koska tämän jälkeen ei tule julkaistua vaihetta."
+        other: "%{number} tilaajaa suorittaa sarjan loppuun, koska tämän jälkeen ei tule julkaistua vaihetta."
+      stays_in_error:
+        one: "%{number} virheeseen pysähtynyt tilaaja jää virhetilaan ilman vaihetta."
+        other: "%{number} virheeseen pysähtynyttä tilaajaa jää virhetilaan ilman vaihetta."
       design: "Tämän sähköpostin ulkoasu poistetaan pysyvästi."
       statistics: "Sen tilastoja ei enää näytetä: %{sent} lähetetty, %{opened} avattu, %{clicked} klikattu."
       at_once: "Tässä sarjassa ei ole yhtään tilaajaa, joten vaihe poistetaan heti. Et voi perua tätä."
@@ -6915,7 +6918,7 @@ fi:
       stopped_link: "Näytä ne"
       opened: "Avatut"
       clicked: "Klikatut"
-      emails_note: "%{count} / %{total} sähköpostia"
+      emails_note: "%{number} / %{total} sähköpostia"
     index:
       first_title: "Automatisoi sähköpostisi"
       first_subtitle: "Luo automaattisesti eteneviä tippakampanjoita"

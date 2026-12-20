@@ -7162,10 +7162,15 @@ pl:
         many: "%{number} subskrybentów przechodzi do następnego kroku, %{step}, i nie dostaje tego e-maila."
         other: "%{number} subskrybenta przechodzi do następnego kroku, %{step}, i nie dostaje tego e-maila."
       completes:
-        one: "%{number} subskrybent kończy sekwencję, bo po tym kroku nie ma kolejnego."
-        few: "%{number} subskrybentów kończy sekwencję, bo po tym kroku nie ma kolejnego."
-        many: "%{number} subskrybentów kończy sekwencję, bo po tym kroku nie ma kolejnego."
-        other: "%{number} subskrybenta kończy sekwencję, bo po tym kroku nie ma kolejnego."
+        one: "%{number} subskrybent kończy sekwencję, bo po tym kroku nie ma kolejnego opublikowanego."
+        few: "%{number} subskrybentów kończy sekwencję, bo po tym kroku nie ma kolejnego opublikowanego."
+        many: "%{number} subskrybentów kończy sekwencję, bo po tym kroku nie ma kolejnego opublikowanego."
+        other: "%{number} subskrybenta kończy sekwencję, bo po tym kroku nie ma kolejnego opublikowanego."
+      stays_in_error:
+        one: "%{number} subskrybent zatrzymany przez błąd pozostaje w stanie błędu bez kroku."
+        few: "%{number} subskrybentów zatrzymanych przez błąd pozostaje w stanie błędu bez kroku."
+        many: "%{number} subskrybentów zatrzymanych przez błąd pozostaje w stanie błędu bez kroku."
+        other: "%{number} subskrybenta zatrzymanego przez błąd pozostaje w stanie błędu bez kroku."
       design: "Projekt tego e-maila zostanie trwale usunięty."
       statistics: "Jego statystyki nie będą już widoczne: wysłane %{sent}, otwarcia %{opened}, kliknięcia %{clicked}."
       at_once: "W tej sekwencji nie ma żadnego subskrybenta, więc krok zostanie usunięty od razu. Nie można tego cofnąć."
@@ -7198,7 +7203,7 @@ pl:
       stopped_link: "Pokaż ich"
       opened: "Otworzyli"
       clicked: "Kliknęli"
-      emails_note: "%{count} z %{total} e-maili"
+      emails_note: "%{number} z %{total} e-maili"
     index:
       first_title: "Zautomatyzuj swoje e-maile"
       first_subtitle: "Twórz kampanie drip, które działają na autopilocie"

@@ -6882,8 +6882,11 @@ nl:
         one: "De %{number} abonnee gaat naar de volgende stap, %{step}, en krijgt deze e-mail niet."
         other: "De %{number} abonnees gaan naar de volgende stap, %{step}, en krijgen deze e-mail niet."
       completes:
-        one: "De %{number} abonnee rondt de reeks af, omdat er geen stap na deze komt."
-        other: "De %{number} abonnees ronden de reeks af, omdat er geen stap na deze komt."
+        one: "De %{number} abonnee rondt de reeks af, omdat er geen gepubliceerde stap na deze komt."
+        other: "De %{number} abonnees ronden de reeks af, omdat er geen gepubliceerde stap na deze komt."
+      stays_in_error:
+        one: "De %{number} abonnee die op een fout is gestopt, blijft in de fout zonder stap."
+        other: "De %{number} abonnees die op een fout zijn gestopt, blijven in de fout zonder stap."
       design: "Het ontwerp van deze e-mail wordt definitief verwijderd."
       statistics: "De statistieken ervan worden niet meer getoond: %{sent} verzonden, %{opened} geopend, %{clicked} geklikt."
       at_once: "Er zit geen abonnee in deze reeks, dus de stap wordt meteen verwijderd. Je kunt dit niet ongedaan maken."
@@ -6916,7 +6919,7 @@ nl:
       stopped_link: "Toon ze"
       opened: "Geopend"
       clicked: "Geklikt"
-      emails_note: "%{count} van %{total} e-mails"
+      emails_note: "%{number} van %{total} e-mails"
     index:
       first_title: "Automatiseer je e-mails"
       first_subtitle: "Maak drip-campagnes die vanzelf lopen"

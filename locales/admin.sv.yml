@@ -6880,8 +6880,11 @@ sv:
         one: "%{number} prenumerant flyttas till nästa steg, %{step}, och får inte det här e-postmeddelandet."
         other: "De %{number} prenumeranterna flyttas till nästa steg, %{step}, och får inte det här e-postmeddelandet."
       completes:
-        one: "%{number} prenumerant slutför sekvensen, eftersom inget steg kommer efter detta."
-        other: "De %{number} prenumeranterna slutför sekvensen, eftersom inget steg kommer efter detta."
+        one: "%{number} prenumerant slutför sekvensen, eftersom inget publicerat steg kommer efter detta."
+        other: "De %{number} prenumeranterna slutför sekvensen, eftersom inget publicerat steg kommer efter detta."
+      stays_in_error:
+        one: "%{number} prenumerant som stannade på ett fel stannar i fel utan steg."
+        other: "De %{number} prenumeranterna som stannade på ett fel stannar i fel utan steg."
       design: "Designen för det här e-postmeddelandet tas bort permanent."
       statistics: "Dess statistik visas inte längre: %{sent} skickade, %{opened} öppnade, %{clicked} klickade."
       at_once: "Ingen prenumerant finns i den här sekvensen, så steget tas bort direkt. Du kan inte ångra detta."
@@ -6914,7 +6917,7 @@ sv:
       stopped_link: "Visa dem"
       opened: "Öppnade"
       clicked: "Klickade"
-      emails_note: "%{count} av %{total} e-postmeddelanden"
+      emails_note: "%{number} av %{total} e-postmeddelanden"
     index:
       first_title: "Automatisera dina mejl"
       first_subtitle: "Skapa dropkampanjer som sköter sig själva"

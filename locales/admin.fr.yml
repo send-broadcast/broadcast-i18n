@@ -6881,8 +6881,11 @@ fr:
         one: "L'abonné (%{number}) passe à l'étape suivante, %{step}, et ne reçoit pas cet e-mail."
         other: "Les %{number} abonnés passent à l'étape suivante, %{step}, et ne reçoivent pas cet e-mail."
       completes:
-        one: "L'abonné (%{number}) termine la séquence, car aucune étape ne suit celle-ci."
-        other: "Les %{number} abonnés terminent la séquence, car aucune étape ne suit celle-ci."
+        one: "L'abonné (%{number}) termine la séquence, car aucune étape publiée ne suit celle-ci."
+        other: "Les %{number} abonnés terminent la séquence, car aucune étape publiée ne suit celle-ci."
+      stays_in_error:
+        one: "L'abonné (%{number}) arrêté sur une erreur reste en erreur sans étape."
+        other: "Les %{number} abonnés arrêtés sur une erreur restent en erreur sans étape."
       design: "Le design de cet e-mail est supprimé définitivement."
       statistics: "Ses statistiques ne sont plus affichées : %{sent} envoyés, %{opened} ouverts, %{clicked} cliqués."
       at_once: "Aucun abonné n'est dans cette séquence, donc l'étape est supprimée immédiatement. Vous ne pouvez pas annuler cette action."
@@ -6915,7 +6918,7 @@ fr:
       stopped_link: "Les afficher"
       opened: "Ouverts"
       clicked: "Cliqués"
-      emails_note: "%{count} sur %{total} e-mails"
+      emails_note: "%{number} sur %{total} e-mails"
     index:
       first_title: "Automatisez vos e-mails"
       first_subtitle: "Créez des campagnes automatisées qui tournent toutes seules"

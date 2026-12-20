@@ -6871,8 +6871,11 @@ en:
         one: "The %{number} subscriber moves to the next step, %{step}, and does not get this email."
         other: "The %{number} subscribers move to the next step, %{step}, and do not get this email."
       completes:
-        one: "The %{number} subscriber completes the sequence, because no step comes after this one."
-        other: "The %{number} subscribers complete the sequence, because no step comes after this one."
+        one: "The %{number} subscriber completes the sequence, because no published step comes after this one."
+        other: "The %{number} subscribers complete the sequence, because no published step comes after this one."
+      stays_in_error:
+        one: "The %{number} subscriber who stopped on an error stays in error with no step."
+        other: "The %{number} subscribers who stopped on an error stay in error with no step."
       design: "The design of this email is deleted permanently."
       statistics: "Its statistics go from the canvas: %{sent} sent, %{opened} opened, %{clicked} clicked."
       at_once: "No subscriber is in this sequence, so the step is deleted at once. You cannot undo this."
@@ -6905,7 +6908,7 @@ en:
       stopped_link: "Show them"
       opened: "Opened"
       clicked: "Clicked"
-      emails_note: "%{count} of %{total} emails"
+      emails_note: "%{number} of %{total} emails"
     index:
       first_title: "Automate your emails"
       first_subtitle: "Create drip campaigns that run on autopilot"
